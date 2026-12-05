@@ -1,5 +1,5 @@
 // Reef Dive mini-game: swim (tap where to go) between giant clams on a coral reef. Each clam holds a question.
-import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, pick, glowSprite } from '../engine.js';
+import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, pick, glowSprite, walkStick, guideArrow } from '../engine.js';
 import { buildAvatar, animate, wave } from '../avatar.js';
 import { buildSprocket } from '../models.js';
 import { sfx } from '../ui.js';
@@ -80,11 +80,14 @@ export function reefScene(p, cb) {
   let target = null, pending = null, current = 0, locked = false; const tmp = new THREE.Vector3();
   const marker = mesh(new THREE.TorusGeometry(0.5, 0.07, 8, 24), M('#ffffff', { op: 0.8, unique: true }), 0, 0.2, 0); marker.rotation.x = Math.PI / 2; marker.visible = false; scene.add(marker);
 
+  const arrow = guideArrow(); scene.add(arrow);
   const ctl = {
     scene, camera,
     update(dt, t) {
       let moving = false;
-      if (target && !locked) {
+      const j = ctl.joy || { x: 0, y: 0 }, jl = Math.hypot(j.x, j.y);
+      if (jl > 0.15 && !locked) { target = null; pending = null; marker.visible = false; tmp.set(j.x, 0, j.y).normalize(); av.position.addScaledVector(tmp, 5.5 * dt * Math.min(1, jl)); const want = Math.atan2(j.x, j.y); av.rotation.y += ((want - av.rotation.y + Math.PI * 3) % (Math.PI * 2) - Math.PI) * Math.min(1, dt * 8); }
+      else if (target && !locked) {
         tmp.copy(target).sub(av.position); tmp.y = 0; const d = tmp.length();
         if (d < 0.2) { target = null; marker.visible = false; if (pending) { const f = pending; pending = null; f(); } }
         else { moving = true; tmp.normalize(); av.position.addScaledVector(tmp, Math.min(d, 5 * dt)); const want = Math.atan2(tmp.x, tmp.z); av.rotation.y += ((want - av.rotation.y + Math.PI * 3) % (Math.PI * 2) - Math.PI) * Math.min(1, dt * 8); if (Math.random() < dt * 4) sfx.bubble && Math.random() < 0.2 && sfx.bubble(); }
@@ -97,6 +100,7 @@ export function reefScene(p, cb) {
       weeds.forEach((w, i) => w.children.forEach((b, k) => { b.position.x = Math.sin(t * 1.3 + i + k * 0.4) * k * 0.06; }));
       schools.forEach(g => { const u = g.userData, a = t * u.sp + u.ph; g.position.set(Math.cos(a) * u.r, u.h + Math.sin(t + u.ph) * 0.3, Math.sin(a) * u.r); g.rotation.y = -a; g.children.forEach((f, i) => { f.userData.tail.rotation.y = Math.sin(t * 12 + i) * 0.5; }); });
       const ta = t * 0.12; tur.position.set(Math.cos(ta) * 12, 3.5 + Math.sin(t * 0.5) * 0.4, Math.sin(ta) * 12); tur.rotation.y = -ta; tur.userData.fl.forEach((f, i) => { f.rotation.z = Math.sin(t * 2 + i) * 0.4; });
+      if (clams[current] && !locked) arrow.userData.point(av.position, clams[current].position, t, 2.2, -0.2, 2.4); else arrow.visible = false;
       bubbles.forEach(b => { b.position.y += dt * 0.8; if (b.position.y > 12) b.position.y = 0; });
       clams.forEach((c, i) => { const u = c.userData; const want = u.done ? 0.2 : (i === current && u.open ? 1 : 0); u.open += (want - u.open) * Math.min(1, dt * 5); u.lidPivot.rotation.x = -u.open * 1.1;
         u.ring.visible = i === current && !u.done; u.ring.scale.setScalar(1 + Math.sin(t * 4) * 0.08); u.glow.visible = !u.done && i === current; u.pearl.visible = !u.done; });
@@ -112,7 +116,7 @@ export function reefScene(p, cb) {
         target = o.position.clone().add(tmp.set(0, 0, 1.4).applyAxisAngle(new THREE.Vector3(0, 1, 0), o.rotation.y)); pending = () => ctl.openClam(i);
         return;
       }
-      target = hit.point.clone(); target.y = 0; pending = null; marker.position.set(target.x, 0.6, target.z); marker.visible = true;
+      // swimming around is done with the joystick
     },
     openClam(i) {
       // swim close enough? also triggered when the player swims near the glowing clam
@@ -126,9 +130,10 @@ export function reefScene(p, cb) {
     celebrate() { locked = true; av.userData.state = 'cheer'; },
     get current() { return current; }, avatar: av,
   };
+  ctl.openStop = ctl.openClam; ctl.stopDone = ctl.clamDone; ctl.addStop = ctl.addClam;
   // auto-open when the explorer swims right up to the glowing clam
   const near = () => { if (!locked && clams[current] && !clams[current].userData.done && av.position.distanceTo(clams[current].position) < 1.6 && !pending) ctl.openClam(current); };
   const u0 = ctl.update; ctl.update = (dt, t) => { u0(dt, t); near(); };
-  setScene(ctl);
+  setScene(ctl); walkStick(ctl);
   return ctl;
 }

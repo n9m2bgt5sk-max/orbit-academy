@@ -7,12 +7,14 @@ import { spaceScene } from './scenes/space.js';
 import { creatorScene } from './scenes/creator.js';
 import { hubScene } from './scenes/hub.js';
 import { reefScene } from './scenes/reef.js';
+import { trailScene } from './scenes/trail.js';
+import { ZONES, WORLD_ZONES } from './content/index.js';
 import { flightScene } from './scenes/flight.js';
 import { dealZone, similar, renderQuestion, trainingBay, fieldGuide, openLesson, LESSONS } from './quiz.js';
 import { skySVG, moon as moonNow, moonPhase, planets, distanceKm } from './sky.js';
 import { PAINTS, TRAILS } from './models.js';
 
-const VERSION = 'Test build 1';
+const VERSION = 'Build 2: Earth complete';
 const fmt = n => n.toLocaleString('en-AU');
 const P = () => store.profile();
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -160,8 +162,8 @@ function hubScreen(first) {
   const p = P(); modal(null); ui('');
   const scene = hubScene(p, {
     start: hubStart,
-    onZone: id => { hubStart = [0, 0, -11]; reefScreen(); },
-    onLocked: name => tip(`${name} opens in the full version. In this test build, the Reef Dive is ready to play!`),
+    onZone: id => zoneScreen(id),
+    onLocked: name => tip(`${name} is coming soon!`),
     onShop: () => shop(),
     onDome: () => dome(),
     onResults: () => results(),
@@ -169,7 +171,7 @@ function hubScreen(first) {
   });
   hubStart = null;
   topHud(); scene.wave();
-  if (first) tip('Tap the ground to walk. Tap a place to go there. Try the 🤿 Reef Dive first!');
+  if (first) tip('Use the joystick to walk. Follow the yellow arrow to your next beacon, then tap the green button to go in. Light all 4 beacons to power up your rocket!', 8000);
 }
 let tipT;
 function tip(text, ms = 6000) {
@@ -179,65 +181,90 @@ function tip(text, ms = 6000) {
   clearTimeout(tipT); tipT = setTimeout(() => el.isConnected && el.remove(), ms);
 }
 
-/* ================= Reef Dive zone ================= */
-function reefScreen() {
+/* ================= Earth zones (Reef Dive, Outback Ranger, Rainforest Zipline, Mission Control) ================= */
+const ZONE_UI = {
+  reef: { thing: 'clam', icon: '🦪', leave: 'Leave the reef?', keep: 'Keep diving', start: 'Use the joystick to swim. Follow the yellow arrow to the glowing clam. Each pearl holds a question!', wrong: n => `Swim to the glowing clam number ${n} first. Follow the yellow arrow!`, extra: 'A similar question is waiting in a new clam. You\'ve got this!' },
+  outback: { thing: 'flag', icon: '🚩', leave: 'Leave the Outback?', keep: 'Keep riding', start: 'Use the joystick to drive your quad bike. Follow the yellow arrow to the glowing ranger flag. Each flag holds a question!', wrong: n => `Ride to flag number ${n} first. Follow the yellow arrow!`, extra: 'A similar question is waiting at a new flag further down the track.' },
+  rainforest: { thing: 'platform', icon: '🍃', leave: 'Leave the rainforest?', keep: 'Keep zipping', start: 'Push the joystick or tap anywhere to zip along the cable to the next glowing platform. Each platform holds a question!', wrong: n => `Zip to platform number ${n} first. Push the joystick!`, extra: 'A similar question is waiting on a new platform. Zip on!' },
+  mission: { thing: 'console', icon: '🖥️', leave: 'Leave Mission Control?', keep: 'Keep going', start: 'Use the joystick to walk. Follow the yellow arrow to the glowing console. Each console holds a question!', wrong: n => `Go to console number ${n} first. Follow the yellow arrow!`, extra: 'A similar question is waiting at a new console.' },
+};
+const HUB_SPOT = { reef: [0, 0, -11], outback: [-10.5, 0, 3.8], rainforest: [11.5, 0, -0.8], mission: [-2.2, 0, 9.8] };
+function zoneScreen(id) {
   const p = P(); ui(''); hud();
-  trainingBay(p, play => { if (play) startReef(); else hubScreen(); });
+  trainingBay(p, id, play => { if (play) startZone(id); else { hubStart = HUB_SPOT[id]; hubScreen(); } });
 }
-function startReef() {
-  const p = P(); modal(null); ui('');
-  const queue = dealZone(p); let firstTries = 0, coinsAt = p.coins, answered = 0, extras = 0;
+const reefScreen = () => zoneScreen('reef');
+const startReef = () => startZone('reef');
+function startZone(id) {
+  const p = P(); modal(null); ui(''); const Z = ZONES[id], U = ZONE_UI[id];
+  const queue = dealZone(p, id); let firstTries = 0, coinsAt = p.coins, answered = 0, extras = 0;
   const total = () => queue.length;
-  const scene = reefScene(p, {
-    count: queue.length,
-    onClam: i => {
-      const q = queue[i]; const host = document.createElement('div'); ui().appendChild(host);
-      renderQuestion(host, q, {
-        onCorrect: () => updateCoins(),
-        onDone: ({ firstTry }) => {
-          host.remove(); answered++; if (firstTry) firstTries++;
-          if (!firstTry && extras < 4 && !q.extra) { extras++; queue.push({ ...similar(q), extra: true }); scene.addClam(); tip('A similar question is waiting in a new clam. You\'ve got this!', 3500); }
-          scene.clamDone(i); pips();
-          if (i + 1 >= queue.length) finish();
-        },
-      });
-    },
-    onWrongClam: cur => tip(`Swim to the glowing clam number ${cur + 1} first.`, 3000),
-  });
-  window.__reef = scene;
+  const onStop = i => {
+    const q = queue[i]; const host = document.createElement('div'); ui().appendChild(host);
+    renderQuestion(host, q, {
+      onCorrect: () => updateCoins(),
+      onDone: ({ firstTry }) => {
+        host.remove(); answered++; if (firstTry) firstTries++;
+        if (!firstTry && extras < 4 && !q.extra) { extras++; queue.push({ ...similar(q), extra: true }); scene.addStop(); tip(U.extra, 3500); }
+        scene.stopDone(i); pips();
+        if (i + 1 >= queue.length) (id === 'mission' ? launchChecklist(finish) : finish());
+      },
+    });
+  };
+  const cb = { count: queue.length, onClam: onStop, onStop, onWrongClam: cur => tip(U.wrong(cur + 1), 3000), onWrongStop: cur => tip(U.wrong(cur + 1), 3000) };
+  const scene = id === 'reef' ? reefScene(p, cb) : trailScene(p, id, cb);
+  window.__reef = scene; window.__zone = scene;
   const pips = () => { const el = $('#pips'); if (el) el.innerHTML = queue.map((_, k) => `<i class="${k < scene.current ? 'on' : ''}"></i>`).join(''); const c = $('#clamct'); if (c) c.textContent = `${Math.min(scene.current, total())} / ${total()}`; };
-  topHud(`<div class="chip">🦪 <span id="clamct"></span> <span class="pips" id="pips"></span></div>`);
+  topHud(`<div class="chip">${U.icon} <span id="clamct"></span> <span class="pips" id="pips"></span></div>`);
   $('#hud .hudbar').insertAdjacentHTML('afterbegin', '<button class="iconbtn" id="exit"><span class="e">◀</span>Leave</button>');
-  $('#exit').onclick = () => { modal(`<div class="panel center" style="max-width:520px"><h2>Leave the reef?</h2><p style="font-size:18px">Your coins are kept. Next time you dive, the clams start again.</p><div class="row"><button class="btn ghost" id="stay">Keep diving</button><button class="btn red" id="leave">Leave</button></div></div>`); $('#stay').onclick = () => modal(null); $('#leave').onclick = () => { modal(null); hubStart = [0, 0, -11]; hubScreen(); }; };
+  const home = () => { modal(null); hubStart = HUB_SPOT[id]; hubScreen(); };
+  $('#exit').onclick = () => { modal(`<div class="panel center" style="max-width:520px"><h2>${U.leave}</h2><p style="font-size:18px">Your coins are kept. Next time you come back, the ${U.thing}s start again.</p><div class="row"><button class="btn ghost" id="stay">${U.keep}</button><button class="btn red" id="leave">Leave</button></div></div>`); $('#stay').onclick = () => modal(null); $('#leave').onclick = home; };
   pips();
-  tip('Tap to swim. Swim to the glowing clam to open it. Each pearl holds a question!', 5000);
+  tip(U.start, 5000);
   function finish() {
-    const key = `y${p.year}:earth:reef`; const firstClear = !p.beacons[key];
+    const key = `y${p.year}:earth:${id}`; const firstClear = !p.beacons[key];
     p.beacons[key] = true; store.addCoins(50); store.save(); updateCoins(); scene.celebrate(); sfx.fanfare();
     const earned = P().coins - coinsAt;
-    const learned = [...new Set(queue.map(q => q.lesson))].map(id => LESSONS[id]?.title).filter(Boolean);
+    const learned = [...new Set(queue.map(q => q.lesson))].map(l => LESSONS[l]?.title).filter(Boolean);
+    const lit = earthLit(p);
     setTimeout(() => {
-      modal(`<div class="panel center" style="max-width:600px;width:100%"><div style="font-size:64px">🌟</div><h2 style="font-size:34px">Beacon relit!</h2>
+      modal(`<div class="panel center" style="max-width:600px;width:100%"><div style="font-size:64px">🌟</div><h2 style="font-size:34px">${Z.name} beacon relit!</h2>
         <p style="font-size:20px">You answered all ${queue.length} questions. <b>${firstTries}</b> were right on the first try.</p>
         <p style="font-size:24px" class="f">+${earned} <span class="coin"></span> Star Coins</p>
         <div class="box" style="text-align:left">${btnSprocket(48)}<b>Today you practised:</b> ${learned.slice(0, 4).map(esc).join(', ')}.</div>
-        ${firstClear ? '<p class="muted">In this test build, lighting the Reef Dive beacon powers up the ship. Head to the 🚀 launch pad!</p>' : ''}
+        <p class="f" style="font-size:20px">${lit} of 4 Earth beacons lit. ${lit >= 4 ? 'The ship is fully powered. Head to the 🚀 launch pad!' : firstClear ? 'Light all 4 to power up the ship.' : ''}</p>
         <div class="row" style="margin-top:10px"><button class="btn green" id="home">Back to the Hangar ▶</button></div></div>`);
-      $('#home').onclick = () => { modal(null); hubStart = [0, 0, -11]; hubScreen(); };
+      $('#home').onclick = home;
     }, 1600);
   }
+}
+const earthLit = p => WORLD_ZONES.earth.filter(z => p.beacons[`y${p.year}:earth:${z}`]).length;
+// Mission Control's final puzzle: put the launch steps in order. The order is common-sense, not real-world procedure.
+const LAUNCH_STEPS = ['🧑‍🚀 Put on your space suit', '🚶 Climb aboard the rocket', '🚪 Close and seal the hatch', '🔟 Count down from 10 to 1', '🚀 Lift-off!'];
+function launchChecklist(done) {
+  let next = 0; const order = [...LAUNCH_STEPS.keys()].sort(() => Math.random() - 0.5);
+  const draw = () => {
+    modal(`<div class="panel" style="max-width:640px;width:100%"><div class="row" style="justify-content:flex-start">${btnSprocket(56)}<div><h2 style="margin:0">Final check: launch order</h2><p style="margin:4px 0 0;font-size:18px">Tap the steps in the order they should happen, first to last.</p></div></div>
+      <div class="list" style="margin-top:14px">${order.map(k => `<button class="btn ${k < next ? 'green' : 'ghost'}" data-k="${k}" style="width:100%;justify-content:flex-start;font-size:21px" ${k < next ? 'disabled' : ''}>${k < next ? `${k + 1}. ` : ''}${LAUNCH_STEPS[k]}</button>`).join('')}</div></div>`);
+    document.querySelectorAll('#modal [data-k]').forEach(b => b.onclick = () => {
+      const k = +b.dataset.k;
+      if (k === next) { next++; sfx.good(); if (next >= LAUNCH_STEPS.length) { sfx.fanfare(); setTimeout(() => { modal(null); done(); }, 600); } else draw(); }
+      else { sfx.bad(); b.animate([{ transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'none' }], { duration: 260 }); toast('Not yet! What has to happen before that?'); }
+    });
+  };
+  draw();
 }
 
 /* ================= Launch pad, flight and the Moon ================= */
 function launchPad() {
-  const p = P(); const ready = !!p.beacons[`y${p.year}:earth:reef`];
+  const p = P(); const lit = earthLit(p), ready = lit >= 4;
   const m = moonNow(); const ph = moonPhase();
   modal(`<div class="big-panel"><div class="ph"><span style="font-size:32px">🚀</span><h2>Launch pad</h2><button class="btn small ghost" id="x">✕</button></div>
     <div class="pb"><div class="grid2"><div>${skySVG(new Date(), 460, 460)}</div><div>
       <h3 class="f" style="font-size:22px">Today's sky</h3>
       <p style="font-size:18px">This map shows where the planets really are today, ${new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}. Your flight will head in the Moon's real direction.</p>
       <div class="box"><b>The Moon today:</b> ${fmt(Math.round(m.km))} km away. It is a ${ph.name.toLowerCase()} (${Math.round(ph.lit * 100)}% lit).</div>
-      <div class="box" style="margin-top:10px">${ready ? '✅ <b>Beacon lit. Ship powered up!</b><br>Destination: the Moon.' : `🔒 <b>Not enough power yet.</b><br>Light the 🤿 Reef Dive beacon first. (In the full game, all 4 Earth beacons are needed.)`}</div>
+      <div class="box" style="margin-top:10px">${ready ? '✅ <b>All 4 beacons lit. Ship powered up!</b><br>Destination: the Moon.' : `🔒 <b>Not enough power yet: ${lit} of 4 Earth beacons lit.</b><br>Still to light: ${WORLD_ZONES.earth.filter(z => !p.beacons[`y${p.year}:earth:${z}`]).map(z => `${ZONES[z].emoji} ${ZONES[z].name}`).join(', ')}.`}</div>
       <div class="row" style="margin-top:16px">${ready ? '<button class="btn red" id="hold" style="font-size:24px;min-width:240px;touch-action:none;user-select:none;-webkit-user-select:none">Hold to launch</button>' : ''}</div>
     </div></div></div></div>`);
   $('#x').onclick = () => modal(null);
@@ -425,5 +452,5 @@ function boot() {
   title();
 }
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-window.__flight = null; window.__oa = { store, title, hubScreen, startReef, reefScreen, dome, shop, settings, flight, results, launchPad, profilesScreen, creatorScreen };
+window.__flight = null; window.__oa = { store, title, hubScreen, startReef, reefScreen, zoneScreen, startZone, launchChecklist, dome, shop, settings, flight, results, launchPad, profilesScreen, creatorScreen };
 document.fonts?.ready.then(boot, boot) ?? boot();

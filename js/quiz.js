@@ -1,7 +1,7 @@
 // Question engine, Training Bay lesson player and Field Guide.
 import { esc, plain, speak, stopSpeaking, sfx, SUBJ, SPROCKET, modal, toast, LANG_CODES, LANGS } from './ui.js';
 import * as store from './store.js';
-import { POOL, LESSONS, REEF } from './content/reef.js';
+import { POOL, LESSONS, ZONES, zoneLessons } from './content/index.js';
 import { genFor } from './content/maths.js';
 
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -17,19 +17,23 @@ function pickFrom(list, avoid = new Set()) {
   pool.sort((a, b) => (s[a.id] || 0) - (s[b.id] || 0) || Math.random() - 0.5);
   return pool[0];
 }
-/** Deal 10 questions for a zone: 3 Maths, 2 English (1 grammar + 1 reading), 2 Science, 1 HASS, 1 Digital Tech, 1 language. */
-export function dealZone(p) {
-  const y = p.year, lessons = REEF.lessonsFor(y, p.lang); const mathsL = lessons[0];
+const isReading = q => q.subj === 'english' && !!q.psg;
+/** Deal 10 questions for a zone: 3 Maths, 2 English (1 grammar + 1 reading), 2 Science, 1 HASS, 1 Digital Tech, 1 language.
+ * Questions from the zone's own lessons come first; other Earth questions for the same year fill any gaps. */
+export function dealZone(p, zone = 'reef') {
+  const y = p.year, ids = zoneLessons(zone, y, p.lang), mine = new Set(ids);
+  const mathsL = ids.find(id => LESSONS[id].subj === 'maths');
   const out = []; const used = new Set();
-  const take = list => { const q = pickFrom(list, used); if (q) { used.add(q.id); out.push(q); } };
+  const take = test => { const all = POOL.filter(q => !used.has(q.id) && test(q)); const own = all.filter(q => mine.has(q.lesson));
+    const q = pickFrom(own.length ? own : all, used); if (q) { used.add(q.id); out.push(q); } };
   const k0 = Math.floor(Math.random() * 3); for (let i = 0; i < 3; i++) out.push(genFor(mathsL, k0 + i));
-  take(POOL.filter(q => q.subj === 'english' && q.year === y && q.lesson !== 'e-read'));
-  take(POOL.filter(q => q.lesson === 'e-read' && q.year === y));
-  take(POOL.filter(q => q.subj === 'science' && q.year === y)); take(POOL.filter(q => q.subj === 'science' && q.year === y));
-  take(POOL.filter(q => q.subj === 'hass' && q.year === y));
-  take(POOL.filter(q => q.subj === 'digital' && q.year === y));
-  take(POOL.filter(q => q.subj === 'language' && q.lang === p.lang));
-  // mix the order but keep it varied: no two maths in a row at the start
+  const yr = q => q.year === y;
+  take(q => yr(q) && q.subj === 'english' && !isReading(q));
+  take(q => yr(q) && isReading(q));
+  take(q => yr(q) && q.subj === 'science'); take(q => yr(q) && q.subj === 'science');
+  take(q => yr(q) && q.subj === 'hass');
+  take(q => yr(q) && q.subj === 'digital');
+  take(q => q.subj === 'language' && q.lang === p.lang);
   return shuffle(out);
 }
 export function similar(q) {
@@ -56,7 +60,7 @@ export function renderQuestion(host, q, opts = {}) {
     <div class="qtop"><div style="flex:1">
       <span class="qtag" style="background:${S.colour}">${esc(tagTxt)}${yearTxt}${L ? ' · ' + esc(L.title) : ''}${opts.practice ? ' · Practice' : ''}</span>
       ${q.psg ? `<div class="psg">${esc(q.psg)}</div>` : ''}
-      <div class="qq">${esc(plain(q.q))}</div></div>
+      <div class="qq">${esc(plain(q.q))}</div>${q.vis ? `<div class="qvis">${q.vis}</div>` : ''}</div>
       <div><button class="spk" data-act="speak" ${canSpeak ? '' : 'disabled'} aria-label="${canSpeak ? 'Read aloud' : 'Read it yourself'}">${canSpeak ? '🔊' : '🔇'}</button>${canSpeak ? '' : '<div class="spkcap">Read it yourself</div>'}</div>
     </div>
     <div class="opts">${order.map((oi, i) => `<button data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${esc(plain(q.o[oi]))}</span></button>`).join('')}</div>
@@ -152,14 +156,15 @@ export function openLesson(id, { withTry = false, fromQuestion = false, onDone }
 }
 
 /* ---------------- Training Bay menu ---------------- */
-export function trainingBay(p, onPlay) {
-  const ids = REEF.lessonsFor(p.year, p.lang);
+export function trainingBay(p, zone, onPlay) {
+  if (typeof zone === 'function') { onPlay = zone; zone = 'reef'; }
+  const Z = ZONES[zone]; const ids = zoneLessons(zone, p.year, p.lang);
   const draw = () => {
-    modal(`<div class="big-panel"><div class="ph">${SPROCKET.replace('class="bot"', 'class="bot" style="width:52px;height:52px"')}<h2>Training Bay · Reef Dive · Year ${p.year}</h2><button class="btn small ghost" data-t="close">✕</button></div>
-      <div class="pb"><p style="font-size:19px;margin-top:0">Learn first, then dive! Each lesson takes 2 to 4 minutes and ends with practice questions. Lessons you finish go into your Field Guide. You can skip lessons you already know.</p>
+    modal(`<div class="big-panel"><div class="ph">${SPROCKET.replace('class="bot"', 'class="bot" style="width:52px;height:52px"')}<h2>Training Bay · ${Z.emoji} ${esc(Z.name)} · Year ${p.year}</h2><button class="btn small ghost" data-t="close">✕</button></div>
+      <div class="pb"><p style="font-size:19px;margin-top:0">Learn first, then play! Each lesson takes 2 to 4 minutes and ends with practice questions. Lessons you finish go into your Field Guide. You can skip lessons you already know.</p>
       <div class="list">${ids.map(id => { const L = LESSONS[id], S = SUBJ[L.subj], done = p.lessonsDone[id];
         return `<div class="li"><span class="pill" style="background:${S.colour}">${L.subj === 'language' ? LANGS[p.lang] : S.name}</span><div class="t"><b>${esc(L.title)}</b><span>${done ? '✓ Done. Replay any time.' : 'New lesson'}</span></div><button class="btn small ${done ? 'ghost' : 'violet'}" data-l="${id}">${done ? 'Replay' : 'Learn ▶'}</button></div>`; }).join('')}</div></div>
-      <div class="ph" style="border-top:2px solid var(--soft);border-bottom:0"><span class="muted" style="flex:1">${ids.filter(id => p.lessonsDone[id]).length} of ${ids.length} lessons done</span><button class="btn green" data-t="play">🤿 Start diving</button></div></div>`);
+      <div class="ph" style="border-top:2px solid var(--soft);border-bottom:0"><span class="muted" style="flex:1">${ids.filter(id => p.lessonsDone[id]).length} of ${ids.length} lessons done</span><button class="btn green" data-t="play">${Z.emoji} ${Z.verb}</button></div></div>`);
   };
   const m = document.getElementById('modal');
   const onClick = e => {

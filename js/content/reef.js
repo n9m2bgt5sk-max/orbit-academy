@@ -337,4 +337,4 @@ export const REEF = {
     return [...by, 'e-read', `l-${lang}-1`, `l-${lang}-2`];
   },
 };
-export { POOL, LESSONS };
+export { POOL, LESSONS, Q, L, T, LANGDATA, W };

@@ -29,8 +29,52 @@ export function setScene(ctl) {
   // keep only labels that belong to the new scene
   const rootOf = o => { while (o.parent) o = o.parent; return o; };
   for (let i = labels.length - 1; i >= 0; i--) if (rootOf(labels[i].obj) !== ctl.scene) { labels[i].el.remove(); labels.splice(i, 1); }
+  document.querySelectorAll('.walkstick,.actbtn').forEach(e => e.remove()); document.body.classList.remove('has-stick');
   cur = ctl;
   resize();
+}
+/** On-screen joystick for walking (bottom left). Sets ctl.joy = {x, y}, each -1..1 (y is down the screen). Arrow keys work too. */
+export function walkStick(ctl) {
+  const st = document.createElement('div'); st.className = 'stick walkstick'; st.innerHTML = '<i></i>'; document.body.appendChild(st); document.body.classList.add('has-stick');
+  const knob = st.firstChild; let sid = null; ctl.joy = { x: 0, y: 0 };
+  const move = e => { const r = st.getBoundingClientRect(); let x = (e.clientX - r.left - r.width / 2) / (r.width / 2), y = (e.clientY - r.top - r.height / 2) / (r.height / 2); const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } knob.style.transform = `translate(${x * 45}px,${y * 45}px)`; ctl.joy.x = x; ctl.joy.y = y; };
+  st.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+  st.addEventListener('pointerdown', e => { sid = e.pointerId; st.setPointerCapture(sid); move(e); });
+  st.addEventListener('pointermove', e => { if (e.pointerId === sid) move(e); });
+  const end = () => { sid = null; knob.style.transform = ''; ctl.joy.x = 0; ctl.joy.y = 0; };
+  st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+  const keys = {}; const kd = e => { if (!st.isConnected) { removeEventListener('keydown', kd); removeEventListener('keyup', kd); return; } if (!e.key.startsWith('Arrow')) return; keys[e.key] = e.type === 'keydown';
+    ctl.joy.x = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0); ctl.joy.y = (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0); };
+  addEventListener('keydown', kd); addEventListener('keyup', kd);
+  return st;
+}
+/** A big round action button (bottom right), e.g. "Enter Reef Dive". Pass null to hide it. */
+export function actionButton(label, fn) {
+  let b = document.querySelector('.actbtn');
+  if (!label) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('button'); b.className = 'actbtn'; document.body.appendChild(b); b.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); }
+  if (b.dataset.label !== label) { b.dataset.label = label; b.innerHTML = label; }
+  b.onpointerup = () => fn();
+}
+/** Guide: a flat yellow arrow on the ground beside the explorer pointing to the next goal, and a bouncing pin above the goal. */
+export function guideArrow() {
+  const g = new THREE.Group();
+  const m = new THREE.MeshBasicMaterial({ color: 0xffd23e, side: THREE.DoubleSide, transparent: true, opacity: 0.95, depthTest: false });
+  const edge = new THREE.MeshBasicMaterial({ color: 0x7a4a00, side: THREE.DoubleSide, transparent: true, opacity: 0.7, depthTest: false });
+  const shape = s => { const sh = new THREE.Shape(); const P = [[0, 0.9], [0.62, 0.1], [0.25, 0.1], [0.25, -0.7], [-0.25, -0.7], [-0.25, 0.1], [-0.62, 0.1]].map(([x, y]) => [x * s, y * s]); sh.moveTo(...P[0]); P.slice(1).forEach(q => sh.lineTo(...q)); return new THREE.ShapeGeometry(sh); };
+  const arrow = new THREE.Group(); g.add(arrow);
+  const back = new THREE.Mesh(shape(1.15), edge); back.rotation.x = Math.PI / 2; back.renderOrder = 8; arrow.add(back);
+  const front = new THREE.Mesh(shape(1), m); front.rotation.x = Math.PI / 2; front.position.y = 0.01; front.renderOrder = 9; arrow.add(front);
+  const pin = new THREE.Mesh(new THREE.ConeGeometry(0.5, 1.1, 4), new THREE.MeshStandardMaterial({ color: 0xffd23e, emissive: 0x996a00, roughness: 0.4 })); pin.rotation.x = Math.PI; g.add(pin);
+  g.userData.point = (from, to, t, minDist = 2.6, y = 0.35, pinY = 4) => {
+    g.visible = true;
+    const dx = to.x - from.x, dz = to.z - from.z, d = Math.hypot(dx, dz);
+    arrow.visible = d > minDist;
+    const a = Math.atan2(dx, dz), r = 1.9 + Math.sin(t * 5) * 0.2;
+    arrow.position.set(from.x + Math.sin(a) * r, from.y + y, from.z + Math.cos(a) * r); arrow.rotation.set(0, a, 0); arrow.scale.setScalar(1.3);
+    pin.position.set(to.x, to.y + pinY + Math.abs(Math.sin(t * 3)) * 0.6, to.z); pin.rotation.y = t * 2;
+  };
+  return g;
 }
 export function current() { return cur; }
 

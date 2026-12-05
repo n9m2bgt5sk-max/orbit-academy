@@ -205,6 +205,12 @@ export function animate(av, t, dt, state = av.userData.state) {
     body.rotation.x = 1.1; body.position.y = 0.9 + Math.sin(t * 2) * 0.05;  head.rotation.x = -0.9;
     legs[0].rotation.x = Math.sin(t * 7) * 0.5; legs[1].rotation.x = -Math.sin(t * 7) * 0.5;
     arms[0].rotation.z = -1.2 - Math.sin(t * 3.5) * 0.6; arms[1].rotation.z = 1.2 + Math.sin(t * 3.5) * 0.6;
+  } else if (state === 'ride') {
+    legs[0].rotation.x = -1.35; legs[1].rotation.x = -1.35; arms[0].rotation.x = -1.15; arms[1].rotation.x = -1.15;
+    body.position.y = Math.abs(Math.sin(t * 11)) * 0.03; body.rotation.x = 0.08;
+  } else if (state === 'hang') {
+    arms[0].rotation.z = -2.85; arms[1].rotation.z = 2.85; legs[0].rotation.x = Math.sin(t * 3) * 0.35 - 0.2; legs[1].rotation.x = Math.sin(t * 3 + 0.5) * 0.35 - 0.2;
+    head.rotation.x = -0.1;
   } else if (state === 'cheer') {
     body.position.y = Math.abs(Math.sin(t * 6)) * 0.25; arms[0].rotation.z = -2.6 + Math.sin(t * 12) * 0.2; arms[1].rotation.z = 2.6 - Math.sin(t * 12) * 0.2;
   } else {

@@ -143,3 +143,9 @@ input.name{font:inherit;font-family:Fredoka;font-size:22px;padding:10px 14px;bor
 .ticker .muted{color:#c9d0ff}
 .hud-tick .hudbar{top:calc(52px + var(--safe-t))}
 .hud-tick .progress{top:calc(112px + var(--safe-t))}
+.qvis{margin-top:10px;display:flex;justify-content:center;background:#f3f5ff;border-radius:18px;padding:8px}
+.qvis svg{width:100%;height:min(260px,30vh)}
+.walkstick{z-index:4;opacity:.92}
+body.has-stick .speech{left:calc(200px + var(--safe-l));max-width:min(560px,calc(100vw - 230px))}
+.actbtn{position:fixed;right:calc(30px + var(--safe-r));bottom:calc(36px + var(--safe-b));z-index:4;min-width:150px;min-height:110px;padding:14px 20px;border-radius:32px;background:var(--green);color:#fff;font-family:Fredoka;font-size:23px;line-height:1.15;box-shadow:0 6px 0 #0004;touch-action:none;animation:actpop .3s}
+@keyframes actpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
