@@ -135,3 +135,10 @@ input.name{font:inherit;font-family:Fredoka;font-size:22px;padding:10px 14px;bor
 #toast{transform:translate(-50%,-220%);opacity:0;transition:transform .35s,opacity .35s}
 #toast.show{transform:translate(-50%,0);opacity:1}
 @media (max-width:900px){.hudbar .pips{display:none}.chip{font-size:16px;padding:6px 10px}.iconbtn{font-size:15px}}
+/* Flight fact ticker: a see-through strip along the very top that scrolls facts past without covering the play area */
+.ticker{position:fixed;top:0;left:0;right:0;height:calc(42px + var(--safe-t));padding-top:var(--safe-t);background:rgba(30,40,100,.5);border-bottom:1px solid #ffffff22;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#fff;overflow:hidden;pointer-events:none;z-index:5;opacity:0;transition:opacity .4s;font-family:Fredoka;font-size:20px;line-height:42px;white-space:nowrap}
+.ticker.on{opacity:1}
+.ticker>span{position:absolute;left:0;will-change:transform}
+.ticker .muted{color:#c9d0ff}
+.hud-tick .hudbar{top:calc(52px + var(--safe-t))}
+.hud-tick .progress{top:calc(112px + var(--safe-t))}

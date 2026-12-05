@@ -254,18 +254,28 @@ const SUN_FACTS = [
   { at: 0.68, t: 'Never look straight at the Sun, even with sunglasses. It can damage your eyes.' },
   { at: 0.84, t: 'Moonlight is really sunlight bouncing off the Moon.' },
 ];
+// Facts scroll right to left along a see-through strip at the top, one after another.
+const tickQ = []; let tickBusy = false;
+function tickerSay(html) { tickQ.push(html); if (!tickBusy) tickNext(); }
+function tickNext() {
+  const t = document.getElementById('ticker'); if (!t || !tickQ.length) { tickBusy = false; if (t) t.classList.remove('on'); return; }
+  tickBusy = true; t.classList.add('on');
+  const sp = document.createElement('span'); sp.innerHTML = tickQ.shift(); t.innerHTML = ''; t.appendChild(sp);
+  const W = t.clientWidth, w = sp.offsetWidth, dist = W + w, ms = dist / 140 * 1000;
+  const a = sp.animate([{ transform: `translateX(${W}px)` }, { transform: `translateX(${-w}px)` }], { duration: ms, easing: 'linear' });
+  a.onfinish = () => { sp.remove(); tickNext(); };
+}
 function flight() {
   const p = P(); ui(''); hud();
-  let factEl = null;
   const scene = flightScene(p, {
     facts: SUN_FACTS,
     onCoin: c => { const el = $('#fcoins'); if (el) el.textContent = c; },
     onProgress: (prog, km) => { const b = $('#bar'), k = $('#km'); if (b) b.style.width = (prog * 100).toFixed(1) + '%'; if (k) k.textContent = fmt(km); },
-    onFact: f => { if (factEl) factEl.remove(); factEl = say(`☀️ ${f.t} <span class="muted">(The Sun is ${scene.sunDirFromRoute()}.)</span>`); factEl.style.bottom = 'auto'; factEl.style.top = 'calc(150px + var(--safe-t))'; factEl.style.left = '50%'; factEl.style.transform = 'translateX(-50%)'; ui().appendChild(factEl); const el = factEl; setTimeout(() => el.remove(), 7000); },
+    onFact: f => tickerSay(`☀️ ${esc(f.t)} <span class="muted">(The Sun is ${scene.sunDirFromRoute()}.)</span>`),
     onArrive: coins => { store.addCoins(coins); store.save(); arrive(coins); },
   });
   window.__flight = scene;
-  hud(`<div class="hudbar"><div class="chip">🚀 To the Moon</div><div class="chip">☄️ <span id="fcoins">0</span> <span class="coin"></span></div><span class="spacer"></span></div>
+  hud(`<div class="ticker" id="ticker"></div><div class="hudbar"><div class="chip">🚀 To the Moon</div><div class="chip">☄️ <span id="fcoins">0</span> <span class="coin"></span></div><span class="spacer"></span></div>
     <div class="progress">Real distance to the Moon: <b id="km">${fmt(Math.round(scene.moonKm))}</b> km<div class="tr"><i id="bar" style="width:0"></i></div></div>
     <div class="stick" id="stick"><i></i></div><button class="fire" id="fire">FIRE</button>`);
   const st = $('#stick'), knob = st.querySelector('i'); let sid = null;
@@ -280,7 +290,8 @@ function flight() {
   // keyboard for testing on a computer
   const keys = {}; const kd = e => { keys[e.key] = e.type === 'keydown'; scene.setJoy((keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0)); if (e.key === ' ' && e.type === 'keydown') scene.fire(); };
   addEventListener('keydown', kd); addEventListener('keyup', kd);
-  flight.cleanup = () => { removeEventListener('keydown', kd); removeEventListener('keyup', kd); clearInterval(fi); };
+  document.body.classList.add('hud-tick');
+  flight.cleanup = () => { document.body.classList.remove('hud-tick'); tickQ.length = 0; removeEventListener('keydown', kd); removeEventListener('keyup', kd); clearInterval(fi); };
   tip('Steer with the stick. Tap FIRE to blast asteroids for Star Coins. Bumping one is harmless!', 5000);
 }
 const MOON_FACTS = [
