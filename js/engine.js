@@ -1,0 +1,150 @@
+// Orbit Academy: shared Three.js renderer, scene switching, labels and helpers.
+import * as THREE from '../vendor/three.module.min.js';
+export { THREE };
+
+const canvas = document.getElementById('gl');
+export const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+let cur = null;           // current scene controller
+let last = performance.now();
+const labels = [];        // {el, obj, y}
+const labelLayer = document.getElementById('labels');
+
+export function size() { return { w: window.innerWidth, h: window.innerHeight }; }
+function resize() {
+  const { w, h } = size();
+  renderer.setSize(w, h, false);
+  if (cur && cur.camera) { cur.camera.aspect = w / h; cur.camera.updateProjectionMatrix(); }
+}
+window.addEventListener('resize', resize);
+
+/** Switch the 3D scene. ctl = {scene, camera, update(dt,t), onTap(x,y,ev), onDown, onMove, onUp, dispose()} */
+export function setScene(ctl) {
+  if (cur && cur.dispose) cur.dispose();
+  if (cur && cur.scene && cur.scene !== ctl.scene) disposeScene(cur.scene);
+  // keep only labels that belong to the new scene
+  const rootOf = o => { while (o.parent) o = o.parent; return o; };
+  for (let i = labels.length - 1; i >= 0; i--) if (rootOf(labels[i].obj) !== ctl.scene) { labels[i].el.remove(); labels.splice(i, 1); }
+  cur = ctl;
+  resize();
+}
+export function current() { return cur; }
+
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (cur) {
+    if (cur.update) cur.update(dt, now / 1000);
+    if (cur.scene && cur.camera) renderer.render(cur.scene, cur.camera);
+    placeLabels();
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+// ---- pointer routing (tap vs drag) ----
+let down = null;
+canvas.addEventListener('pointerdown', e => {
+  down = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId };
+  if (cur && cur.onDown) cur.onDown(e);
+});
+canvas.addEventListener('pointermove', e => { if (cur && cur.onMove) cur.onMove(e); });
+canvas.addEventListener('pointerup', e => {
+  if (cur && cur.onUp) cur.onUp(e);
+  if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 14 && performance.now() - down.t < 600) {
+    if (cur && cur.onTap) cur.onTap(e.clientX, e.clientY, e);
+  }
+  down = null;
+});
+canvas.addEventListener('pointercancel', e => { if (cur && cur.onUp) cur.onUp(e); down = null; });
+
+// ---- floating HTML labels attached to 3D objects ----
+export function addLabel(obj, html, y = 2, cls = '') {
+  const el = document.createElement('div');
+  el.className = 'tag3d ' + cls; el.innerHTML = html;
+  labelLayer.appendChild(el);
+  const L = { el, obj, y }; labels.push(L); return L;
+}
+export function clearLabels() { labels.length = 0; labelLayer.innerHTML = ''; }
+const v = new THREE.Vector3();
+function placeLabels() {
+  if (!cur || !cur.camera) return;
+  const { w, h } = size();
+  for (const L of labels) {
+    L.obj.getWorldPosition(v); v.y += L.y; v.project(cur.camera);
+    const vis = v.z < 1 && Math.abs(v.x) < 1.2 && Math.abs(v.y) < 1.2 && !L.hidden;
+    L.el.style.display = vis ? '' : 'none';
+    if (vis) L.el.style.transform = `translate(${(v.x * .5 + .5) * w}px,${(-v.y * .5 + .5) * h}px) translate(-50%,-100%)`;
+  }
+}
+
+// ---- helpers ----
+const matCache = new Map();
+export function M(color, opt = {}) {
+  const key = color + JSON.stringify(opt);
+  if (!opt.unique && matCache.has(key)) return matCache.get(key);
+  const m = new THREE.MeshStandardMaterial({ color, roughness: opt.r ?? 0.6, metalness: opt.metal ?? 0, emissive: opt.e ?? 0x000000, emissiveIntensity: opt.ei ?? 1, transparent: !!opt.op, opacity: opt.op ?? 1, flatShading: !!opt.flat, side: opt.side ?? THREE.FrontSide });
+  if (!opt.unique) matCache.set(key, m);
+  return m;
+}
+export function mesh(geo, mat, x = 0, y = 0, z = 0) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); return m; }
+export function lights(scene, { sky = 0xbfd9ff, ground = 0x3a2f66, hemi = 0.9, key = 1.5, rim = 0.8, keyColor = 0xfff0d6, rimColor = 0x7fb2ff } = {}) {
+  scene.add(new THREE.HemisphereLight(sky, ground, hemi));
+  const k = new THREE.DirectionalLight(keyColor, key); k.position.set(6, 9, 7); scene.add(k);
+  const r = new THREE.DirectionalLight(rimColor, rim); r.position.set(-7, 4, -6); scene.add(r);
+  return { k, r };
+}
+/** soft round shadow decal */
+let shadowTex = null;
+export function blobShadow(radius = 0.6) {
+  if (!shadowTex) {
+    const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(0,0,0,.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64); shadowTex = new THREE.CanvasTexture(c);
+  }
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(radius * 2, radius * 2), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.renderOrder = 1; return m;
+}
+export function glowSprite(color = 0xffc22e, size = 2) {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  s.scale.set(size, size, 1); return s;
+}
+export function gradientSky(top, bottom) {
+  const geo = new THREE.SphereGeometry(400, 32, 16);
+  const mat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { a: { value: new THREE.Color(top) }, b: { value: new THREE.Color(bottom) } },
+    vertexShader: 'varying float h; void main(){ h = normalize(position).y; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader: 'uniform vec3 a; uniform vec3 b; varying float h; void main(){ gl_FragColor = vec4(mix(b,a,clamp(h*1.4+0.25,0.0,1.0)),1.0);}' });
+  return new THREE.Mesh(geo, mat);
+}
+export function starField(n = 1500, r = 300, size = 1.4) {
+  const g = new THREE.BufferGeometry(); const p = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const u = Math.random() * 2 - 1, t = Math.random() * Math.PI * 2, s = Math.sqrt(1 - u * u); const rr = r * (0.8 + Math.random() * 0.2); p.set([s * Math.cos(t) * rr, u * rr, s * Math.sin(t) * rr], i * 3); }
+  g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  return new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size, sizeAttenuation: false, transparent: true, opacity: 0.85 }));
+}
+export function disposeScene(scene) {
+  scene.traverse(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) { (Array.isArray(m) ? m : [m]).forEach(x => { if (x.map && x.map !== shadowTex) x.map.dispose(); x.dispose(); }); } });
+}
+/** raycast a screen point against objects */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+export function pick(x, y, camera, objects) {
+  const { w, h } = size(); ndc.set(x / w * 2 - 1, -y / h * 2 + 1); ray.setFromCamera(ndc, camera);
+  return ray.intersectObjects(objects, true)[0] || null;
+}
+/** snapshot a little scene to a data URL (for profile cards) */
+export function snapshot(object, w = 256, h = 256, bg = null) {
+  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  r.setSize(w, h); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping;
+  const s = new THREE.Scene(); lights(s); const cam = new THREE.PerspectiveCamera(30, w / h, 0.1, 50);
+  cam.position.set(0, 1.25, 4.4); cam.lookAt(0, 0.95, 0);
+  const clone = object.clone(true); clone.rotation.set(0, -0.35, 0); s.add(clone);
+  if (bg) s.background = new THREE.Color(bg);
+  r.render(s, cam); const url = r.domElement.toDataURL('image/png'); r.dispose(); r.forceContextLoss?.();
+  return url;
+}

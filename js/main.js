@@ -1,0 +1,417 @@
+// Orbit Academy: game flow and screens.
+import { snapshot } from './engine.js';
+import * as store from './store.js';
+import { $, esc, ui, hud, modal, toast, speak, stopSpeaking, sfx, setSound, SPROCKET, say, SUBJ, LANGS, LANG_HELLO, plain } from './ui.js';
+import { buildAvatar, defaultLook, randomLook, SPECIES, HAIR, HAIR_COLOURS, OUTFITS, OUTFIT_COLOURS, HATS, EYEWEAR, BACKS, EYE_COLOURS } from './avatar.js';
+import { spaceScene } from './scenes/space.js';
+import { creatorScene } from './scenes/creator.js';
+import { hubScene } from './scenes/hub.js';
+import { reefScene } from './scenes/reef.js';
+import { flightScene } from './scenes/flight.js';
+import { dealZone, similar, renderQuestion, trainingBay, fieldGuide, openLesson, LESSONS } from './quiz.js';
+import { skySVG, moon as moonNow, moonPhase, planets, distanceKm } from './sky.js';
+import { PAINTS, TRAILS } from './models.js';
+
+const VERSION = 'Test build 1';
+const fmt = n => n.toLocaleString('en-AU');
+const P = () => store.profile();
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const standalone = () => navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+const btnSprocket = (s = 64) => SPROCKET.replace('class="bot"', `class="bot" style="width:${s}px;height:${s}px"`);
+document.addEventListener('click', e => { if (e.target.closest('button')) sfx.tap(); }, true);
+
+/* ================= Title ================= */
+function title() {
+  hud(); modal(null); spaceScene();
+  ui(`<div class="screen" style="pointer-events:none"><div style="pointer-events:auto;text-align:center">
+    <div class="title">Orbit Academy</div><div class="sub">Explore the solar system. Learn on every world.</div>
+    <div class="row"><button class="btn red" id="play" style="font-size:30px;padding:18px 46px">▶ Play</button></div>
+    ${isIOS && !standalone() ? '<div class="row" style="margin-top:18px"><button class="btn small ghost" id="install">📲 Install on this iPad</button></div>' : ''}
+    <div style="color:#aeb6dc;margin-top:24px;font-size:14px">${VERSION} · Earth, Reef Dive and a flight to the Moon</div></div></div>`);
+  $('#play').onclick = () => profilesScreen();
+  const ins = $('#install'); if (ins) ins.onclick = installHelp;
+}
+function installHelp() {
+  modal(`<div class="panel" style="max-width:560px"><h2>Install Orbit Academy</h2>
+    <ol style="font-size:19px;line-height:1.6;padding-left:22px"><li>Tap the <b>Share</b> button in Safari (the square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li><li>Open Orbit Academy from the Home Screen from now on.</li></ol>
+    <p class="muted">Installing makes it work offline and stops Safari from clearing saved progress.</p>
+    <div class="row"><button class="btn" id="ok">Got it</button></div></div>`);
+  $('#ok').onclick = () => modal(null);
+}
+
+/* ================= Profiles ================= */
+function profilesScreen() {
+  hud(); modal(null); spaceScene();
+  const ps = store.profiles();
+  ui(`<div class="screen"><div class="title" style="font-size:46px">Who is exploring today?</div><div class="sub">Each explorer has their own progress, saved on this iPad only.</div>
+    <div class="cards">${ps.map(p => `<button class="pcard" data-id="${p.id}"><img src="${p.thumb || ''}" alt=""><div class="nm">${esc(p.name)}</div><div class="meta">Year ${p.year} · ${LANGS[p.lang]} · ${fmt(p.coins)} <span class="coin"></span></div></button>`).join('')}
+    <button class="pcard add" id="new"><b>+</b><div class="nm">New explorer</div></button></div>
+    <div class="row" style="margin-top:18px"><button class="btn small ghost" id="restore">Restore from a backup code</button><button class="btn small ghost" id="back">◀ Back</button></div></div>`);
+  ui().querySelectorAll('[data-id]').forEach(b => b.onclick = () => { store.select(b.dataset.id); const p = P(); applySettings(p); p.seenBriefing ? hubScreen() : briefing(); });
+  $('#new').onclick = () => creatorScreen(null);
+  $('#back').onclick = title;
+  $('#restore').onclick = () => {
+    modal(`<div class="panel" style="max-width:600px;width:100%"><h2>Restore from a backup code</h2><p>Paste the code from Settings on the old iPad, then type the explorer's name.</p>
+      <textarea id="code" class="name" style="height:120px;font-size:14px" placeholder="OA1-…"></textarea><input id="nm" class="name" style="margin-top:10px" placeholder="Name or nickname" maxlength="16">
+      <div class="row" style="margin-top:14px"><button class="btn ghost" id="cancel">Cancel</button><button class="btn green" id="go">Restore</button></div></div>`);
+    $('#cancel').onclick = () => modal(null);
+    $('#go').onclick = () => { try { const nm = $('#nm').value.trim() || 'Explorer'; const p = store.restore($('#code').value, nm); p.thumb = snapshot(buildAvatar(p.look)); store.save(); modal(null); toast('Progress restored! 🎉'); profilesScreen(); } catch (e) { toast('That code didn\'t work. Check it was copied in full.'); } };
+  };
+}
+
+/* ================= Character creator ================= */
+function creatorScreen(existing) {
+  hud(); modal(null);
+  let look = existing ? { ...existing.look } : defaultLook('human');
+  let name = existing ? existing.name : '';
+  const stage = creatorScene(look);
+  let tab = 'body';
+  const sw = (key, list) => `<div class="opt">${list.map(c => `<button class="sw" style="background:${c}" data-k="${key}" data-v="${c}" aria-pressed="${look[key] === c}" aria-label="colour"></button>`).join('')}</div>`;
+  const ch = (key, obj) => `<div class="opt">${Object.entries(obj).map(([v, t]) => `<button data-k="${key}" data-v="${v}" aria-pressed="${look[key] === v}">${t}</button>`).join('')}</div>`;
+  const draw = () => {
+    const sp = SPECIES[look.species];
+    const body = {
+      body: `<div class="lbl">Explorer</div>${ch('species', Object.fromEntries(Object.entries(SPECIES).map(([k, v]) => [k, v.name])))}
+        <div class="lbl">${sp.label}</div>${sw('colour', sp.colours)}
+        <div class="lbl">Eyes</div>${sw('eyes', EYE_COLOURS)}
+        ${look.species === 'human' ? `<div class="lbl">Hair</div>${ch('hair', Object.fromEntries(HAIR.map(h => [h, h[0].toUpperCase() + h.slice(1)])))}<div class="lbl">Hair colour</div>${sw('hairColour', HAIR_COLOURS)}` : ''}`,
+      outfit: `<div class="lbl">Outfit</div>${ch('outfit', OUTFITS)}<div class="lbl">Outfit colour</div>${sw('outfitColour', OUTFIT_COLOURS)}`,
+      hats: `<div class="lbl">Hat</div>${ch('hat', HATS)}<div class="lbl">Hat colour</div>${sw('hatColour', OUTFIT_COLOURS)}`,
+      extras: `<div class="lbl">Eyewear</div>${ch('eyewear', EYEWEAR)}<div class="lbl">On your back</div>${ch('back', BACKS)}`,
+      name: `<div class="lbl">Explorer name</div><input class="name" id="nm" maxlength="16" placeholder="First name or nickname" value="${esc(name)}"><p class="muted" style="font-size:15px">Only a first name or nickname, please. It stays on this iPad.</p>`,
+    }[tab];
+    ui(`<div class="creator"><div class="tabs">${[['body', '🐾 Body'], ['outfit', '👕 Outfit'], ['hats', '🎩 Hats'], ['extras', '🕶️ Extras'], ['name', '✏️ Name']].map(([k, t]) => `<button data-tab="${k}" aria-pressed="${tab === k}">${t}</button>`).join('')}</div>
+      <div class="body">${body}</div>
+      <div class="foot"><button class="btn small ghost" id="rand">🎲 Surprise me</button><span style="flex:1"></span><button class="btn small ghost" id="cancel">Cancel</button><button class="btn green" id="done">${existing ? 'Save' : 'Next ▶'}</button></div></div>
+      <div style="position:fixed;left:calc(18px + var(--safe-l));top:calc(16px + var(--safe-t));color:#fff" class="f"><span style="font-size:32px">Make your explorer</span><div style="font-family:Nunito;opacity:.85">Drag to spin. More outfits are coming to the Hangar shop.</div></div>`);
+    const nm = $('#nm'); if (nm) nm.oninput = () => { name = nm.value; };
+    ui().querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); });
+    ui().querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+      const k = b.dataset.k, v = b.dataset.v; look[k] = v;
+      if (k === 'species') look.colour = SPECIES[v].colours[1] || SPECIES[v].colours[0];
+      stage.setLook(look); draw();
+    });
+    $('#rand').onclick = () => { look = randomLook(); stage.setLook(look); draw(); };
+    $('#cancel').onclick = () => existing ? hubScreen() : profilesScreen();
+    $('#done').onclick = () => {
+      name = (name || '').trim();
+      if (!name) { tab = 'name'; draw(); toast('Type a name for your explorer'); setTimeout(() => $('#nm') && $('#nm').focus(), 50); return; }
+      const thumb = snapshot(buildAvatar(look));
+      if (existing) { existing.look = look; existing.name = name; existing.thumb = thumb; store.save(); toast('Looking great! ✨'); hubScreen(); }
+      else { const p = store.newProfile(name, look); p.thumb = thumb; store.save(); setupScreen(p, true); }
+    };
+  };
+  draw();
+}
+
+/* ================= Year level and language ================= */
+function setupScreen(p, isNew) {
+  hud(); modal(null); spaceScene();
+  let year = p.year, lang = p.lang;
+  let handler = null;
+  const draw = () => { ui(`<div class="screen"><div class="panel" style="max-width:760px;width:100%">
+    <h2 style="font-size:30px">Which year are you in, ${esc(p.name)}?</h2>
+    <div class="opt" style="margin:14px 0 22px">${[3, 4, 5, 6, 7].map(y => `<button data-y="${y}" aria-pressed="${year === y}" style="font-size:26px;min-width:84px;min-height:70px">Year ${y}</button>`).join('')}</div>
+    <h2 style="font-size:26px">Pick a language to learn</h2>
+    <div class="opt" style="margin:14px 0 8px">${Object.entries(LANGS).map(([k, v]) => `<button data-l="${k}" aria-pressed="${lang === k}" style="min-width:130px;min-height:70px"><div style="font-size:22px">${LANG_HELLO[k]}</div><div style="font-size:14px;opacity:.8">${v}</div></button>`).join('')}</div>
+    <p class="muted">Questions follow the Australian Curriculum (version 9) for the year you pick. A grown-up can change this later in Settings.</p>
+    <div class="row" style="justify-content:flex-end"><button class="btn green" id="go">${isNew ? 'Let\'s go! ▶' : 'Save'}</button></div></div></div>`); ui().onclick = handler; };
+  handler = (e => {
+    const y = e.target.closest('[data-y]'), l = e.target.closest('[data-l]');
+    if (y) { year = +y.dataset.y; draw(); } if (l) { lang = l.dataset.l; speak(LANG_HELLO[lang], { fr: 'fr-FR', es: 'es-ES', zh: 'zh-CN', ja: 'ja-JP', de: 'de-DE' }[lang]); draw(); }
+    if (e.target.closest('#go')) { p.year = year; p.lang = lang; store.save(); isNew ? briefing() : hubScreen(); }
+  });
+  draw();
+}
+
+/* ================= Mission briefing ================= */
+function briefing() {
+  const p = P(); hud(); modal(null); spaceScene({ ship: p.ship });
+  const lines = [
+    `Hi ${esc(p.name)}! I'm Sprocket, your robot guide at Orbit Academy.`,
+    'Oh no! The Academy\'s Star Map has been scrambled, so our ship can\'t find its way between worlds.',
+    'On every world there are 4 beacons. Light a beacon by learning in its Training Bay and clearing its zone.',
+    'When a world\'s beacons are lit, our ship has the power to fly to the next world. Let\'s start right here on Earth!',
+  ];
+  let i = 0;
+  const draw = () => {
+    ui(''); const el = say(lines[i], { buttons: `<button class="btn small" id="nx">${i < lines.length - 1 ? 'Next ▶' : 'To Earth! 🌏'}</button><button class="btn small ghost" id="skip">Skip</button>` });
+    el.style.left = '50%'; el.style.transform = 'translateX(-50%)'; ui().appendChild(el);
+    $('#nx').onclick = () => { i++; if (i < lines.length) draw(); else done(); };
+    $('#skip').onclick = done;
+  };
+  const done = () => { p.seenBriefing = true; store.save(); stopSpeaking(); hubScreen(true); };
+  draw();
+}
+
+/* ================= HUD ================= */
+function topHud(extra = '') {
+  const p = P();
+  hud(`<div class="hudbar"><div class="chip"><img src="${p.thumb || ''}" alt="">${esc(p.name)} · Yr ${p.year}</div><div class="chip"><span class="coin"></span> <b id="coins">${fmt(p.coins)}</b></div>${extra}<span class="spacer"></span>
+    <button class="iconbtn" data-h="guide"><span class="e">📗</span>Field Guide</button><button class="iconbtn" data-h="settings"><span class="e">⚙️</span></button></div>`);
+  $('#hud').querySelector('[data-h=guide]').onclick = () => fieldGuide(P());
+  $('#hud').querySelector('[data-h=settings]').onclick = settings;
+}
+function updateCoins() { const c = $('#coins'); if (c) c.textContent = fmt(P().coins); }
+
+/* ================= Earth hub ================= */
+let hubStart = null;
+function hubScreen(first) {
+  const p = P(); modal(null); ui('');
+  const scene = hubScene(p, {
+    start: hubStart,
+    onZone: id => { hubStart = [0, 0, -11]; reefScreen(); },
+    onLocked: name => tip(`${name} opens in the full version. In this test build, the Reef Dive is ready to play!`),
+    onShop: () => shop(),
+    onDome: () => dome(),
+    onResults: () => results(),
+    onLaunch: () => launchPad(),
+  });
+  hubStart = null;
+  topHud(); scene.wave();
+  if (first) tip('Tap the ground to walk. Tap a place to go there. Try the 🤿 Reef Dive first!');
+}
+let tipT;
+function tip(text, ms = 6000) {
+  const old = document.querySelector('#ui .speech'); if (old) old.remove();
+  const el = say(text, { buttons: '<button class="btn small" data-x>OK</button>' }); ui().appendChild(el);
+  el.querySelector('[data-x]').onclick = () => el.remove();
+  clearTimeout(tipT); tipT = setTimeout(() => el.isConnected && el.remove(), ms);
+}
+
+/* ================= Reef Dive zone ================= */
+function reefScreen() {
+  const p = P(); ui(''); hud();
+  trainingBay(p, play => { if (play) startReef(); else hubScreen(); });
+}
+function startReef() {
+  const p = P(); modal(null); ui('');
+  const queue = dealZone(p); let firstTries = 0, coinsAt = p.coins, answered = 0, extras = 0;
+  const total = () => queue.length;
+  const scene = reefScene(p, {
+    count: queue.length,
+    onClam: i => {
+      const q = queue[i]; const host = document.createElement('div'); ui().appendChild(host);
+      renderQuestion(host, q, {
+        onCorrect: () => updateCoins(),
+        onDone: ({ firstTry }) => {
+          host.remove(); answered++; if (firstTry) firstTries++;
+          if (!firstTry && extras < 4 && !q.extra) { extras++; queue.push({ ...similar(q), extra: true }); scene.addClam(); tip('A similar question is waiting in a new clam. You\'ve got this!', 3500); }
+          scene.clamDone(i); pips();
+          if (i + 1 >= queue.length) finish();
+        },
+      });
+    },
+    onWrongClam: cur => tip(`Swim to the glowing clam number ${cur + 1} first.`, 3000),
+  });
+  window.__reef = scene;
+  const pips = () => { const el = $('#pips'); if (el) el.innerHTML = queue.map((_, k) => `<i class="${k < scene.current ? 'on' : ''}"></i>`).join(''); const c = $('#clamct'); if (c) c.textContent = `${Math.min(scene.current, total())} / ${total()}`; };
+  topHud(`<div class="chip">🦪 <span id="clamct"></span> <span class="pips" id="pips"></span></div>`);
+  $('#hud .hudbar').insertAdjacentHTML('afterbegin', '<button class="iconbtn" id="exit"><span class="e">◀</span>Leave</button>');
+  $('#exit').onclick = () => { modal(`<div class="panel center" style="max-width:520px"><h2>Leave the reef?</h2><p style="font-size:18px">Your coins are kept. Next time you dive, the clams start again.</p><div class="row"><button class="btn ghost" id="stay">Keep diving</button><button class="btn red" id="leave">Leave</button></div></div>`); $('#stay').onclick = () => modal(null); $('#leave').onclick = () => { modal(null); hubStart = [0, 0, -11]; hubScreen(); }; };
+  pips();
+  tip('Tap to swim. Swim to the glowing clam to open it. Each pearl holds a question!', 5000);
+  function finish() {
+    const key = `y${p.year}:earth:reef`; const firstClear = !p.beacons[key];
+    p.beacons[key] = true; store.addCoins(50); store.save(); updateCoins(); scene.celebrate(); sfx.fanfare();
+    const earned = P().coins - coinsAt;
+    const learned = [...new Set(queue.map(q => q.lesson))].map(id => LESSONS[id]?.title).filter(Boolean);
+    setTimeout(() => {
+      modal(`<div class="panel center" style="max-width:600px;width:100%"><div style="font-size:64px">🌟</div><h2 style="font-size:34px">Beacon relit!</h2>
+        <p style="font-size:20px">You answered all ${queue.length} questions. <b>${firstTries}</b> were right on the first try.</p>
+        <p style="font-size:24px" class="f">+${earned} <span class="coin"></span> Star Coins</p>
+        <div class="box" style="text-align:left">${btnSprocket(48)}<b>Today you practised:</b> ${learned.slice(0, 4).map(esc).join(', ')}.</div>
+        ${firstClear ? '<p class="muted">In this test build, lighting the Reef Dive beacon powers up the ship. Head to the 🚀 launch pad!</p>' : ''}
+        <div class="row" style="margin-top:10px"><button class="btn green" id="home">Back to the Hangar ▶</button></div></div>`);
+      $('#home').onclick = () => { modal(null); hubStart = [0, 0, -11]; hubScreen(); };
+    }, 1600);
+  }
+}
+
+/* ================= Launch pad, flight and the Moon ================= */
+function launchPad() {
+  const p = P(); const ready = !!p.beacons[`y${p.year}:earth:reef`];
+  const m = moonNow(); const ph = moonPhase();
+  modal(`<div class="big-panel"><div class="ph"><span style="font-size:32px">🚀</span><h2>Launch pad</h2><button class="btn small ghost" id="x">✕</button></div>
+    <div class="pb"><div class="grid2"><div>${skySVG(new Date(), 460, 460)}</div><div>
+      <h3 class="f" style="font-size:22px">Today's sky</h3>
+      <p style="font-size:18px">This map shows where the planets really are today, ${new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}. Your flight will head in the Moon's real direction.</p>
+      <div class="box"><b>The Moon today:</b> ${fmt(Math.round(m.km))} km away. It is a ${ph.name.toLowerCase()} (${Math.round(ph.lit * 100)}% lit).</div>
+      <div class="box" style="margin-top:10px">${ready ? '✅ <b>Beacon lit. Ship powered up!</b><br>Destination: the Moon.' : `🔒 <b>Not enough power yet.</b><br>Light the 🤿 Reef Dive beacon first. (In the full game, all 4 Earth beacons are needed.)`}</div>
+      <div class="row" style="margin-top:16px">${ready ? '<button class="btn red" id="hold" style="font-size:24px;min-width:240px;touch-action:none;user-select:none;-webkit-user-select:none">Hold to launch</button>' : ''}</div>
+    </div></div></div></div>`);
+  $('#x').onclick = () => modal(null);
+  const h = $('#hold'); if (!h) return;
+  let timer = null, n = 3;
+  const start = e => { e.preventDefault(); try { h.setPointerCapture(e.pointerId); } catch (_) {} n = 3; h.textContent = `${n}…`; sfx.tap(); timer = setInterval(() => { n--; if (n > 0) { h.textContent = `${n}…`; sfx.tap(); } else { clearInterval(timer); h.textContent = 'Lift-off! 🚀'; sfx.whoosh(); setTimeout(() => { modal(null); flight(); }, 500); } }, 700); };
+  const stop = () => { if (n > 0) { clearInterval(timer); h.textContent = 'Hold to launch'; } };
+  h.addEventListener('pointerdown', start); h.addEventListener('pointerup', stop); h.addEventListener('pointercancel', stop);
+}
+const SUN_FACTS = [
+  { at: 0.12, t: 'The Sun is a star. It is the closest star to Earth.' },
+  { at: 0.3, t: 'Sunlight takes about 8 minutes and 20 seconds to reach Earth.' },
+  { at: 0.5, t: 'About 109 Earths would fit side by side across the Sun.' },
+  { at: 0.68, t: 'Never look straight at the Sun, even with sunglasses. It can damage your eyes.' },
+  { at: 0.84, t: 'Moonlight is really sunlight bouncing off the Moon.' },
+];
+function flight() {
+  const p = P(); ui(''); hud();
+  let factEl = null;
+  const scene = flightScene(p, {
+    facts: SUN_FACTS,
+    onCoin: c => { const el = $('#fcoins'); if (el) el.textContent = c; },
+    onProgress: (prog, km) => { const b = $('#bar'), k = $('#km'); if (b) b.style.width = (prog * 100).toFixed(1) + '%'; if (k) k.textContent = fmt(km); },
+    onFact: f => { if (factEl) factEl.remove(); factEl = say(`☀️ ${f.t} <span class="muted">(The Sun is ${scene.sunDirFromRoute()}.)</span>`); factEl.style.bottom = 'auto'; factEl.style.top = 'calc(150px + var(--safe-t))'; factEl.style.left = '50%'; factEl.style.transform = 'translateX(-50%)'; ui().appendChild(factEl); const el = factEl; setTimeout(() => el.remove(), 7000); },
+    onArrive: coins => { store.addCoins(coins); store.save(); arrive(coins); },
+  });
+  window.__flight = scene;
+  hud(`<div class="hudbar"><div class="chip">🚀 To the Moon</div><div class="chip">☄️ <span id="fcoins">0</span> <span class="coin"></span></div><span class="spacer"></span></div>
+    <div class="progress">Real distance to the Moon: <b id="km">${fmt(Math.round(scene.moonKm))}</b> km<div class="tr"><i id="bar" style="width:0"></i></div></div>
+    <div class="stick" id="stick"><i></i></div><button class="fire" id="fire">FIRE</button>`);
+  const st = $('#stick'), knob = st.querySelector('i'); let sid = null;
+  const move = e => { const r = st.getBoundingClientRect(); let x = (e.clientX - r.left - r.width / 2) / (r.width / 2), y = (e.clientY - r.top - r.height / 2) / (r.height / 2); const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } knob.style.transform = `translate(${x * 45}px,${y * 45}px)`; scene.setJoy(x, y); };
+  st.addEventListener('pointerdown', e => { sid = e.pointerId; st.setPointerCapture(sid); move(e); });
+  st.addEventListener('pointermove', e => { if (e.pointerId === sid) move(e); });
+  const end = () => { sid = null; knob.style.transform = ''; scene.setJoy(0, 0); };
+  st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+  let fi = null; const f = $('#fire');
+  f.addEventListener('pointerdown', e => { e.preventDefault(); scene.fire(); fi = setInterval(() => scene.fire(), 120); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => f.addEventListener(ev, () => clearInterval(fi)));
+  // keyboard for testing on a computer
+  const keys = {}; const kd = e => { keys[e.key] = e.type === 'keydown'; scene.setJoy((keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0)); if (e.key === ' ' && e.type === 'keydown') scene.fire(); };
+  addEventListener('keydown', kd); addEventListener('keyup', kd);
+  flight.cleanup = () => { removeEventListener('keydown', kd); removeEventListener('keyup', kd); clearInterval(fi); };
+  tip('Steer with the stick. Tap FIRE to blast asteroids for Star Coins. Bumping one is harmless!', 5000);
+}
+const MOON_FACTS = [
+  'The Moon is about 384,400 km from Earth on average. Its distance changes a little every day, because its orbit is not a perfect circle.',
+  'The Moon makes no light of its own. It shines because it reflects sunlight.',
+  'The same side of the Moon always faces Earth.',
+  'On the Moon you weigh about one sixth of what you weigh on Earth, so you could jump much higher!',
+  'In July 1969, Apollo 11 astronauts Neil Armstrong and Buzz Aldrin became the first people to walk on the Moon. Dishes in Australia helped send the TV pictures around the world.',
+];
+function arrive(coins) {
+  flight.cleanup && flight.cleanup();
+  const p = P(); p.badges.moonVisit = true; store.save();
+  hud(); ui('');
+  modal(`<div class="big-panel"><div class="ph"><span style="font-size:34px">🌕</span><h2>You reached the Moon!</h2></div><div class="pb">
+    <p style="font-size:20px">You blasted <b>${coins}</b> asteroids and earned <b>${coins}</b> <span class="coin"></span>. Here's what Sprocket's scanners found:</p>
+    <div class="list">${MOON_FACTS.map(f => `<div class="fact"><button class="spk" data-say="${esc(f)}">🔊</button><div>${esc(f)}</div></div>`).join('')}</div>
+    <div class="box" style="margin-top:14px">${btnSprocket(48)} The Moon's 4 zones (Crater Hop, Moon Buggy Rally, Far Side Telescope and Apollo Trail) open in the full version. For now, let's fly home!</div>
+    <div class="row" style="margin-top:14px"><button class="btn green" id="home">🌏 Fly home to Earth</button></div></div></div>`);
+  $('#modal').querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say));
+  $('#home').onclick = () => { modal(null); hubStart = [8, 0, -2]; hubScreen(); toast('Welcome home! 🌏'); };
+}
+
+/* ================= Discovery Dome ================= */
+function dome() {
+  const p = P(); p.badges.earthDome = true; store.save();
+  const facts = [
+    ['🌍', 'Earth is the only place we know of with life. About 71% of its surface is covered by water.'],
+    ['☀️', 'Sunlight takes about 8 minutes and 20 seconds to travel from the Sun to Earth.'],
+    ['📐', 'Around 240 BC, a Greek scholar called Eratosthenes worked out roughly how big Earth is, using shadows and geometry.'],
+    ['🔄', 'Earth spins once a day, which gives us day and night. It travels around the Sun once a year.'],
+    ['🌀', 'Earth is tilted. That tilt is why we have seasons.'],
+  ];
+  const beliefs = [
+    ['🌐', 'Long ago, many people believed Earth sat still at the centre of the universe, with the Sun and planets going around it.'],
+    ['🪶', 'Aboriginal Australians see the "Emu in the Sky": dark dust shapes in the Milky Way. Its position through the year is linked with when emus lay their eggs.'],
+  ];
+  const card = ([e, t]) => `<div class="fact"><button class="spk" data-say="${esc(t)}">🔊</button><div><span style="font-size:26px">${e}</span> ${esc(t)}</div></div>`;
+  modal(`<div class="big-panel"><div class="ph"><span style="font-size:32px">🔭</span><h2>Discovery Dome: Earth</h2><button class="btn small ghost" id="x">✕</button></div><div class="pb">
+    <div class="list">${facts.map(card).join('')}</div><h3 class="f" style="margin:16px 0 8px;font-size:22px">What people believed</h3><div class="list">${beliefs.map(card).join('')}</div>
+    <h3 class="f" style="margin:16px 0 8px;font-size:22px">Nearby</h3><div class="list">${card(['🌙', 'The Moon is Earth\'s only natural satellite. You can fly there from the launch pad!'])}${card(['🛰️', 'The International Space Station orbits about 400 km above Earth and goes around roughly every 90 minutes.'])}</div>
+    <p class="muted">🏅 You earned the Earth Explorer badge for visiting the Discovery Dome.</p></div></div>`);
+  $('#x').onclick = () => modal(null);
+  $('#modal').querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say));
+}
+
+/* ================= Results board ================= */
+function results() {
+  const p = P();
+  const rows = Object.keys(SUBJ).map(k => { const s = p.stats[k] || { seen: 0, first: 0 }; return { k, name: k === 'language' ? LANGS[p.lang] : SUBJ[k].name, seen: s.seen, first: s.first, pct: s.seen ? Math.round(s.first / s.seen * 100) : null }; });
+  const ls = Object.entries(p.lessonStats).map(([id, s]) => ({ id, title: LESSONS[id]?.title || id, ...s, pct: s.first / s.seen }));
+  const strengths = ls.filter(l => l.seen >= 2 && l.pct >= 0.8).sort((a, b) => b.pct - a.pct).slice(0, 4);
+  const focus = ls.filter(l => l.seen >= 2 && l.pct < 0.6).sort((a, b) => a.pct - b.pct).slice(0, 4);
+  const recs = [];
+  focus.forEach(f => recs.push(`Reread "${f.title}" in the Field Guide, then dive again.`));
+  if (!p.beacons[`y${p.year}:earth:reef`]) recs.push('Light the Reef Dive beacon to power up the ship.');
+  else if (!p.badges.moonVisit) recs.push('Fly to the Moon from the launch pad.');
+  if (!recs.length) recs.push('Keep diving! Every dive deals new questions.');
+  const total = rows.reduce((a, r) => a + r.seen, 0);
+  modal(`<div class="big-panel"><div class="ph"><span style="font-size:32px">📊</span><h2>${esc(p.name)} · Year ${p.year}</h2><button class="btn small ghost" id="x">✕</button></div><div class="pb">
+    ${total ? '' : '<p style="font-size:19px">No answers yet. Play the Reef Dive and your results will appear here.</p>'}
+    <h3 class="f" style="font-size:20px">First-try accuracy by subject</h3>
+    ${rows.map(r => `<div class="bar"><span>${esc(r.name)}</span><i><i style="width:${r.pct ?? 0}%;background:${SUBJ[r.k].colour}"></i></i><b>${r.pct == null ? '–' : r.pct + '%'}</b></div>`).join('')}
+    <p class="muted" style="font-size:14px">${rows.filter(r => r.seen).map(r => `${r.name}: ${r.first} of ${r.seen}`).join(' · ')}</p>
+    <div class="grid2" style="margin-top:12px"><div class="box"><h3>💪 Strengths</h3>${strengths.length ? `<ul>${strengths.map(s => `<li>${esc(s.title)}: ${s.first} of ${s.seen} first try</li>`).join('')}</ul>` : '<p class="muted">Answer a few more questions to see strengths.</p>'}</div>
+    <div class="box"><h3>🎯 Focus areas</h3>${focus.length ? `<ul>${focus.map(s => `<li>${esc(s.title)}: ${s.first} of ${s.seen} first try</li>`).join('')}</ul>` : '<p class="muted">Nothing to worry about yet!</p>'}</div></div>
+    <div class="box" style="margin-top:12px"><h3>🧭 Recommendations</h3><ul>${recs.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>
+    <p class="muted" style="font-size:14px">Beacons: ${Object.keys(p.beacons).length} · Lessons in Field Guide: ${Object.keys(p.lessonsDone).length} · Star Coins: ${fmt(p.coins)}</p></div></div>`);
+  $('#x').onclick = () => modal(null);
+}
+
+/* ================= Hangar shop ================= */
+const SHOP = [
+  ...Object.keys(PAINTS).filter(k => k !== 'red').map(k => ({ id: 'paint-' + k, name: `${k[0].toUpperCase() + k.slice(1)} paint`, kind: 'Paint', price: 60, colour: PAINTS[k], apply: s => { s.paint = k; } })),
+  ...Object.keys(TRAILS).filter(k => k !== 'cyan').map(k => ({ id: 'trail-' + k, name: `${k[0].toUpperCase() + k.slice(1)} engine glow`, kind: 'Trail', price: 50, colour: TRAILS[k], apply: s => { s.trail = k; } })),
+  { id: 'boosters', name: 'Side boosters', kind: 'Looks', price: 120, colour: '#9aa3c7', apply: s => { s.boosters = true; } },
+  { id: 'laser2', name: 'Twin lasers (fire faster)', kind: 'Upgrade', price: 150, colour: '#7dfcff', apply: s => { s.laser = 2; } },
+  { id: 'shield', name: 'Bubble shield (asteroids bounce off)', kind: 'Upgrade', price: 200, colour: '#5ef0ff', apply: s => { s.shield = true; } },
+];
+function shop() {
+  const p = P();
+  const draw = () => modal(`<div class="big-panel"><div class="ph"><span style="font-size:32px">🛠️</span><h2>Hangar shop</h2><div class="chip" style="background:#161a33"><span class="coin"></span> ${fmt(p.coins)}</div><button class="btn small ghost" id="x">✕</button></div><div class="pb">
+    <p style="font-size:18px;margin-top:0">Spend Star Coins on your ship. Paint and glow change how it looks. Upgrades change how it flies.</p>
+    <div class="list">${SHOP.map(it => { const own = p.owned[it.id]; const using = (it.id.startsWith('paint-') && p.ship.paint === it.id.slice(6)) || (it.id.startsWith('trail-') && p.ship.trail === it.id.slice(6));
+      return `<div class="li"><span class="sw" style="background:${it.colour};flex:none"></span><div class="t"><b>${esc(it.name)}</b><span>${it.kind}</span></div>${own ? (it.kind === 'Paint' || it.kind === 'Trail' ? `<button class="btn small ${using ? 'green' : 'ghost'}" data-use="${it.id}">${using ? 'In use' : 'Use'}</button>` : '<span class="pill" style="background:#18a35d">Owned</span>') : `<button class="btn small yellow" data-buy="${it.id}" ${p.coins < it.price ? 'disabled' : ''}><span class="coin"></span> ${it.price}</button>`}</div>`; }).join('')}
+      <div class="li"><span class="sw" style="background:#ff5a36;flex:none"></span><div class="t"><b>Rocket red (starter paint)</b><span>Paint</span></div><button class="btn small ${p.ship.paint === 'red' ? 'green' : 'ghost'}" data-use="paint-red">${p.ship.paint === 'red' ? 'In use' : 'Use'}</button></div>
+      <div class="li"><span class="sw" style="background:#5ef0ff;flex:none"></span><div class="t"><b>Cyan engine glow (starter)</b><span>Trail</span></div><button class="btn small ${p.ship.trail === 'cyan' ? 'green' : 'ghost'}" data-use="trail-cyan">${p.ship.trail === 'cyan' ? 'In use' : 'Use'}</button></div>
+    </div><p class="muted">Your explorer's outfits can be changed any time in ⚙️ Settings → Change my explorer.</p></div></div>`);
+  draw();
+  const m = $('#modal');
+  const onClick = e => {
+    if (e.target.closest('#x')) { m.removeEventListener('click', onClick); modal(null); hubScreen(); return; }
+    const b = e.target.closest('[data-buy]'), u = e.target.closest('[data-use]');
+    if (b) { const it = SHOP.find(i => i.id === b.dataset.buy); if (p.coins >= it.price) { p.coins -= it.price; p.owned[it.id] = true; it.apply(p.ship); store.save(); sfx.coin(); toast(`🎉 ${esc(it.name)}!`); draw(); } }
+    if (u) { const id = u.dataset.use; if (id.startsWith('paint-')) p.ship.paint = id.slice(6); else p.ship.trail = id.slice(6); store.save(); draw(); }
+  };
+  m.addEventListener('click', onClick);
+}
+
+/* ================= Settings ================= */
+function applySettings(p) { setSound(p.settings.sound !== false); }
+function settings() {
+  const p = P();
+  modal(`<div class="big-panel"><div class="ph"><span style="font-size:32px">⚙️</span><h2>Settings</h2><button class="btn small ghost" id="x">✕</button></div><div class="pb">
+    <div class="list">
+      <div class="li"><div class="t"><b>Change my explorer</b><span>Species, colours, outfits and name</span></div><button class="btn small" id="edit">Open</button></div>
+      <div class="li"><div class="t"><b>Year level and language</b><span>Year ${p.year} · ${LANGS[p.lang]}</span></div><button class="btn small" id="year">Change</button></div>
+      <div class="li"><div class="t"><b>Sound effects</b><span>${p.settings.sound !== false ? 'On' : 'Off'}</span></div><button class="btn small ghost" id="snd">${p.settings.sound !== false ? 'Turn off' : 'Turn on'}</button></div>
+      <div class="li"><div class="t"><b>Read-aloud speed</b><span>${p.settings.voiceRate < 1 ? 'Slower' : 'Normal'}</span></div><button class="btn small ghost" id="rate">${p.settings.voiceRate < 1 ? 'Normal' : 'Slower'}</button><button class="btn small ghost" id="test">🔊 Test</button></div>
+      <div class="li"><div class="t"><b>Switch explorer</b><span>Go back to the profile cards</span></div><button class="btn small" id="sw">Switch</button></div>
+      <div class="li"><div class="t"><b>Backup code</b><span>Copies progress to a new iPad. It contains no name.</span></div><button class="btn small ghost" id="bk">Show code</button></div>
+      <div class="li"><div class="t"><b>"This looks wrong" reports</b><span>${p.reports.length} reported question${p.reports.length === 1 ? '' : 's'}</span></div><button class="btn small ghost" id="rep">View</button></div>
+      <div class="li"><div class="t"><b>Delete this explorer</b><span>Removes ${esc(p.name)}'s progress from this iPad</span></div><button class="btn small red" id="del">Delete</button></div>
+    </div><p class="muted" style="font-size:14px">${VERSION}. Tip for grown-ups: in iPad Settings → Accessibility → Spoken Content → Voices, download an enhanced English (Australia) voice and the voice for ${LANGS[p.lang]} for better read-aloud.</p></div></div>`);
+  $('#x').onclick = () => modal(null);
+  $('#edit').onclick = () => creatorScreen(p);
+  $('#year').onclick = () => setupScreen(p, false);
+  $('#snd').onclick = () => { p.settings.sound = p.settings.sound === false; store.save(); applySettings(p); settings(); };
+  $('#rate').onclick = () => { p.settings.voiceRate = p.settings.voiceRate < 1 ? 1 : 0.8; store.save(); settings(); };
+  $('#test').onclick = () => speak('G\'day! This is how questions will sound.', 'en-AU', p.settings.voiceRate);
+  $('#sw').onclick = () => profilesScreen();
+  $('#bk').onclick = () => { const code = store.backupCode(); modal(`<div class="panel" style="max-width:640px;width:100%"><h2>Backup code</h2><p>Copy this code and paste it into "Restore from a backup code" on the new iPad.</p><textarea class="name" style="height:160px;font-size:12px" readonly>${esc(code)}</textarea><div class="row" style="margin-top:12px"><button class="btn" id="cp">Copy</button><button class="btn ghost" id="bx">Done</button></div></div>`); $('#cp').onclick = () => { navigator.clipboard?.writeText(code).then(() => toast('Copied!'), () => toast('Press and hold the code to copy it')); }; $('#bx').onclick = settings; };
+  $('#rep').onclick = () => { modal(`<div class="panel" style="max-width:700px;width:100%;max-height:100%;overflow:auto"><h2>Reported questions</h2>${p.reports.length ? `<ol>${p.reports.map(r => `<li style="margin:6px 0">${esc(r.q)} <span class="muted">(${esc(r.id)}, ${new Date(r.at).toLocaleDateString('en-AU')})</span></li>`).join('')}</ol>` : '<p>No reports yet.</p>'}<div class="row"><button class="btn ghost" id="bx">Back</button>${p.reports.length ? '<button class="btn small ghost" id="clr">Clear list</button>' : ''}</div></div>`); $('#bx').onclick = settings; const c = $('#clr'); if (c) c.onclick = () => { p.reports = []; store.save(); settings(); }; };
+  $('#del').onclick = () => { modal(`<div class="panel center" style="max-width:520px"><h2>Delete ${esc(p.name)}?</h2><p style="font-size:18px">All of ${esc(p.name)}'s progress, coins and lessons on this iPad will be removed. This can't be undone unless you saved a backup code.</p><div class="row"><button class="btn ghost" id="no">Keep</button><button class="btn red" id="yes">Delete</button></div></div>`); $('#no').onclick = settings; $('#yes').onclick = () => { store.removeProfile(p.id); modal(null); profilesScreen(); }; };
+}
+
+/* ================= Boot ================= */
+function boot() {
+  const b = $('#boot'); b.style.opacity = '0'; setTimeout(() => b.remove(), 500);
+  if (P()) applySettings(P());
+  title();
+}
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+window.__flight = null; window.__oa = { store, title, hubScreen, startReef, reefScreen, dome, shop, settings, flight, results, launchPad, profilesScreen, creatorScreen };
+document.fonts?.ready.then(boot, boot) ?? boot();

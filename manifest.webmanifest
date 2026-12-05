@@ -1,0 +1,17 @@
+{
+  "name": "Orbit Academy",
+  "short_name": "Orbit Academy",
+  "description": "A space learning adventure for explorers in Years 3 to 7.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#121b52",
+  "theme_color": "#121b52",
+  "lang": "en-AU",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

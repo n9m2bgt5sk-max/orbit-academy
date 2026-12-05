@@ -1,0 +1,117 @@
+// Earth Hangar hub: tap to walk. Zone portals with beacons, Hangar shop, launch pad, Discovery Dome, Results board.
+import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, pick, gradientSky, glowSprite } from '../engine.js';
+import { buildAvatar, animate, wave } from '../avatar.js';
+import { buildRocket, buildSprocket, beacon, tree, rock } from '../models.js';
+
+export function hubScene(p, cb) {
+  const scene = new THREE.Scene();
+  scene.add(gradientSky('#5fb6ff', '#d8f0ff')); scene.fog = new THREE.Fog('#bfe3ff', 40, 120);
+  lights(scene, { sky: 0xdff1ff, ground: 0x4c7a3a, hemi: 1.0, key: 1.6, rim: 0.6 });
+  // ocean and island
+  const sea = mesh(new THREE.CircleGeometry(200, 64), M('#2a9df4', { r: 0.25 }), 0, -0.35, 0); sea.rotation.x = -Math.PI / 2; scene.add(sea);
+  const sand = mesh(new THREE.CylinderGeometry(25, 26.5, 0.6, 72), M('#f3d9a0'), 0, -0.3, 0); scene.add(sand);
+  const grass = mesh(new THREE.CylinderGeometry(21.5, 22.5, 0.5, 72), M('#5cc062'), 0, -0.12, 0); scene.add(grass);
+  const ground = [grass, sand];
+  for (const [x, z, r] of [[-15, -8, 4], [15, -9, 3.5], [-6, 14, 3], [16, 10, 2.6]]) { const h = mesh(new THREE.SphereGeometry(r, 24, 12), M('#4fb257'), x, -r * 0.7, z); scene.add(h); }
+  // path stones
+  for (let i = 0; i < 9; i++) { const s = mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.08, 16), M('#e7dcc4'), Math.sin(i * 0.5) * 0.6, 0.14, 3 - i * 2); scene.add(s); }
+  // trees and rocks
+  const trees = [[-17, 0], [-14, 12], [-9, 16], [10, 15], [17, -2], [-18, -4], [4, 18], [-3, -17], [12, -15], [19, 5]];
+  trees.forEach(([x, z], i) => { const t = tree(Math.hypot(x, z) > 17 ? 'palm' : 'gum'); t.position.set(x, 0.1, z); t.rotation.y = i; t.scale.setScalar(1.3); scene.add(t); });
+  [[-5, 8], [8, -1], [-12, -1], [3, 10]].forEach(([x, z]) => { const r = rock(0.6); r.position.set(x, 0.2, z); scene.add(r); });
+
+  const interact = [];   // {obj, at:Vector3, fn}
+  const pickables = [];
+  const addI = (obj, at, fn, name) => { obj.userData.ia = { at: new THREE.Vector3(...at), fn, name }; pickables.push(obj); };
+
+  // Hangar shop
+  const hangar = new THREE.Group(); hangar.position.set(-8, 0, -4); scene.add(hangar);
+  hangar.add(mesh(new THREE.BoxGeometry(6, 3.6, 4.5), M('#e8ecff'), 0, 1.8, 0));
+  const roof = mesh(new THREE.CylinderGeometry(3.4, 3.4, 4.7, 3, 1), M('#ff5a36'), 0, 4.2, 0); roof.rotation.z = Math.PI / 2; roof.rotation.y = Math.PI / 2; roof.scale.set(0.6, 1, 1.05); hangar.add(roof);
+  hangar.add(mesh(new THREE.BoxGeometry(3, 2.6, 0.1), M('#20243a'), 0, 1.3, 2.26));
+  hangar.add(mesh(new THREE.BoxGeometry(2.2, 0.5, 0.15), M('#ffc22e'), 0, 3.0, 2.3));
+  addI(hangar, [-8, 0, -0.8], () => cb.onShop(), 'Hangar shop'); addLabel(hangar, '🛠️ Hangar shop', 5.4);
+
+  // Results board
+  const board = new THREE.Group(); board.position.set(-2.5, 0, -6.5); scene.add(board);
+  [-0.9, 0.9].forEach(x => board.add(mesh(new THREE.CylinderGeometry(0.1, 0.1, 2.2), M('#8a5634'), x, 1.1, 0)));
+  board.add(mesh(new THREE.BoxGeometry(2.4, 1.6, 0.15), M('#2b5cff'), 0, 2.1, 0));
+  [[0.6, '#ffc22e'], [0.9, '#18a35d'], [0.4, '#ff5a36']].forEach(([w, c], i) => board.add(mesh(new THREE.BoxGeometry(w * 1.8, 0.22, 0.05), M(c), -0.9 + w * 0.9, 2.5 - i * 0.38, 0.1)));
+  addI(board, [-2.5, 0, -4.8], () => cb.onResults(), 'Results'); addLabel(board, '📊 Results board', 3.2);
+
+  // Launch pad and rocket
+  const pad = new THREE.Group(); pad.position.set(8, 0, -6); scene.add(pad);
+  pad.add(mesh(new THREE.CylinderGeometry(3, 3.2, 0.4, 40), M('#9aa3c7'), 0, 0.2, 0));
+  pad.add(mesh(new THREE.TorusGeometry(2.5, 0.08, 8, 48), M('#ffc22e', { e: 0x664400 }), 0, 0.42, 0).rotateX(Math.PI / 2));
+  const rocket = buildRocket(p.ship); rocket.scale.setScalar(1.7); rocket.position.y = 2.6; pad.add(rocket); rocket.userData.flame.visible = false;
+  addI(pad, [8, 0, -2.4], () => cb.onLaunch(), 'Launch pad');
+  const padLabel = addLabel(pad, '', 6.4);
+
+  // Discovery Dome
+  const dome = new THREE.Group(); dome.position.set(8, 0, 7); scene.add(dome);
+  dome.add(mesh(new THREE.CylinderGeometry(3, 3.1, 0.4, 40), M('#e8ecff'), 0, 0.2, 0));
+  dome.add(mesh(new THREE.SphereGeometry(2.8, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), M('#bfe6ff', { op: 0.55, r: 0.1, unique: true }), 0, 0.4, 0));
+  const globe = mesh(new THREE.SphereGeometry(0.9, 24, 16), M('#2f8cff'), 0, 1.5, 0); dome.add(globe);
+  addI(dome, [8, 0, 3.6], () => cb.onDome(), 'Discovery Dome'); addLabel(dome, '🔭 Discovery Dome', 3.8);
+
+  // Zone portals
+  const zones = [
+    { id: 'reef', name: 'Reef Dive', pos: [0, 0, -15], col: '#1fb5d6', open: true },
+    { id: 'outback', name: 'Outback Ranger', pos: [-14, 0, 5], col: '#e0623a', open: false },
+    { id: 'rainforest', name: 'Rainforest Zipline', pos: [15, 0, -1], col: '#18a35d', open: false },
+    { id: 'mission', name: 'Mission Control', pos: [-3, 0, 13], col: '#8a4dff', open: false },
+  ];
+  const beacons = {};
+  zones.forEach(z => {
+    const g = new THREE.Group(); g.position.set(...z.pos); g.lookAt(0, 0, 0); scene.add(g);
+    const arch = mesh(new THREE.TorusGeometry(1.8, 0.35, 14, 32, Math.PI), M(z.col), 0, 0.2, 0); g.add(arch);
+    const fill = mesh(new THREE.CircleGeometry(1.5, 32, 0, Math.PI), M(z.open ? '#7fe8ff' : '#20243a', { op: z.open ? 0.6 : 0.8, unique: true, e: z.open ? 0x1a7a99 : 0, side: THREE.DoubleSide }), 0, 0.2, 0); g.add(fill);
+    const b = beacon(!!p.beacons[`y${p.year}:earth:${z.id}`]); b.position.set(2.8, 0, 0); g.add(b); beacons[z.id] = b;
+    const at = new THREE.Vector3(...z.pos).multiplyScalar(0.8);
+    addI(g, [at.x, 0, at.z], () => z.open ? cb.onZone(z.id) : cb.onLocked(z.name), z.name);
+    addLabel(g, z.open ? `🤿 ${z.name}` : `🔒 ${z.name}`, 2.6, z.open ? '' : 'lock');
+  });
+  const lit = zones.filter(z => p.beacons[`y${p.year}:earth:${z.id}`]).length;
+  padLabel.el.innerHTML = `🚀 Launch pad · ${lit} of 4 beacons`;
+
+  // explorer and Sprocket
+  const av = buildAvatar(p.look); av.position.set(0, 0.1, 4); scene.add(av);
+  const sh = blobShadow(0.7); scene.add(sh);
+  const bot = buildSprocket(); bot.position.set(1.5, 2, 4); scene.add(bot);
+  const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 400);
+  let target = null, pending = null; const tmp = new THREE.Vector3();
+  const marker = mesh(new THREE.TorusGeometry(0.5, 0.08, 8, 24), M('#ffffff', { op: 0.8, unique: true }), 0, 0.2, 0); marker.rotation.x = Math.PI / 2; marker.visible = false; scene.add(marker);
+  if (cb.start) { av.position.set(...cb.start); }
+  const camOff = new THREE.Vector3(0, 12, 15.5);
+  camera.position.copy(av.position).add(camOff);
+
+  const ctl = {
+    scene, camera,
+    update(dt, t) {
+      let state = 'idle';
+      if (target) {
+        tmp.copy(target).sub(av.position); tmp.y = 0; const d = tmp.length();
+        if (d < 0.15) { target = null; marker.visible = false; if (pending) { const f = pending; pending = null; f(); } }
+        else { state = 'walk'; tmp.normalize(); const step = Math.min(d, 6 * dt); av.position.addScaledVector(tmp, step); av.rotation.y = Math.atan2(tmp.x, tmp.z); }
+      }
+      // keep on the island
+      const r = Math.hypot(av.position.x, av.position.z); if (r > 23) av.position.multiplyScalar(23 / r);
+      animate(av, t, dt, state);
+      sh.position.set(av.position.x, 0.16, av.position.z);
+      // Sprocket floats beside the explorer
+      tmp.set(av.position.x + 1.4, 2.1 + Math.sin(t * 2) * 0.15, av.position.z + 0.6); bot.position.lerp(tmp, Math.min(1, dt * 3)); bot.rotation.y = av.rotation.y * 0.5;
+      tmp.copy(av.position).add(camOff); camera.position.lerp(tmp, Math.min(1, dt * 3)); camera.lookAt(av.position.x, av.position.y + 1, av.position.z - 1);
+      rocket.position.y = 2.6 + Math.sin(t * 1.5) * 0.04; globe.rotation.y += dt * 0.4; marker.rotation.z += dt * 2;
+      sea.material.color.setHSL(0.57, 0.85, 0.53 + Math.sin(t * 0.7) * 0.015);
+    },
+    onTap(x, y) {
+      const hit = pick(x, y, camera, [...pickables, ...ground]); if (!hit) return;
+      let o = hit.object; while (o && !o.userData.ia && o.parent) o = o.parent;
+      if (o && o.userData.ia) { const ia = o.userData.ia; target = ia.at.clone(); pending = ia.fn; marker.visible = false; return; }
+      target = hit.point.clone(); target.y = 0; pending = null; marker.position.set(target.x, 0.2, target.z); marker.visible = true;
+    },
+    wave() { wave(av); }, avatar: av, setBeacon(id, on) { beacons[id] && beacons[id].userData.setLit(on); },
+  };
+  setScene(ctl);
+  return ctl;
+}
