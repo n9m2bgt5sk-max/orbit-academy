@@ -6,7 +6,7 @@ for d, _, fs in sorted(os.walk(root)):
     if '/dev' in d or '/.git' in d: continue
     for f in sorted(fs):
         rel = os.path.relpath(os.path.join(d, f), root).replace(os.sep, '/')
-        if rel in ('sw.js', 'sw.template.js', 'package.json', 'REVIEW.md', 'QUESTIONS.md', 'README.md', 'LICENSE', '.nojekyll') or rel.startswith('tools/'): continue
+        if rel in ('sw.js', 'sw.template.js', 'package.json', 'REVIEW.md', 'QUESTIONS.md', 'README.md', 'LICENSE', '.nojekyll') or rel.startswith('tools/') or rel.startswith('.'): continue
         files.append('./' + rel); h.update(rel.encode()); h.update(open(os.path.join(d, f), 'rb').read())
 files.insert(0, './')
 ver = 'oa-' + h.hexdigest()[:12]

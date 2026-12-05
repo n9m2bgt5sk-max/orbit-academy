@@ -285,6 +285,7 @@ function flight() {
   const end = () => { sid = null; knob.style.transform = ''; scene.setJoy(0, 0); };
   st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
   let fi = null; const f = $('#fire');
+  [st, f].forEach(el => el.addEventListener('touchstart', e => e.preventDefault(), { passive: false }));   // no zoom or text selection while steering and firing
   f.addEventListener('pointerdown', e => { e.preventDefault(); scene.fire(); fi = setInterval(() => scene.fire(), 120); });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => f.addEventListener(ev, () => clearInterval(fi)));
   // keyboard for testing on a computer
