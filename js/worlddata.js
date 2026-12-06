@@ -179,6 +179,88 @@ export const WORLDS = {
       ['🌾', 'The Romans named Saturn after their god of farming and harvests. Saturday is named after Saturn too.'],
     ],
   },
+  uranus: {
+    name: 'Uranus', the: 'Uranus', emoji: '🩵', base: 'Miranda Base', gravity: 0.01,
+    hubTip: 'Welcome to Miranda Base, on one of Uranus\'s moons! Miranda has the tallest cliff known in the solar system. Gravity here is so weak that you could jump very high. Follow the yellow arrow to your first beacon.',
+    // Miranda: no air, black sky, Uranus a pale blue-green ball; a patchwork of grey and white ice
+    env: { space: true, light: { sky: 0xe8f4ff, ground: 0x4a5058, hemi: 1.0, key: 1.7, keyColor: 0xf0f8ff, rim: 0.9, rimColor: 0xa8f0f0 },
+      G: { far: '#c9ced6', plain: '#d6dbe2', rim: '#a9b0ba', floor: '#bcc3cc', speck: '#8a929e', speck2: '#f4f8fc', peb: ['#9aa2ae', '#b8c0ca', '#e2e8ee'] },
+      craters: true, sky3d: [{ kind: 'planet', name: 'uranus', at: [-35, 18, -150], size: 30 }, { kind: 'sun', at: [80, 55, -190], size: 3 }] },
+    zones: [
+      { id: 'verona', name: 'Verona Cliff Climb', e: '🧗', col: '#5ec8ff', mode: 'hop', prop: 'ledge', thing: 'ledge', verb: 'Start climbing', where: 'cliff ledge', extras: ['bigcliff'] },
+      { id: 'crystals', name: 'Crystal Field', e: '💎', col: '#8a4dff', mode: 'walk', prop: 'crystal', thing: 'crystal', verb: 'Start exploring', where: 'crystal' },
+      { id: 'icerover', name: 'Ice Rover Loop', e: '🏎️', col: '#2b5cff', mode: 'ride', prop: 'flag', vehicle: 'buggy', thing: 'loop flag', verb: 'Start driving', where: 'loop flag' },
+      { id: 'skyview', name: 'Uranus View Jet Run', e: '🚀', col: '#18a35d', mode: 'fly', prop: 'tower', craft: 'jet', thing: 'ice tower pad', verb: 'Start flying', where: 'ice tower pad' },
+    ],
+    free: { name: 'Miranda Canyon Race', mode: 'race', goal: 'Drive the buggy through all 14 gates, in order, as fast as you can! Low gravity means big bounces.', emoji: '🏁', g: 3, jump: 4, speed: 11, vehicle: 'buggy', gates: 14 },
+    skin: ['miranda', 'Miranda Teal', '#7fd8d8', 'Finish the Miranda Canyon Race'],
+    card: 'The tilted ice giant. Uranus spins on its side, so each pole gets about 42 years of sunlight, then 42 years of darkness.',
+    flightTo: [
+      { at: 0.12, t: 'Uranus is an ice giant. Under its clouds it is mostly water, methane and ammonia ices around a rocky centre.' },
+      { at: 0.35, t: 'Uranus is tipped right over on its side. Scientists think a giant crash long ago may have knocked it over.' },
+      { at: 0.6, t: 'Methane gas in Uranus\'s air soaks up red light, which is why the planet looks blue-green.' },
+      { at: 0.82, t: 'Only one spacecraft has ever visited Uranus: Voyager 2, which flew past in 1986.' },
+    ],
+    info: [
+      'Uranus is the seventh planet from the Sun. It is an ice giant, about four times wider than Earth.',
+      'Uranus spins on its side. Its poles take turns pointing at the Sun, so each one gets about 42 years of daylight and then 42 years of darkness.',
+      'A year on Uranus is about 84 Earth years. A day is about 17 hours.',
+      'Uranus has the coldest air of any planet, down to about −224 °C.',
+      'Uranus has 13 known rings and more than two dozen moons, named after characters from plays and poems by William Shakespeare and Alexander Pope.',
+      'Miranda, home of your base, has a cliff called Verona Rupes that may be about 20 km tall, the tallest known cliff in the solar system.',
+    ],
+    dome: [
+      ['🔭', 'In 1781 William Herschel spotted Uranus with a telescope from his garden in England. It was the first planet discovered with a telescope.'],
+      ['🛰️', 'Voyager 2 flew past Uranus in January 1986. It is still the only spacecraft to have visited.'],
+      ['🧩', 'Miranda looks like a patchwork, with grooves, cliffs and smooth patches all jumbled together. Scientists are still working out how it formed.'],
+      ['💍', 'Uranus\'s rings were discovered in 1977, when astronomers watched a star blink on and off as the rings passed in front of it.'],
+    ],
+    beliefs: [
+      ['👑', 'Herschel wanted to name the new planet "Georgium Sidus" (George\'s Star) after King George III. Astronomers in other countries chose Uranus, after the Greek god of the sky.'],
+      ['🌠', 'Uranus is just bright enough to see without a telescope on a very dark night. Earlier astronomers, such as John Flamsteed in 1690, wrote it down in their star charts, thinking it was a star.'],
+    ],
+  },
+  neptune: {
+    name: 'Neptune', the: 'Neptune', emoji: '🔵', base: 'Triton Base', gravity: 0.08,
+    hubTip: 'Welcome to Triton Base, on Neptune\'s biggest moon! Triton is one of the coldest places ever measured, and it has geysers that shoot out nitrogen. Follow the yellow arrow to your first beacon.',
+    // Triton: no real air (only a wisp), black sky, deep-blue Neptune; pinkish and white nitrogen frost, "cantaloupe" ground
+    env: { space: true, light: { sky: 0xf4eef8, ground: 0x4a4048, hemi: 1.0, key: 1.6, keyColor: 0xfff4f4, rim: 0.9, rimColor: 0x8aa8ff },
+      G: { far: '#e6d8dc', plain: '#efe2e4', rim: '#cdb8bc', floor: '#dccbce', speck: '#a48a8e', speck2: '#ffffff', peb: ['#c9b8bc', '#e8dcdf', '#b4a2a6'] },
+      sky3d: [{ kind: 'planet', name: 'neptune', at: [-35, 18, -150], size: 32 }, { kind: 'sun', at: [80, 55, -190], size: 2 }] },
+    zones: [
+      { id: 'plumes', name: 'Geyser Plains', e: '⛲', col: '#5ec8ff', mode: 'walk', prop: 'geyser', thing: 'nitrogen geyser', verb: 'Start exploring', where: 'geyser' },
+      { id: 'cantaloupe', name: 'Cantaloupe Drive', e: '🍈', col: '#ff7a2e', mode: 'ride', prop: 'flag', vehicle: 'rover', thing: 'trail flag', verb: 'Start driving', where: 'trail flag', extras: ['cantaloupe'] },
+      { id: 'frostzip', name: 'Frost Zipline', e: '🧊', col: '#2b5cff', mode: 'zip', prop: 'pylon', thing: 'pylon', verb: 'Start zipping', where: 'pylon' },
+      { id: 'polarcap', name: 'Polar Cap Climb', e: '🏔️', col: '#ff7ab6', mode: 'hop', prop: 'ledge', thing: 'ledge', verb: 'Start climbing', where: 'ice ledge' },
+    ],
+    free: { name: 'Triton Frost Coin Dash', mode: 'collect', goal: 'Drive and jump to collect all 20 coins across the frosty plains of Triton!', emoji: '❄️', g: 4, jump: 4.6, speed: 10, vehicle: 'rover' },
+    skin: ['triton', 'Triton Pink', '#f0b8c8', 'Finish the Triton Frost Coin Dash'],
+    card: 'The farthest planet from the Sun, a deep-blue ice giant with the fastest winds in the solar system.',
+    flightTo: [
+      { at: 0.12, t: 'Neptune is the farthest planet from the Sun, about 30 times further away than Earth is.' },
+      { at: 0.35, t: 'Neptune was found in 1846 using maths. Astronomers noticed Uranus being tugged by something unseen, worked out where it should be, and found it.' },
+      { at: 0.6, t: 'Neptune has the fastest winds in the solar system, faster than 2,000 km/h.' },
+      { at: 0.82, t: 'Your base is on Triton, Neptune\'s biggest moon. Triton orbits Neptune backwards, the opposite way to Neptune\'s spin.' },
+    ],
+    info: [
+      'Neptune is the eighth and farthest planet from the Sun. Like Uranus, it is an ice giant.',
+      'A year on Neptune is about 165 Earth years. It finished its first full orbit since being discovered in 2011.',
+      'A day on Neptune is about 16 hours.',
+      'Neptune has the strongest winds of any planet, faster than 2,000 km/h.',
+      'Triton is Neptune\'s biggest moon. It goes around Neptune backwards and was probably captured from the Kuiper Belt, where Pluto lives.',
+      'Triton\'s surface is about −235 °C, one of the coldest places ever measured in the solar system.',
+    ],
+    dome: [
+      ['🧮', 'Urbain Le Verrier used maths to predict where Neptune should be. In 1846 Johann Galle pointed a telescope there and found it on his first night of searching.'],
+      ['🛰️', 'Voyager 2 flew past Neptune in 1989. It is the only spacecraft to have visited, and it found a huge storm called the Great Dark Spot.'],
+      ['⛲', 'Voyager 2 saw dark plumes rising about 8 km above Triton. They are thought to be geysers of nitrogen gas and dust.'],
+      ['🍈', 'Part of Triton is covered in dimpled ground that looks like the skin of a cantaloupe (rockmelon), so scientists call it "cantaloupe terrain".'],
+    ],
+    beliefs: [
+      ['🔭', 'Galileo saw Neptune through his telescope in 1612 and 1613, but he thought it was a star. It was recognised as a planet more than 230 years later.'],
+      ['🔱', 'Neptune is named after the Roman god of the sea, a good match for its deep-blue colour.'],
+    ],
+  },
 };
 /** worlds that are built and can be flown to */
 export const READY = Object.keys(WORLDS);

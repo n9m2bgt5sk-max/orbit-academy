@@ -11,14 +11,14 @@ Golden rule: anything the author is not 100% sure of is listed here. Maths quest
 - Question (language, all years): "How do you say "thank you" in Mandarin?" Answer: **谢谢 (xièxie)**
 - Question (language, all years): "What does 再见 (zàijiàn) mean?" Answer: **goodbye**
 - Question (language, all years): "How do you say "three" in Mandarin?" Answer: **三 (sān)**
-- …and 37 more language items with the same note (see QUESTIONS.md).
+- …and 47 more language items with the same note (see QUESTIONS.md).
 
 ## 3. Japanese: kana and romaji checked by the author, but not by a native speaker. 4 can also be "し (shi)".
 
 - Question (language, all years): "How do you say "thank you" in Japanese?" Answer: **ありがとう (arigatō)**
 - Question (language, all years): "What does さようなら (sayōnara) mean?" Answer: **goodbye**
 - Question (language, all years): "How do you say "three" in Japanese?" Answer: **さん (san)**
-- …and 27 more language items with the same note (see QUESTIONS.md).
+- …and 37 more language items with the same note (see QUESTIONS.md).
 
 ## 4. Spanish: "caliente" is hot to touch; for hot weather Spanish says "hace calor". Check this is acceptable.
 
@@ -176,7 +176,47 @@ Golden rule: anything the author is not 100% sure of is listed here. Maths quest
 
 - Lesson "Ancient India": "(whole lesson)" Answer: ****
 
-## 37. Curriculum year placement
+## 37. Light-travel times are averages (they change as distances change): Jupiter about 43 min, Uranus about 2 h 40 min, Neptune about 4 h 10 min.
+
+- Lesson "How long light takes to travel": "(whole lesson)" Answer: ****
+
+## 38. Date of discovery: Herschel first recorded Uranus on 13 March 1781 (commonly cited).
+
+- Lesson "Reading a biography": "(whole lesson)" Answer: ****
+
+## 39. Convict numbers: about 162,000 is the commonly cited total (1788–1868). Check you are happy with it.
+
+- Lesson "Convict life": "(whole lesson)" Answer: ****
+
+## 40. Maya Classic period is roughly 250–900 CE; "about 1,100 to 1,700 years ago" is a rounded figure.
+
+- Lesson "The ancient Maya": "(whole lesson)" Answer: ****
+
+## 41. Neptune discovery: predicted by Le Verrier (John Couch Adams also worked on it), found by Johann Galle on 23 September 1846.
+
+- Lesson "Finding Neptune with maths": "(whole lesson)" Answer: ****
+
+## 42. Triton plumes: Voyager 2 (1989) saw dark plumes rising about 8 km.
+
+- Lesson "Volcanoes and earthquakes": "(whole lesson)" Answer: ****
+
+## 43. Tides: most coasts have two highs and two lows a day (semidiurnal); some places have only one of each.
+
+- Lesson "Tides": "(whole lesson)" Answer: ****
+
+## 44. Antarctica: Australia's three year-round continental stations are Mawson, Davis and Casey (plus Macquarie Island, sub-Antarctic).
+
+- Lesson "Australia and Antarctica": "(whole lesson)" Answer: ****
+
+## 45. Lake Mungo remains (Mungo Lady and Mungo Man) are commonly dated to about 40,000 to 42,000 years ago.
+
+- Lesson "How archaeologists study the past": "(whole lesson)" Answer: ****
+
+## 46. Triton surface temperature is about −235 °C (about 38 K).
+
+- Lesson "Reading an interview": "(whole lesson)" Answer: ****
+
+## 47. Curriculum year placement
 
 Each lesson names the Australian Curriculum v9 strand it teaches, but the exact year placement of each topic was written from the author's knowledge, not checked line by line against the official v9 content descriptions. Please glance down the table below and flag any topic that looks like it belongs in a different year.
 
@@ -459,6 +499,86 @@ Each lesson names the Australian Curriculum v9 strand it teaches, but the exact 
 | 5 | Reading a timeline (English); Tenths, hundredths and thousandths (Maths) |
 | 6 | Narrative structure (English); Rounding decimals (Maths) |
 | 7 | Judging how reliable a source is (English); Dividing decimals (Maths) |
+
+### 🧗 Verona Cliff Climb
+
+| Year | Lessons |
+|---|---|
+| 3 | Uranus: the sideways planet (Science); Natural, managed and constructed features (HASS); Comparing angles (Maths) |
+| 4 | Telescopes (Science); Oceania and the Pacific (HASS); Acute, right and obtuse angles (Maths) |
+| 5 | The order of the planets (Science); Convict life (HASS); Estimating angles (Maths) |
+| 6 | Comparing planets (Science); The Australian Constitution (HASS); Angles on a line and around a point (Maths) |
+| 7 | How long light takes to travel (Science); The ancient Maya (HASS); Vertically opposite and complementary angles (Maths) |
+
+### 💎 Crystal Field
+
+| Year | Lessons |
+|---|---|
+| 3 | Crystals (Science); Arrays (Maths) |
+| 4 | Plastics and their problems (Science); Multiplication and division fact families (Maths) |
+| 5 | Fossils (Science); Multiplying two-digit numbers (Maths) |
+| 6 | Forms of energy (Science); What to do with remainders (Maths) |
+| 7 | Eclipses (Science); Cube numbers and cube roots (Maths) |
+
+### 🏎️ Ice Rover Loop
+
+| Year | Lessons |
+|---|---|
+| 3 | Joining words: and, but, so (English); Spotting repeats in instructions (Digital Tech); Adding prices (Maths) |
+| 4 | Commas in lists (English); Searching with keywords (Digital Tech); Making a budget (Maths) |
+| 5 | Types of verbs (English); Wireless communication (Digital Tech); Easy percentages of amounts (Maths) |
+| 6 | Choosing precise words (English); Cloud storage (Digital Tech); Profit and loss (Maths) |
+| 7 | Ellipses and dashes for effect (English); Bubble sort (Digital Tech); Percentage increase and decrease (Maths) |
+
+### 🚀 Uranus View Jet Run
+
+| Year | Lessons |
+|---|---|
+| 3 | Reading a diary (English); Quarter past and quarter to (Maths) |
+| 4 | Fables and morals (English); am and pm (Maths) |
+| 5 | Reading a biography (English); Reading line graphs (Maths) |
+| 6 | Following an argument (English); Two-way tables (Maths) |
+| 7 | Symbolism (English); Stem-and-leaf plots (Maths) |
+
+### ⛲ Geyser Plains
+
+| Year | Lessons |
+|---|---|
+| 3 | Our five senses (Science); Rules and laws (HASS); The equals sign means "the same as" (Maths) |
+| 4 | Floating and sinking (Science); Australia and Antarctica (HASS); Input and output rules (Maths) |
+| 5 | Dissolving (Science); Australia's capital cities (HASS); Growing patterns (Maths) |
+| 6 | Volcanoes and earthquakes (Science); Latitude and longitude (HASS); Rules for patterns (Maths) |
+| 7 | Tides (Science); How archaeologists study the past (HASS); Collecting like terms (Maths) |
+
+### 🍈 Cantaloupe Drive
+
+| Year | Lessons |
+|---|---|
+| 3 | Collective nouns (English); Halves and quarters of a group (Maths) |
+| 4 | Similes (English); Tenths as decimals (Maths) |
+| 5 | Homographs (English); Hundredths: fractions and decimals (Maths) |
+| 6 | Concrete and abstract nouns (English); Fractions of amounts (Maths) |
+| 7 | Direct and reported speech (English); Fractions, decimals and percentages (Maths) |
+
+### 🧊 Frost Zipline
+
+| Year | Lessons |
+|---|---|
+| 3 | Reading riddles (English); Collecting data with a survey (Digital Tech); Grams and kilograms (Maths) |
+| 4 | Reading a news report (English); Spotting online scams (Digital Tech); Reading scales (Maths) |
+| 5 | Story genres (English); How GPS works (Digital Tech); Converting grams and kilograms (Maths) |
+| 6 | Reading an interview (English); Random numbers in games (Digital Tech); Australian time zones (Maths) |
+| 7 | Narrative point of view (English); Hexadecimal numbers (Digital Tech); Speed, distance and time (Maths) |
+
+### 🏔️ Polar Cap Climb
+
+| Year | Lessons |
+|---|---|
+| 3 | Neptune: the windy blue planet (Science); 3D objects (Maths) |
+| 4 | Wind and weathering (Science); Tessellations (Maths) |
+| 5 | The Kuiper Belt (Science); Enlargement (Maths) |
+| 6 | Finding Neptune with maths (Science); Rotational symmetry (Maths) |
+| 7 | The Voyager missions (Science); Angles and parallel lines (Maths) |
 
 
 ## How to report a problem while playing

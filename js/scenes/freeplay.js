@@ -33,7 +33,7 @@ export function freePlayScene(p, world, cb) {
   const hAt = (x, z) => { let h = 0; for (const b of bumps) { const d2 = ((x - b.x) ** 2 + (z - b.z) ** 2) / (b.w * b.w); if (d2 < 9) h += b.h * Math.exp(-d2); } const r = Math.hypot(x, z); if (r > SIZE - 3) h += (r - (SIZE - 3)) * 1.2; return h; };
 
   if (E) {
-    anim.push(...worldSky(scene, E)); anim.push(...worldExtras(scene, E, (E.extras || []).filter(x => x === 'volcano' || x === 'lineae' || x === 'dunes'), { farOnly: true }));
+    anim.push(...worldSky(scene, E)); anim.push(...worldExtras(scene, E, (E.extras || []).filter(x => x === 'volcano' || x === 'lineae' || x === 'dunes' || x === 'cantaloupe'), { farOnly: true }));
   } else if (mars) {
     scene.add(gradientSky('#d89a6e', '#f4d2a8')); scene.fog = new THREE.Fog('#f0c49a', 60, 170);
     lights(scene, { sky: 0xffe0c0, ground: 0x8a3a1a, hemi: 1.0, key: 1.6, keyColor: 0xffe8d0, rim: 0.5 });

@@ -44,6 +44,14 @@ export function worldExtras(scene, E, list, { z0 = -150, z1 = 18, keepX = 10, hu
       const lk = mesh(new THREE.CircleGeometry(80, 48), M('#2a2f3e', { r: 0.15, metal: 0.3 }), 0, 0.06, -60); lk.rotation.x = -Math.PI / 2; scene.add(lk);
       for (let i = 0; i < 30; i++) { const w = mesh(new THREE.PlaneGeometry(R(2, 6), 0.12), M('#c98a44', { e: 0x6a4010, unique: true, op: 0.6 }), R(-40, 40), 0.08, R(z0, z1)); w.rotation.x = -Math.PI / 2; scene.add(w); const ph = R(0, 6); anim.push(t => { w.material.opacity = 0.3 + 0.3 * Math.sin(t * 1.5 + ph); }); }
     }
+    if (x === 'bigcliff') {   // a gigantic cliff wall far away (Verona Rupes), with stripes of darker ice
+      const w = mesh(new THREE.BoxGeometry(220, 70, 6), M(E.G.rim, { flat: true }), 0, 34, z0 - 40); scene.add(w);
+      for (let k = 0; k < 6; k++) scene.add(mesh(new THREE.BoxGeometry(222, 2, 6.4), M(k % 2 ? E.G.floor : E.G.speck), 0, 8 + k * 10, z0 - 40));
+      for (let i = 0; i < 10; i++) { const r = mesh(new THREE.ConeGeometry(R(4, 10), R(10, 30), 5), M(E.G.rim, { flat: true }), R(-100, 100), 5, z0 - 36 + R(-4, 4)); scene.add(r); }
+    }
+    if (x === 'cantaloupe') {   // Triton's dimpled "cantaloupe" ground: rows of low round bumps, away from the track
+      for (let i = 0; i < 90; i++) { const sx = Math.random() < 0.5 ? -1 : 1; const d = mesh(new THREE.SphereGeometry(R(1.5, 3), 10, 6), M(i % 2 ? E.G.rim : E.G.far, { flat: true }), hub ? R(-80, 80) : sx * R(keepX + 6, 60), -0.6, hub ? R(-80, 80) : R(z0, z1)); d.scale.y = 0.35; if (hub && Math.hypot(d.position.x, d.position.z) < 26) continue; scene.add(d); }
+    }
     if (x === 'shadowice') {   // a dark, sunless crater floor with frosty ice patches
       const fl = mesh(new THREE.CircleGeometry(70, 48), M('#3c3a40', { r: 1 }), 0, 0.03, -60); fl.rotation.x = -Math.PI / 2; scene.add(fl);
       for (let i = 0; i < 40; i++) { const ic = mesh(new THREE.CircleGeometry(R(0.8, 2.6), 10), M(['#e8f6ff', '#cfeaff', '#ffffff'][i % 3]), R(-40, 40), 0.05, R(z0, z1)); ic.rotation.x = -Math.PI / 2; scene.add(ic); }

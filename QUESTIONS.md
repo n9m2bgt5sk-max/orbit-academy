@@ -4,61 +4,77 @@ The first answer listed is the correct one (the game shuffles them). Maths quest
 
 ## Year 3
 
-- **Maths (example, Jump to the next ten)**: A boat travels 25 kilometres, then 8 kilometres more. How far is that altogether? → **33**. 25 + 5 = 30. That leaves 8 − 5 = 3 to add. 30 + 3 = 33.
-- **Maths (example, Jump to the next ten)**: There are 40 fish around the coral. 16 swim away. How many are left? → **24**. 40 − 10 = 30. Then 30 − 6 = 24.
-- **Maths (example, Grid references on a map)**: Look at the map. What is at D3? → **waterhole**. Column D, row 3 has the 💧 waterhole, so D3 is the waterhole.
-- **Maths (example, Grid references on a map)**: What is the grid reference of the ⛺ tent? → **D1**. The tent is in column D and row 1, so its grid reference is D1.
-- **Maths (example, Equal groups: multiply and share)**: There are 6 leafs with 5 beetles on each. How many beetles altogether? → **30**. 6 groups of 5: 6 × 5 = 30.
-- **Maths (example, Equal groups: multiply and share)**: 90 bananas are shared equally between 10 monkeys. How many bananas does each monkey get? → **9**. 10 × 9 = 90, so 90 ÷ 10 = 9. Each monkey gets 9.
-- **Maths (example, Telling the time)**: What time does the Mission Control clock show? → **12:50**. The short hand has just passed 12, and the long hand points to 10, which is 50 minutes. The time is 12:50.
-- **Maths (example, Halves, quarters and thirds of a group)**: What is one third of 6 moon rocks? → **2**. 6 shared into 3 equal groups is 2 in each group, so one third of 6 is 2.
-- **Maths (example, Halves, quarters and thirds of a group)**: There are 10 astronauts. Half of them go on a crater walk. How many go? → **5**. 10 ÷ 2 = 5, so 5 astronauts go.
-- **Maths (example, Place value to 10,000)**: What is the value of the 2 in 9,492? → **2**. The 2 is in the ones place, so it is worth 2.
-- **Maths (example, Place value to 10,000)**: Which is 9,693 in expanded form? → **9,000 + 600 + 90 + 3**. 9,693 = 9,000 + 600 + 90 + 3.
+- **Maths (example, Jump to the next ten)**: A boat travels 47 kilometres, then 6 kilometres more. How far is that altogether? → **53**. 47 + 3 = 50. That leaves 6 − 3 = 3 to add. 50 + 3 = 53.
+- **Maths (example, Jump to the next ten)**: There are 55 fish around the coral. 16 swim away. How many are left? → **39**. 55 − 10 = 45. Then 45 − 6 = 39.
+- **Maths (example, Grid references on a map)**: Look at the map. What is at D4? → **gum tree**. Column D, row 4 has the 🌳 gum tree, so D4 is the gum tree.
+- **Maths (example, Grid references on a map)**: What is the grid reference of the 🚙 ranger's car? → **A1**. The ranger's car is in column A and row 1, so its grid reference is A1.
+- **Maths (example, Equal groups: multiply and share)**: There are 6 trees with 10 parrots on each. How many parrots altogether? → **60**. 6 groups of 10: 6 × 10 = 60.
+- **Maths (example, Equal groups: multiply and share)**: 36 bananas are shared equally between 4 monkeys. How many bananas does each monkey get? → **9**. 4 × 9 = 36, so 36 ÷ 4 = 9. Each monkey gets 9.
+- **Maths (example, Telling the time)**: What time does the Mission Control clock show? → **10:35**. The short hand has just passed 10, and the long hand points to 7, which is 35 minutes. The time is 10:35.
+- **Maths (example, Halves, quarters and thirds of a group)**: What is one quarter of 12 moon rocks? → **3**. 12 shared into 4 equal groups is 3 in each group, so one quarter of 12 is 3.
+- **Maths (example, Halves, quarters and thirds of a group)**: There are 8 astronauts. Half of them go on a crater walk. How many go? → **4**. 8 ÷ 2 = 4, so 4 astronauts go.
+- **Maths (example, Place value to 10,000)**: What is the value of the 1 in 7,871? → **1**. The 1 is in the ones place, so it is worth 1.
+- **Maths (example, Place value to 10,000)**: Which is 9,711 in expanded form? → **9,000 + 700 + 10 + 1**. 9,711 = 9,000 + 700 + 10 + 1.
 - **Maths (example, Centimetres and metres)**: A moon rock trail is 500 cm long. How many metres is that? → **5 m**. 500 ÷ 100 = 5, so it is 5 m.
-- **Maths (example, Centimetres and metres)**: Which is longer: 3 m or 50 cm? → **3 m**. 3 m = 300 cm, and 300 cm is more than 50 cm, so 3 m is longer.
-- **Maths (example, Quarter, half and full turns)**: The radio dish faces north. It makes a quarter turn clockwise. Which way does it face now? → **east**. From north, a quarter turn clockwise ends facing east.
-- **Maths (example, Quarter, half and full turns)**: The telescope faces south. How far must it turn clockwise to face north? → **a half turn**. Clockwise from south to north is 2 quarter turns, which is a half turn.
-- **Maths (example, Picture graphs)**: Each 🪨 means 10 rocks. How many rocks did the rover find on Sol 4? → **40**. Sol 4 has 4 pictures. 4 × 10 = 40 rocks.
-- **Maths (example, Picture graphs)**: Each 🪨 means 2 rocks. How many more rocks were found on Sol 1 than on Sol 4? → **4**. Sol 1: 4 × 2 = 8. Sol 4: 2 × 2 = 4. Difference: 4.
-- **Maths (example, Number patterns: skip counting)**: What comes next? 24, 21, 18, 15, … → **12**. The pattern goes down by 3 each time. 15 − 3 = 12.
+- **Maths (example, Centimetres and metres)**: Which is longer: 1 m or 400 cm? → **400 cm**. 1 m = 100 cm, and 100 cm is less than 400 cm, so 400 cm is longer.
+- **Maths (example, Quarter, half and full turns)**: The radio dish faces south. It makes a full turn clockwise. Which way does it face now? → **south**. From south, a full turn clockwise ends facing south.
+- **Maths (example, Quarter, half and full turns)**: The telescope faces north. How far must it turn clockwise to face west? → **three quarter turns**. Clockwise from north to west is 3 quarter turns, which is three quarter turns.
+- **Maths (example, Picture graphs)**: Each 🪨 means 5 rocks. How many rocks did the rover find on Sol 4? → **30**. Sol 4 has 6 pictures. 6 × 5 = 30 rocks.
+- **Maths (example, Picture graphs)**: Each 🪨 means 5 rocks. How many more rocks were found on Sol 4 than on Sol 2? → **25**. Sol 4: 6 × 5 = 30. Sol 2: 1 × 5 = 5. Difference: 25.
+- **Maths (example, Number patterns: skip counting)**: What comes next? 15, 20, 25, 30, … → **35**. The pattern goes up by 5 each time. 30 + 5 = 35.
 - **Maths (example, Number patterns: skip counting)**: What is the missing number? 70, 80, 90, ?, 110 → **100**. The pattern goes up by 10. 90 + 10 = 100.
-- **Maths (example, Chance words)**: A bag has 7 yellow and 0 green marbles. Picking a yellow marble without looking is… → **certain**. Every marble is yellow, so it is certain.
-- **Maths (example, Chance words)**: How likely is this? "You will spin green on a spinner with 1 red part and 7 green parts." → **likely**. This is likely.
-- **Maths (example, Reading a thermometer scale)**: Each mark on this thermometer is worth 5 °C. What temperature does it show? → **45 °C**. The red line reaches 45, so it shows 45 °C.
-- **Maths (example, Reading a thermometer scale)**: The greenhouse is 7 °C and the airlock is 20 °C. How many degrees warmer is the warmer room? → **13 degrees**. 20 − 7 = 13 degrees.
-- **Maths (example, Odd and even numbers)**: Which of these numbers is even? → **18**. 18 ends in 8, so it is even.
-- **Maths (example, Odd and even numbers)**: Mercury Base has 18 solar panels. Can they be put into pairs with none left over? → **Yes, because 18 is even.**. 18 ends in 8, so it is even. It splits into pairs with none left over.
-- **Maths (example, 2D shapes: sides and corners)**: How many corners does a pentagon have? → **5**. A pentagon has 5 sides and 5 corners.
-- **Maths (example, 2D shapes: sides and corners)**: A flat shape has 6 straight sides. What is it called? → **hexagon**. A shape with 6 sides is a hexagon.
-- **Maths (example, Comparing and ordering numbers)**: Four cliffs on Mercury are 5,543 m, 5,510 m, 5,550 m, 5,588 m high. Which is the lowest? → **5,510 m**. Comparing from the left, 5,510 m is the lowest.
-- **Maths (example, Comparing and ordering numbers)**: Which sign makes this true? 3,080 ☐ 2,980 → **>**. 3,080 is greater than 2,980, so 3,080 > 2,980.
-- **Maths (example, Grams and kilograms)**: Which unit would you use to measure the mass of a slice of bread? → **grams (g)**. A slice of bread is light, so we use grams.
-- **Maths (example, Grams and kilograms)**: How many grams are in 5 kg? → **5,000 g**. 1 kg = 1000 g, so 5 kg = 5000 g.
-- **Maths (example, Doubling and halving)**: Double 29. What do you get? → **58**. Double 20 = 40, double 9 = 18. 40 + 18 = 58.
-- **Maths (example, Doubling and halving)**: What is half of 48? → **24**. Half of 48 is 24, because 24 + 24 = 48.
-- **Maths (example, Unit fractions)**: Which unit fraction is the biggest? → **1/2**. 1/2 cuts the whole into 2 parts, the fewest, so each part is the biggest.
-- **Maths (example, Unit fractions)**: How many halves make one whole? → **2**. 2 halves make a whole: 2/2 = 1.
-- **Maths (example, Adding and subtracting with trading)**: A climber goes up 458 m, rests, then climbs 191 m more. How far is that altogether? → **649 m**. 458 + 191 = 649 m.
-- **Maths (example, Adding and subtracting with trading)**: What is 425 − 317? → **108**. 425 − 317 = 108. Check: 108 + 317 = 425.
-- **Maths (example, Counting money)**: How much money is this? $1 + 20c + 20c + 5c → **$1.45**. $1 + 20c + 20c + 5c = $1.45.
-- **Maths (example, Counting money)**: 90 cents is the same as… → **$0.90**. 90c = $0.90, because 100c = $1.
-- **Maths (example, Number patterns)**: What comes next? 80, 75, 70, 65, … → **60**. The pattern goes down by 5 each time. 65 − 5 = 60.
-- **Maths (example, Number patterns)**: A geyser shoots up every 7 minutes: at 18, 25, 32, 39 minutes… What is the rule? → **add 7**. 25 − 18 = 7, so the rule is "add 7".
+- **Maths (example, Chance words)**: A bag has 0 yellow and 4 orange marbles. Picking a yellow marble without looking is… → **impossible**. There are no yellow marbles, so it is impossible.
+- **Maths (example, Chance words)**: How likely is this? "A marble picked from a bag of 9 red and 1 blue will be red." → **likely**. This is likely.
+- **Maths (example, Reading a thermometer scale)**: Each mark on this thermometer is worth 2 °C. What temperature does it show? → **18 °C**. The red line reaches 18, so it shows 18 °C.
+- **Maths (example, Reading a thermometer scale)**: The greenhouse is 35 °C and the airlock is 13 °C. How many degrees warmer is the warmer room? → **22 degrees**. 35 − 13 = 22 degrees.
+- **Maths (example, Odd and even numbers)**: Which of these numbers is even? → **602**. 602 ends in 2, so it is even.
+- **Maths (example, Odd and even numbers)**: Mercury Base has 10 solar panels. Can they be put into pairs with none left over? → **Yes, because 10 is even.**. 10 ends in 0, so it is even. It splits into pairs with none left over.
+- **Maths (example, 2D shapes: sides and corners)**: How many sides does a hexagon have? → **6**. A hexagon has 6 sides and 6 corners.
+- **Maths (example, 2D shapes: sides and corners)**: A flat shape has 5 straight sides. What is it called? → **pentagon**. A shape with 5 sides is a pentagon.
+- **Maths (example, Comparing and ordering numbers)**: Four cliffs on Mercury are 2,100 m, 2,131 m, 2,167 m, 2,103 m high. Which is the lowest? → **2,100 m**. Comparing from the left, 2,100 m is the lowest.
+- **Maths (example, Comparing and ordering numbers)**: Which sign makes this true? 2,088 ☐ 1,998 → **>**. 2,088 is greater than 1,998, so 2,088 > 1,998.
+- **Maths (example, Grams and kilograms)**: Which unit would you use to measure the mass of a bicycle? → **kilograms (kg)**. A bicycle is heavy, so we use kilograms.
+- **Maths (example, Grams and kilograms)**: A bag of ice samples has a mass of 2,000 g. How many kilograms is that? → **2 kg**. 2,000 g ÷ 1000 = 2 kg.
+- **Maths (example, Doubling and halving)**: Double 17. What do you get? → **34**. Double 10 = 20, double 7 = 14. 20 + 14 = 34.
+- **Maths (example, Doubling and halving)**: What is half of 72? → **36**. Half of 72 is 36, because 36 + 36 = 72.
+- **Maths (example, Unit fractions)**: Which unit fraction is the biggest? → **1/3**. 1/3 cuts the whole into 3 parts, the fewest, so each part is the biggest.
+- **Maths (example, Unit fractions)**: How many quarters make one whole? → **4**. 4 quarters make a whole: 4/4 = 1.
+- **Maths (example, Adding and subtracting with trading)**: A climber goes up 194 m, rests, then climbs 207 m more. How far is that altogether? → **401 m**. 194 + 207 = 401 m.
+- **Maths (example, Adding and subtracting with trading)**: What is 654 − 508? → **146**. 654 − 508 = 146. Check: 146 + 508 = 654.
+- **Maths (example, Counting money)**: How much money is this? $2 + $1 + 50c + 10c + 10c + 5c → **$3.75**. $2 + $1 + 50c + 10c + 10c + 5c = $3.75.
+- **Maths (example, Counting money)**: 110 cents is the same as… → **$1.10**. 110c = $1.10, because 100c = $1.
+- **Maths (example, Number patterns)**: What comes next? 63, 58, 53, 48, … → **43**. The pattern goes down by 5 each time. 48 − 5 = 43.
+- **Maths (example, Number patterns)**: A geyser shoots up every 9 minutes: at 4, 13, 22, 31 minutes… What is the rule? → **add 9**. 13 − 4 = 9, so the rule is "add 9".
 - **Maths (example, Fractions on a number line)**: A number line from 0 to 1 is cut into 5 equal parts. A rover stops after 4 jumps from 0. What fraction has it reached? → **4/5**. Each jump is 1/5. 4 jumps = 4/5.
-- **Maths (example, Fractions on a number line)**: A path from 0 to 1 is cut into thirds. Which fraction is one jump along? → **1/3**. 1 jump of 1/3 = 1/3.
-- **Maths (example, Days, weeks and months)**: How many days are there in October? → **31**. October has 31 days.
-- **Maths (example, Days, weeks and months)**: How many days are in 9 weeks and 5 days? → **68**. 9 × 7 = 63, plus 5 = 68 days.
-- **Maths (example, Adding 9, 19 and 29)**: 66 + 9 = ? → **75**. 66 + 10 = 76, take away 1 = 75.
-- **Maths (example, Adding 9, 19 and 29)**: Mia had 51 ice chips and found 9 more. Which quick way works it out? → **51 + 10 − 1 = 60**. 51 + 9 = 51 + 10 − 1 = 60.
-- **Maths (example, Choosing cm, m or km)**: Which unit is best for measuring the length of a long car trip? → **km**. The length of a long car trip is best measured in km.
+- **Maths (example, Fractions on a number line)**: A path from 0 to 1 is cut into fifths. Which fraction is 4 jumps along? → **4/5**. 4 jumps of 1/5 = 4/5.
+- **Maths (example, Days, weeks and months)**: How many days are there in July? → **31**. July has 31 days.
+- **Maths (example, Days, weeks and months)**: How many days are in 2 weeks and 2 days? → **16**. 2 × 7 = 14, plus 2 = 16 days.
+- **Maths (example, Adding 9, 19 and 29)**: 31 + 9 = ? → **40**. 31 + 10 = 41, take away 1 = 40.
+- **Maths (example, Adding 9, 19 and 29)**: Mia had 58 ice chips and found 9 more. Which quick way works it out? → **58 + 10 − 1 = 67**. 58 + 9 = 58 + 10 − 1 = 67.
+- **Maths (example, Choosing cm, m or km)**: Which unit is best for measuring the height of a gum tree? → **m**. The height of a gum tree is best measured in m.
 - **Maths (example, Choosing cm, m or km)**: How many metres is 900 cm? → **9 m**. 900 ÷ 100 = 9 m.
-- **Maths (example, Litres and millilitres)**: Would you measure how much a cup of tea holds in litres (L) or millilitres (mL)? → **millilitres (mL)**. A cup of tea holds a small amount, so use millilitres.
+- **Maths (example, Litres and millilitres)**: Would you measure how much a bathtub holds in litres (L) or millilitres (mL)? → **litres (L)**. A bathtub holds a large amount, so use litres.
 - **Maths (example, Litres and millilitres)**: How many millilitres are in 2 litres? → **2,000 mL**. 2 litres = 2,000 mL.
 - **Maths (example, Tally marks)**: Buggies counted at the dune: 𝍸 𝍸 ||. How many buggies? → **12**. 2 groups of 5 = 10, plus 2 = 12.
-- **Maths (example, Tally marks)**: How do you show 21 with tally marks? → **4 groups of 5 and 1 single mark**. 21 = 4 × 5 + 1.
-- **Maths (example, Expanding numbers)**: Which shows 1,580 in expanded form? → **1,000 + 500 + 80**. 1,580 = 1,000 + 500 + 80.
-- **Maths (example, Expanding numbers)**: What is the value of the digit 9 in 6,598? → **90**. The 9 is in the tens place, so it is worth 90.
+- **Maths (example, Tally marks)**: How do you show 12 with tally marks? → **2 groups of 5 and 2 single marks**. 12 = 2 × 5 + 2.
+- **Maths (example, Expanding numbers)**: Which shows 3,275 in expanded form? → **3,000 + 200 + 70 + 5**. 3,275 = 3,000 + 200 + 70 + 5.
+- **Maths (example, Expanding numbers)**: What is the value of the digit 6 in 6,105? → **6,000**. The 6 is in the thousands place, so it is worth 6,000.
+- **Maths (example, Comparing angles)**: How many right angles make a half turn? → **2**. A half turn is 2 right angles.
+- **Maths (example, Comparing angles)**: Compared with a right angle, the angle made by the corner of a square tile is… → **equal to a right angle**. It is equal to a right angle.
+- **Maths (example, Arrays)**: A crystal array has 2 rows with 2 crystals in each row. How many crystals? → **4**. 2 × 2 = 4.
+- **Maths (example, Arrays)**: Which multiplication matches 4 rows of 3? → **4 × 3**. 4 rows of 3 is 4 × 3 = 12.
+- **Maths (example, Adding prices)**: A space snack costs $9.75 and a drink costs $2.80. What is the total? → **$12.55**. $9.75 + $2.80 = $12.55.
+- **Maths (example, Adding prices)**: You buy a postcard for $7.65 and pay with $10.00. How much change? → **$2.35**. $10.00 − $7.65 = $2.35.
+- **Maths (example, Quarter past and quarter to)**: What is "half past 10" in digital time? → **10:30**. Half past 10 is 10:30.
+- **Maths (example, Quarter past and quarter to)**: The clock shows 5:30. How do you say it? → **half past 5**. 5:30 is half past 5.
+- **Maths (example, The equals sign means "the same as")**: What number makes this true? 3 + 5 = 1 + ? → **7**. 3 + 5 = 8. 1 + 7 = 8 too.
+- **Maths (example, The equals sign means "the same as")**: Is this true? 10 + 8 = 11 + 6 → **No, 10 + 8 = 18 but 11 + 6 = 17.**. 10 + 8 = 18 and 11 + 6 = 17.
+- **Maths (example, Halves and quarters of a group)**: What is half of 36 ice pebbles? → **18**. 36 ÷ 2 = 18.
+- **Maths (example, Halves and quarters of a group)**: A quarter of a bag of pebbles is 8. How many pebbles are in the whole bag? → **32**. 4 × 8 = 32.
+- **Maths (example, Grams and kilograms)**: Would you measure the mass of a pencil in grams or kilograms? → **grams**. A pencil is light, so use grams.
+- **Maths (example, Grams and kilograms)**: How many grams are in 7 kg? → **7,000 g**. 7 × 1,000 = 7,000 g.
+- **Maths (example, 3D objects)**: What 3D object is shaped like a basketball? → **sphere**. A basketball is shaped like a sphere.
+- **Maths (example, 3D objects)**: How many flat faces does a square pyramid have? → **5**. A square pyramid has 5 faces.
 - **english**: Which word is the verb? "The dolphin jumped over the wave." → **jumped** (others: dolphin, over, wave)
 - **english**: Which word is a noun? "A shark glided past quietly." → **shark** (others: glided, past, quietly)
 - **english**: Which word is the verb? "Seagulls fly above the beach." → **fly** (others: Seagulls, above, beach)
@@ -218,6 +234,42 @@ The first answer listed is the correct one (the game shuffles them). Maths quest
 - **digital**: What is the repeating unit in A B C A B C A B C? → **A B C** (others: A B, A, C A)
 - **digital**: Why are patterns useful? → **They help predict what comes next.** (others: They make data disappear., They are always random., They break computers.)
 - **digital**: What comes next? 2, 4, 6, 8, … → **10** (others: 9, 12, 16)
+- **science**: Which number planet from the Sun is Uranus? → **seventh** (others: third, fifth, ninth)
+- **science**: What kind of planet is Uranus? → **an ice giant** (others: a rocky planet like Earth, a star, a dwarf planet)
+- **science**: Where is your base in the Uranus zone? → **on Miranda, a moon of Uranus** (others: on Uranus's clouds, on the Sun, on Saturn)
+- **science**: Which of these is a crystal? → **a grain of salt** (others: a piece of wool, a puddle, a cloud)
+- **science**: Why do crystals have flat faces? → **Their particles line up in a neat pattern.** (others: Someone polishes them., They are made of glass., They are always frozen.)
+- **science**: How can you grow salt crystals? → **let salty water slowly dry out** (others: freeze sand, boil a rock, shake a jar of air)
+- **english**: Which word adds another idea? → **and** (others: but, so, not)
+- **english**: "The rover is fast ___ it is fun." Which word fits best? → **and** (others: but, so, if)
+- **english**: "I was hungry ___ I ate a snack." Which word fits best? → **so** (others: but, and, or)
+- **english**: _[passage]_ Why were the writer's hands shaking? → **because it was so high** (others: because it was hot, because they were hungry, because they were sad)
+- **english**: _[passage]_ Where will they go tomorrow? → **the Crystal Field** (others: home, the Moon, the beach)
+- **english**: _[passage]_ How did the writer feel about the day? → **it was the best day ever** (others: bored, angry, it was the worst day)
+- **hass**: A farm is an example of a… → **managed feature** (others: natural feature, constructed feature only, planet)
+- **hass**: Which is natural? → **the Great Barrier Reef** (others: a car park, a shopping centre, a railway)
+- **hass**: Is Verona Rupes, the giant cliff on Miranda, natural or constructed? → **natural** (others: constructed, managed, none)
+- **digital**: What does "repeat 4 times: forward, turn right" draw? → **a square** (others: a circle, a line, a triangle)
+- **digital**: Why use loops? → **to make instructions shorter** (others: to make them longer, to add mistakes, to stop the robot)
+- **digital**: "repeat 2 times: clap, stomp." How many claps? → **2** (others: 1, 4, 3)
+- **science**: What colour is Neptune? → **deep blue** (others: red, yellow, green and brown)
+- **science**: What is the name of Neptune's biggest moon? → **Triton** (others: Titan, Europa, Miranda)
+- **science**: What kind of planet is Neptune? → **an ice giant** (others: a rocky planet, a dwarf planet, a star)
+- **science**: Which sense uses your skin? → **touch** (others: sight, hearing, smell)
+- **science**: How does a platypus find food? → **with its bill** (others: with its tail, by flying, with its ears only)
+- **science**: How many main senses do people have? → **five** (others: two, ten, one)
+- **hass**: Why do we have rules? → **to help people get along and stay safe** (others: to make people sad, to waste time, so nobody plays)
+- **hass**: Which is a law? → **stop at a red light** (others: line up for the canteen, put your hand up in class, take turns on the swing)
+- **hass**: Who looks after bin collection? → **the local council** (others: the army, a sports team, the weather bureau)
+- **english**: What is a group of dolphins called? → **a pod** (others: a flock, a swarm, a bunch)
+- **english**: Which is a collective noun? → **team** (others: run, happy, quickly)
+- **english**: Choose the best word: "a ___ of bees" → **swarm** (others: herd, pod, crew)
+- **english**: _[passage]_ Which clue is the strongest hint? → **I tick all day and never sleep.** (others: What am I?, I have a face but no eyes., They are all useless.)
+- **english**: _[passage]_ How many clues does the riddle give before the question? → **three** (others: one, five, none)
+- **english**: What should you do to solve a riddle? → **find something that fits all the clues** (others: guess the first thing you think of, read only the last line, skip it)
+- **digital**: How many people answered the survey? → **13** (others: 6, 10, 3)
+- **digital**: In a survey, everyone should be asked… → **the same question** (others: a different question, no question, only yes or no)
+- **digital**: Which graph is good for showing survey totals? → **a column graph** (others: a map, a timeline, a recipe)
 - **english**: Which word is the verb? "The crab runs across the sand." → **runs** (others: crab, sand, across)
 - **english**: Which word is a noun? "The whale sang loudly." → **whale** (others: sang, loudly, the)
 - **english**: Which of these words is a verb? → **swim** (others: beach, shell, boat)
@@ -305,61 +357,77 @@ The first answer listed is the correct one (the game shuffles them). Maths quest
 
 ## Year 4
 
-- **Maths (example, Split numbers to add and subtract)**: A diver counts 145 fish in the morning and 375 fish in the afternoon. How many fish is that altogether? → **520**. Hundreds: 100 + 300 = 400. Tens: 40 + 70 = 110. Ones: 5 + 5 = 10. Together: 400 + 110 + 10 = 520.
-- **Maths (example, Split numbers to add and subtract)**: The reef aquarium has 917 fish. 228 are moved to a new tank. How many fish are still in the first tank? → **689**. 917 − 200 = 717. 717 − 20 = 697. 697 − 8 = 689.
-- **Maths (example, Moving on a grid with compass directions)**: Start at the 🦘 kangaroo (C2). Move 1 square east, then 2 squares south. What do you reach? → **cactus**. From C2, moving 1 square east then 2 squares south takes you to D4, where the 🌵 cactus is.
-- **Maths (example, Moving on a grid with compass directions)**: Which direction is the ⛺ tent from the 💧 waterhole? → **north**. From E3 to E2 you move north. (Going the other way would be south.)
-- **Maths (example, Times tables to 10 × 10)**: A rainforest tour has 8 rows of seats with 4 seats in each row. How many seats is that? → **32**. 8 × 4 = 32.
-- **Maths (example, Times tables to 10 × 10)**: What is 56 ÷ 8? → **7**. 8 × 7 = 56, so 56 ÷ 8 = 7.
-- **Maths (example, How long? Elapsed time)**: A launch practice starts at 7:35 am and lasts 45 minutes. What time does it finish? → **8:20 am**. 7:35 am to 8:00 am is 25 min. 45 − 25 = 20 min more. 8:00 am + 20 min = 8:20 am.
-- **Maths (example, Fractions of a collection)**: What is 1/3 of 15? → **5**. 15 ÷ 3 = 5.
-- **Maths (example, Fractions of a collection)**: What is 3/5 of 25 stars? → **15**. 1/5 of 25 is 25 ÷ 5 = 5. Then 3 × 5 = 15.
-- **Maths (example, Timelines: years between events)**: In 1961, Yuri Gagarin became the first person in space. In 1973, the Sydney Opera House opened. How many years apart are these events? → **12**. 1973 − 1961 = 12 years.
-- **Maths (example, Timelines: years between events)**: A space telescope was launched in 1956. It worked for 12 years. In what year did it stop? → **1,968**. 1956 + 12 = 1968.
-- **Maths (example, Metres and kilometres)**: The rally course is 12 km long. How many metres is that? → **12,000 m**. 12 × 1,000 = 12,000 m.
-- **Maths (example, Metres and kilometres)**: A buggy drives three legs: 700 m, 100 m, 600 m. How far is that altogether? → **1 km 400 m**. 700 + 100 + 600 = 1,400 m, which is 1 km 400 m.
-- **Maths (example, Right angles)**: Compare this angle with a right angle. It is… → **a right angle**. This angle is 90°. A right angle is 90°, so it is a right angle.
-- **Maths (example, Right angles)**: What type of angle is this? → **acute**. This angle is 75°, which is less than a right angle, so it is acute.
-- **Maths (example, Reading column graphs)**: How many kilometres did the rover drive on Sol 2? → **16 km**. The Sol 2 column reaches 16, so the rover drove 16 km.
-- **Maths (example, Reading column graphs)**: How many kilometres did the rover drive altogether over the 4 sols? → **150 km**. 10 + 50 + 40 + 50 = 150 km.
-- **Maths (example, Finding the rule)**: The volcano ledges are at heights 30 m, 45 m, 60 m, 75 m. What is the rule? → **add 15**. 45 − 30 = 15, and the same for the others. The rule is add 15.
-- **Maths (example, Finding the rule)**: Ledge heights: 20 m, 32 m, 44 m, 56 m, … What is the height of ledge 6? → **80 m**. The rule is add 12. Ledge 6 = 20 + 5 × 12 = 80 m.
-- **Maths (example, Comparing chances)**: A bag has 4 red, 1 yellow, 9 blue. Which colour is most likely to be picked? → **blue**. blue has 9, the most marbles, so it is the most likely.
-- **Maths (example, Comparing chances)**: A spinner has 8 equal parts: 1 red and 7 yellow. Which is true? → **yellow is more likely**. yellow has more parts (7 out of 8), so it is more likely.
-- **Maths (example, Temperature changes)**: How many hours are in 5 days? → **120**. 5 × 24 = 120 hours.
-- **Maths (example, Temperature changes)**: A jet sled run takes 225 minutes. How long is that in hours and minutes? → **3 h 45 min**. 225 = 180 + 45, so 3 h 45 min.
+- **Maths (example, Split numbers to add and subtract)**: A diver counts 395 fish in the morning and 365 fish in the afternoon. How many fish is that altogether? → **760**. Hundreds: 300 + 300 = 600. Tens: 90 + 60 = 150. Ones: 5 + 5 = 10. Together: 600 + 150 + 10 = 760.
+- **Maths (example, Split numbers to add and subtract)**: The reef aquarium has 563 fish. 294 are moved to a new tank. How many fish are still in the first tank? → **269**. 563 − 200 = 363. 363 − 90 = 273. 273 − 4 = 269.
+- **Maths (example, Moving on a grid with compass directions)**: Start at the 🌵 cactus (B3). Move 2 squares east, then 1 square south. What do you reach? → **waterhole**. From B3, moving 2 squares east then 1 square south takes you to D4, where the 💧 waterhole is.
+- **Maths (example, Moving on a grid with compass directions)**: Which direction is the 🏠 station hut from the 💧 waterhole? → **west**. From E4 to B4 you move west. (Going the other way would be east.)
+- **Maths (example, Times tables to 10 × 10)**: A rainforest tour has 3 rows of seats with 8 seats in each row. How many seats is that? → **24**. 3 × 8 = 24.
+- **Maths (example, Times tables to 10 × 10)**: What is 30 ÷ 6? → **5**. 6 × 5 = 30, so 30 ÷ 6 = 5.
+- **Maths (example, How long? Elapsed time)**: A launch practice starts at 11:20 am and lasts 85 minutes. What time does it finish? → **12:45 pm**. 11:20 am to 12:00 pm is 40 min. 85 − 40 = 45 min more. 12:00 pm + 45 min = 12:45 pm.
+- **Maths (example, Fractions of a collection)**: What is 1/3 of 12? → **4**. 12 ÷ 3 = 4.
+- **Maths (example, Fractions of a collection)**: What is 2/3 of 21 stars? → **14**. 1/3 of 21 is 21 ÷ 3 = 7. Then 2 × 7 = 14.
+- **Maths (example, Timelines: years between events)**: In 1961, Yuri Gagarin became the first person in space. In 1969, Apollo 11 landed on the Moon. How many years apart are these events? → **8**. 1969 − 1961 = 8 years.
+- **Maths (example, Timelines: years between events)**: A space telescope was launched in 1983. It worked for 14 years. In what year did it stop? → **1,997**. 1983 + 14 = 1997.
+- **Maths (example, Metres and kilometres)**: A bolt is 2 cm long. How many millimetres is that? → **20 mm**. 2 × 10 = 20 mm.
+- **Maths (example, Metres and kilometres)**: A buggy drives three legs: 900 m, 400 m, 500 m. How far is that altogether? → **1 km 800 m**. 900 + 400 + 500 = 1,800 m, which is 1 km 800 m.
+- **Maths (example, Right angles)**: Compare this angle with a right angle. It is… → **bigger than a right angle**. This angle is 140°. A right angle is 90°, so it is bigger than a right angle.
+- **Maths (example, Right angles)**: What type of angle is this? → **acute**. This angle is 40°, which is less than a right angle, so it is acute.
+- **Maths (example, Reading column graphs)**: How many kilometres did the rover drive on Sol 3? → **12 km**. The Sol 3 column reaches 12, so the rover drove 12 km.
+- **Maths (example, Reading column graphs)**: How many more kilometres were driven on the longest day than on the shortest day? → **14 km**. Tallest 16 km − shortest 2 km = 14 km.
+- **Maths (example, Finding the rule)**: In ➜ out: 1 ➜ 17, 4 ➜ 20, 10 ➜ 26. What is the rule? → **+ 16**. Every output is the input plus 16.
+- **Maths (example, Finding the rule)**: A rule machine does "× 6". What comes out when 7 goes in? → **42**. 7 × 6 = 42.
+- **Maths (example, Comparing chances)**: A bag has 9 red, 3 orange, 1 blue. Which colour is most likely to be picked? → **red**. red has 9, the most marbles, so it is the most likely.
+- **Maths (example, Comparing chances)**: A spinner has 6 equal parts: 4 blue and 2 green. Which is true? → **blue is more likely**. blue has more parts (4 out of 6), so it is more likely.
+- **Maths (example, Temperature changes)**: How many seconds are in 8 minutes? → **480**. 8 × 60 = 480 seconds.
+- **Maths (example, Temperature changes)**: A jet sled run takes 160 minutes. How long is that in hours and minutes? → **2 h 40 min**. 160 = 120 + 40, so 2 h 40 min.
 - **Maths (example, Multiples)**: Which number is a multiple of 7? → **21**. 21 = 7 × 3, so it is a multiple of 7.
-- **Maths (example, Multiples)**: What is the 5th multiple of 5? → **25**. The 5th multiple of 5 is 5 × 5 = 25.
-- **Maths (example, Lines of symmetry)**: How many lines of symmetry does an equilateral triangle have? → **3**. An equilateral triangle has 3 lines of symmetry.
-- **Maths (example, Lines of symmetry)**: Which capital letter has a line of symmetry straight down the middle? → **U**. The two halves of U match when folded down the middle. S, P, F do not.
-- **Maths (example, Tenths and hundredths)**: What is 6 hundredths written as a decimal? → **0.06**. 6 hundredths = 6/100 = 0.06.
-- **Maths (example, Tenths and hundredths)**: What is 3 + 6 tenths + 4 hundredths? → **3.64**. 3 + 0.6 + 0.04 = 3.64.
-- **Maths (example, Litres and millilitres)**: How many millilitres are in 8 litres? → **8,000 mL**. 8 × 1000 = 8,000 mL.
-- **Maths (example, Litres and millilitres)**: How many 100 mL cups can be filled from a 3 litre flask of melted ice? → **30**. 3 L = 3,000 mL. 3,000 ÷ 100 = 30 cups.
-- **Maths (example, Division with remainders)**: What is 13 ÷ 3? → **4 r 1**. 4 × 3 = 12, and 13 − 12 = 1. So 13 ÷ 3 = 4 r 1.
-- **Maths (example, Division with remainders)**: 26 explorers are going up to Cloud Base. Each cloud-car holds 5. How many cars are needed so nobody is left behind? → **6**. 26 ÷ 5 = 5 r 1. 5 cars are full, and 1 more explorer needs 1 more car: 6 cars.
-- **Maths (example, Equivalent fractions)**: Fill the gap: 3/5 = ?/25 → **15**. 5 × 5 = 25, so 3 × 5 = 15. 3/5 = 15/25.
-- **Maths (example, Equivalent fractions)**: Which fraction is equivalent to 2/3? → **4/6**. 2/3 × 2/2 = 4/6.
-- **Maths (example, Area on a grid)**: What is the area of the shaded shape? → **21 squares**. 7 squares in each row × 3 rows = 21 squares.
-- **Maths (example, Area on a grid)**: Each square is 1 square unit. What is the area of the shaded shape? → **10 square units**. There are 10 shaded squares, so the area is 10 square units.
-- **Maths (example, Working out change)**: A space snack costs $12.80. You pay with a $20 note. How much change do you get? → **$7.20**. $20.00 − $12.80 = $7.20.
-- **Maths (example, Working out change)**: You buy a map for $6.20 and a torch for $11.05. You pay $20. How much change? → **$2.75**. $6.20 + $11.05 = $17.25. $20.00 − $17.25 = $2.75.
-- **Maths (example, Multiplying by 10 and 100)**: 15 × 100 = ? → **1,500**. 15 × 100 = 1,500.
-- **Maths (example, Multiplying by 10 and 100)**: You know 6 × 3 = 18. What is 600 × 3? → **1,800**. 6 × 3 = 18, and the extra zeros make it 1,800.
-- **Maths (example, Mixed numbers)**: Write 20/6 as a mixed number. → **3 2/6**. 20 ÷ 6 = 3 remainder 2, so 20/6 = 3 2/6.
-- **Maths (example, Mixed numbers)**: Write 1 3/5 as an improper fraction. → **8/5**. 1 × 5 = 5, plus 3 = 8. So 1 3/5 = 8/5.
-- **Maths (example, Converting units of time)**: How many hours are in 9 days? → **216**. 9 × 24 = 216 hours.
-- **Maths (example, Converting units of time)**: A jet sled run takes 210 minutes. How long is that in hours and minutes? → **3 h 30 min**. 210 = 180 + 30, so 3 h 30 min.
-- **Maths (example, Rounding to estimate)**: Round to the nearest hundred to estimate 744 + 705. → **1,400**. 744 ≈ 700 and 705 ≈ 700. 700 + 700 = 1,400.
-- **Maths (example, Rounding to estimate)**: Round to the nearest hundred to estimate 653 − 517. → **200**. 653 ≈ 700 and 517 ≈ 500. 700 − 500 = 200.
-- **Maths (example, Perimeter of rectangles)**: A landing pad is a rectangle 6 m long and 3 m wide. What is its perimeter? → **18 m**. 6 + 3 + 6 + 3 = 18 m.
-- **Maths (example, Perimeter of rectangles)**: A square helipad has sides of 5 m. What is the perimeter? → **20 m**. 4 × 5 = 20 m.
-- **Maths (example, Converting litres and millilitres)**: Write 3 L in millilitres. → **3,000 mL**. 3 × 1,000 = 3,000 mL.
-- **Maths (example, Converting litres and millilitres)**: A tank holds 5,000 mL of liquid methane. How many litres is that? → **5 L**. 5,000 ÷ 1,000 = 5 L.
-- **Maths (example, Reading data tables)**: Laps: Silver 29, Green 27, Gold 7, Blue 20. Which buggy did the most laps? → **Silver**. Silver did 29 laps, the most.
-- **Maths (example, Reading data tables)**: Gold did 22 laps and Blue did 8 laps. How many more laps did Gold do? → **14**. 22 − 8 = 14.
-- **Maths (example, Ordering big numbers)**: Which number is the smallest? → **24,267**. 24,267 is the smallest.
-- **Maths (example, Ordering big numbers)**: Which symbol makes this true? 43,644 ☐ 53,644 → **<**. 43,644 is less than 53,644, so 43,644 < 53,644.
+- **Maths (example, Multiples)**: What is the 4th multiple of 7? → **28**. The 4th multiple of 7 is 7 × 4 = 28.
+- **Maths (example, Lines of symmetry)**: How many lines of symmetry does a regular octagon have? → **8**. A regular octagon has 8 lines of symmetry.
+- **Maths (example, Lines of symmetry)**: Which capital letter has a line of symmetry straight down the middle? → **H**. The two halves of H match when folded down the middle. L, Z, J do not.
+- **Maths (example, Tenths and hundredths)**: What is 2 tenths written as a decimal? → **0.2**. 2 tenths = 2/10 = 0.2.
+- **Maths (example, Tenths and hundredths)**: What is 3 + 2 tenths + 6 hundredths? → **3.26**. 3 + 0.2 + 0.06 = 3.26.
+- **Maths (example, Litres and millilitres)**: How many millilitres are in 7 litres? → **7,000 mL**. 7 × 1000 = 7,000 mL.
+- **Maths (example, Litres and millilitres)**: How many 500 mL cups can be filled from a 3 litre flask of melted ice? → **6**. 3 L = 3,000 mL. 3,000 ÷ 500 = 6 cups.
+- **Maths (example, Division with remainders)**: What is 69 ÷ 6? → **11 r 3**. 11 × 6 = 66, and 69 − 66 = 3. So 69 ÷ 6 = 11 r 3.
+- **Maths (example, Division with remainders)**: 44 explorers are going up to Cloud Base. Each cloud-car holds 6. How many cars are needed so nobody is left behind? → **8**. 44 ÷ 6 = 7 r 2. 7 cars are full, and 2 more explorers need 1 more car: 8 cars.
+- **Maths (example, Equivalent fractions)**: Fill the gap: 2/3 = ?/9 → **6**. 3 × 3 = 9, so 2 × 3 = 6. 2/3 = 6/9.
+- **Maths (example, Equivalent fractions)**: Which fraction is equivalent to 2/3? → **8/12**. 2/3 × 4/4 = 8/12.
+- **Maths (example, Area on a grid)**: What is the area of the shaded shape? → **12 squares**. 3 squares in each row × 4 rows = 12 squares.
+- **Maths (example, Area on a grid)**: Each square is 1 square unit. What is the area of the shaded shape? → **8 square units**. There are 8 shaded squares, so the area is 8 square units.
+- **Maths (example, Working out change)**: A space snack costs $1.00. You pay with a $5 note. How much change do you get? → **$4.00**. $5.00 − $1.00 = $4.00.
+- **Maths (example, Working out change)**: You buy a map for $9.40 and a torch for $8.65. You pay $20. How much change? → **$1.95**. $9.40 + $8.65 = $18.05. $20.00 − $18.05 = $1.95.
+- **Maths (example, Multiplying by 10 and 100)**: 19 × 10 = ? → **190**. 19 × 10 = 190.
+- **Maths (example, Multiplying by 10 and 100)**: You know 9 × 9 = 81. What is 90 × 90? → **8,100**. 9 × 9 = 81, and the extra zeros make it 8,100.
+- **Maths (example, Mixed numbers)**: Write 13/3 as a mixed number. → **4 1/3**. 13 ÷ 3 = 4 remainder 1, so 13/3 = 4 1/3.
+- **Maths (example, Mixed numbers)**: Write 4 4/5 as an improper fraction. → **24/5**. 4 × 5 = 20, plus 4 = 24. So 4 4/5 = 24/5.
+- **Maths (example, Converting units of time)**: How many minutes are in 3 hours? → **180**. 3 × 60 = 180 minutes.
+- **Maths (example, Converting units of time)**: A jet sled run takes 90 minutes. How long is that in hours and minutes? → **1 h 30 min**. 90 = 60 + 30, so 1 h 30 min.
+- **Maths (example, Rounding to estimate)**: Round to the nearest hundred to estimate 292 + 804. → **1,100**. 292 ≈ 300 and 804 ≈ 800. 300 + 800 = 1,100.
+- **Maths (example, Rounding to estimate)**: Round to the nearest hundred to estimate 837 − 733. → **100**. 837 ≈ 800 and 733 ≈ 700. 800 − 700 = 100.
+- **Maths (example, Perimeter of rectangles)**: A landing pad is a rectangle 7 m long and 6 m wide. What is its perimeter? → **26 m**. 7 + 6 + 7 + 6 = 26 m.
+- **Maths (example, Perimeter of rectangles)**: A square helipad has sides of 7 m. What is the perimeter? → **28 m**. 4 × 7 = 28 m.
+- **Maths (example, Converting litres and millilitres)**: Write 1 L in millilitres. → **1,000 mL**. 1 × 1,000 = 1,000 mL.
+- **Maths (example, Converting litres and millilitres)**: A tank holds 3,000 mL of liquid methane. How many litres is that? → **3 L**. 3,000 ÷ 1,000 = 3 L.
+- **Maths (example, Reading data tables)**: Laps: Red 7, Gold 22, Green 12, Silver 8. Which buggy did the most laps? → **Gold**. Gold did 22 laps, the most.
+- **Maths (example, Reading data tables)**: Gold did 15 laps and Blue did 9 laps. How many more laps did Gold do? → **6**. 15 − 9 = 6.
+- **Maths (example, Ordering big numbers)**: Which number is the largest? → **80,064**. 80,064 is the largest.
+- **Maths (example, Ordering big numbers)**: Which symbol makes this true? 82,873 ☐ 80,873 → **>**. 82,873 is greater than 80,873, so 82,873 > 80,873.
+- **Maths (example, Acute, right and obtuse angles)**: What type of angle is 35°? → **acute**. 35° is less than 90°, so it is an acute angle.
+- **Maths (example, Acute, right and obtuse angles)**: Which angle is a reflex angle? → **314°**. 314° is between 180° and 360°.
+- **Maths (example, Multiplication and division fact families)**: You know 3 × 4 = 12. What is 12 ÷ 4? → **3**. 12 ÷ 4 = 3, because 3 × 4 = 12.
+- **Maths (example, Multiplication and division fact families)**: Which is NOT in the fact family for 9, 3 and 27? → **27 × 9 = 243**. 27 × 9 uses a different answer, so it is not in the family.
+- **Maths (example, Making a budget)**: Your budget is $20. You buy drink ($2), souvenir ($12), postcard ($1). How much is left? → **$5**. $2 + $12 + $1 = $15. $20 − $15 = $5.
+- **Maths (example, Making a budget)**: Budget: $20. You want items costing $2, $6, $4. Can you afford all of them? → **Yes, the total is $12.**. $2 + $6 + $4 = $12, which is within $20.
+- **Maths (example, am and pm)**: Is dinner usually in the am or pm? → **pm**. Dinner is usually after midday, so pm.
+- **Maths (example, am and pm)**: A jet run starts at 8:00 am and lasts 3 h 30 min. When does it finish? → **11:30 am**. 8:00 am + 3 h 30 min = 11:30 am.
+- **Maths (example, Input and output rules)**: In ➜ out: 7 ➜ 23, 9 ➜ 25, 10 ➜ 26. What is the rule? → **+ 16**. Every output is the input plus 16.
+- **Maths (example, Input and output rules)**: A rule machine does "+ 8". What comes out when 6 goes in? → **14**. 6 + 8 = 14.
+- **Maths (example, Tenths as decimals)**: Write 8 and 8 tenths as a decimal. → **8.8**. 8 ones and 8 tenths = 8.8.
+- **Maths (example, Tenths as decimals)**: What is 3/10 as a decimal? → **0.3**. 3/10 = 0.3.
+- **Maths (example, Reading scales)**: A scale goes from 0 to 100 in 5 equal steps. What is each step worth? → **20**. 100 ÷ 5 = 20.
+- **Maths (example, Reading scales)**: The pointer is 1 small step past 30. Each small step is 10 g. What does the scale read? → **40 g**. 30 + 1 × 10 = 40 g.
+- **Maths (example, Tessellations)**: Which shape tessellates on its own (no gaps or overlaps)? → **regular hexagon**. Regular hexagons fit together with no gaps.
+- **Maths (example, Tessellations)**: Which shape does NOT tessellate on its own? → **regular octagon**. Regular octagons leave gaps when you try to fit them together.
 - **english**: Which word is an adjective? "A spotty eel peeked out of the rock." → **spotty** (others: peeked, rock, out)
 - **english**: Which word is an adverb? "The octopus moved slowly across the sand." → **slowly** (others: octopus, moved, sand)
 - **english** ⚠️: Which of these words is an adjective? → **spiky** (others: quickly, swim, ocean)
@@ -520,6 +588,42 @@ The first answer listed is the correct one (the game shuffles them). Maths quest
 - **digital**: What does the © symbol stand for? → **copyright** (others: computer, colour, camera)
 - **digital**: Which is fair use of a song in a school video? → **using a song marked free to use and crediting it** (others: copying any song without asking, saying you wrote the song, removing the singer's name)
 - **digital**: Who owns a drawing you made yourself? → **you do** (others: the internet, nobody, your computer)
+- **science**: Which telescope is out in space? → **the James Webb Space Telescope** (others: the Parkes radio telescope, the Anglo-Australian Telescope, a backyard telescope)
+- **science**: Why are telescopes often built on mountains? → **The air is thinner and clearer up high.** (others: Mountains are closer to the Moon., It is warmer there., So they are hidden.)
+- **science**: Uranus was the first planet discovered… → **with a telescope** (others: by a spacecraft, by the Romans, by a robot)
+- **science**: Which choice reduces plastic waste? → **using a refillable water bottle** (others: buying more plastic bottles, using two plastic bags, throwing plastic in the river)
+- **science**: Which property makes plastic good for raincoats? → **waterproof** (others: see-through, heavy, magnetic)
+- **science**: Why does plastic last so long in the environment? → **It takes a very long time to break down.** (others: It is alive., It grows back., It is protected by law.)
+- **english**: Where do the commas go? "I saw rocks ice crystals and a cliff." → **after "rocks" only** (others: after "ice" and "crystals", after "and", after "cliff")
+- **english**: How many items are in this list? "pens, pencils, rulers and glue" → **4** (others: 3, 5, 2)
+- **english**: Why do we use commas in lists? → **to separate the items clearly** (others: to end the sentence, to ask a question, to show speech)
+- **english**: _[passage]_ What made the pebble fall? → **a moonquake** (others: the wind, a rover, a bird)
+- **english**: _[passage]_ How did the dull rocks treat the pebble? → **They helped it settle safely.** (others: They laughed at it., They pushed it away., They ignored it.)
+- **english**: _[passage]_ How has the pebble changed by the end? → **It is humble and thankful.** (others: It is prouder., It is angry., It hasn't changed.)
+- **hass**: Why are rising seas a worry for Tuvalu? → **Its coral islands are very low.** (others: It has tall mountains., It is in the desert., It has no beaches.)
+- **hass**: What is the capital of Papua New Guinea? → **Port Moresby** (others: Suva, Wellington, Darwin)
+- **hass**: Which ocean are most Oceania island countries in? → **the Pacific Ocean** (others: the Atlantic Ocean, the Arctic Ocean, the Indian Ocean only)
+- **digital**: What is a search engine? → **a tool that finds web pages matching keywords** (others: a car engine, a type of keyboard, a printer)
+- **digital**: Why use a few important words instead of a long sentence? → **They give better results.** (others: Long sentences are illegal., Search engines can't read., It uses more battery.)
+- **digital**: What should you do with search results? → **check they come from trustworthy sites** (others: believe everything, only read ads, click every link)
+- **science**: What do we call it when wind carries sand that wears rock away? → **erosion** (others: evaporation, melting, growing)
+- **science**: Which tool shows the direction the wind comes from? → **a wind vane** (others: an anemometer, a rain gauge, a thermometer)
+- **science**: Which planet has the fastest winds? → **Neptune** (others: Earth, Mars, Mercury)
+- **science**: Why can a steel ship float? → **Its wide hollow shape pushes aside lots of water.** (others: Steel is lighter than air., Ships have no weight., The captain holds it up.)
+- **science**: Which force pulls objects down into the water? → **gravity** (others: buoyancy, wind, magnetism)
+- **science**: Which of these floats? → **a cork** (others: a rock, a coin, a key)
+- **hass**: What do countries agree to under the Antarctic Treaty? → **use Antarctica only for peace and science** (others: build cities there, divide it into farms, hold wars there)
+- **hass**: Which animals do scientists study in Antarctica? → **penguins and seals** (others: kangaroos and koalas, lions and zebras, camels)
+- **hass**: Which word describes Antarctica? → **the coldest continent** (others: the hottest continent, the smallest country, a tropical island)
+- **english**: Which is a metaphor? → **The wind was a lion.** (others: The wind roared like a lion., The wind was as loud as a lion., The wind was loud.)
+- **english**: Finish the simile: "as cold as…" → **ice** (others: fire, the Sun, soup)
+- **english**: Why do writers use similes? → **to help readers picture things** (others: to make sentences shorter, to ask questions, to list numbers)
+- **english**: _[passage]_ Why did the plumes burst out? → **sunlight warmed nitrogen ice under the surface** (others: a rover crashed, it rained, someone dug a hole)
+- **english**: _[passage]_ Who is quoted in the report? → **Cadet Jo** (others: the scientists by name, Sprocket, nobody)
+- **english**: _[passage]_ What happened to the Polar Cap Hop? → **It was closed until midday.** (others: It was opened early., It was destroyed., It moved to Earth.)
+- **digital**: "You won 1,000,000 coins! Enter your password now!" This is probably… → **a scam** (others: a real prize, a school message, a weather report)
+- **digital**: Why do scams try to rush you? → **so you don't stop and think** (others: because they are busy, to be polite, because prizes expire)
+- **digital**: Should you ever give your password to a message that asks for it? → **no** (others: yes, always, only if it says please, only on weekends)
 - **english**: Which word is an adjective? "The tiny seahorse held on to the weed." → **tiny** (others: held, seahorse, on)
 - **english**: Which word is an adverb? "The dolphin swam quickly past the boat." → **quickly** (others: swam, dolphin, boat)
 - **english**: Many adverbs end in… → **-ly** (others: -ing, -ed, -est)
@@ -608,61 +712,77 @@ The first answer listed is the correct one (the game shuffles them). Maths quest
 
 ## Year 5
 
-- **Maths (example, Adding and subtracting money)**: A bucket hat costs $8.75 and a drink bottle costs $2.20. What is the total cost? → **$10.95**. Dollars: 8 + 2 = $10. Cents: 75c + 20c = 95c. Total: $10.95.
-- **Maths (example, Adding and subtracting money)**: You pay for a reef tour book costing $10.85 with a $20 note. How much change do you get? → **$9.15**. $10.85 up to $11.00 is 15c. $11.00 up to $20.00 is $9.00. Change: 15c + $9.00 = $9.15.
-- **Maths (example, Coordinates in the first quadrant)**: What are the coordinates of the 🚩? → **(3, 4)**. The 🚩 is 3 across and 4 up, so it is at (3, 4).
-- **Maths (example, Multiplying bigger numbers and remainders)**: A canopy walkway has 3 sections. Each section is 82 metres long. How long is the walkway? → **246 m**. 80 × 3 = 240. 2 × 3 = 6. 240 + 6 = 246. The walkway is 246 m long.
-- **Maths (example, Multiplying bigger numbers and remainders)**: 29 seeds are put into packets of 3. How many FULL packets can be made? → **9**. 3 × 9 = 27, which leaves 2 seeds over. 29 ÷ 3 = 9 remainder 2, so 9 full packets.
-- **Maths (example, 24-hour time)**: What is 9:35 pm in 24-hour time? → **21:35**. 9 + 12 = 21, so 9:35 pm is 21:35.
-- **Maths (example, 24-hour time)**: The rocket launches at 08:55. What is that in 12-hour time? → **8:55 am**. 08:55 is 8:55 am.
-- **Maths (example, Fractions of an amount)**: Which number is a factor of 45? → **15**. 45 ÷ 15 = 3 exactly, so 15 is a factor of 45.
-- **Maths (example, Fractions of an amount)**: How many factors does 18 have? → **6**. The factors of 18 are 1, 2, 3, 6, 9, 18. That is 6 factors.
-- **Maths (example, Rounding big numbers)**: Round 5,889 to the nearest 100. → **5,900**. 5,889 is closer to 5,900 than to 5,800, so it rounds to 5,900.
-- **Maths (example, Rounding big numbers)**: Estimate 2,504 + 7,050 by rounding each number to the nearest thousand. → **10,000**. 2,504 ≈ 3,000 and 7,050 ≈ 7,000. 3,000 + 7,000 = 10,000.
-- **Maths (example, Converting lengths with decimals)**: An ice core has a mass of 8.6 kg. What is that in grams? → **8,600 g**. 8.6 × 1000 = 8,600 g.
-- **Maths (example, Converting lengths with decimals)**: A flask holds 3,250 mL. How many litres is that? → **3.25 L**. 3,250 ÷ 1000 = 3.25 L.
-- **Maths (example, Measuring angles in degrees)**: What type of angle is 80°? → **acute**. 80° is acute.
-- **Maths (example, Measuring angles in degrees)**: The far side dish rotates a quarter turn. How many degrees is that? → **90°**. A quarter turn is 90°.
-- **Maths (example, Most common value and range)**: In 3.126, what is the value of the hundredths digit? → **0.02**. The hundredths digit is 2, worth 0.02.
-- **Maths (example, Most common value and range)**: Which number is 8 + 0.6 + 0.05 + 0.004? → **8.654**. 8 ones, 6 tenths, 5 hundredths and 4 thousandths make 8.654.
-- **Maths (example, Patterns that multiply)**: What comes next? 1, 5, 25, 125, … → **625**. Each number is 5 times the one before. 125 × 5 = 625.
-- **Maths (example, Patterns that multiply)**: Each ledge has half as much snow as the one below: 2,400, 1,200, 600, 300, … What comes next? → **150**. 300 ÷ 2 = 150.
-- **Maths (example, Chance as a fraction)**: A bag has 6 orange and 14 other marbles. What is the chance of picking orange? → **6/20**. There are 6 orange out of 6 + 14 = 20 marbles, so the chance is 6/20.
-- **Maths (example, Chance as a fraction)**: You roll a fair six-sided die. What is the chance of rolling a 5? → **1/6**. 1 out of the 6 numbers work, so the chance is 1/6.
-- **Maths (example, Below zero: negative numbers)**: At the ice drill it was 2 °C. Then it dropped by 4 degrees. What is the temperature now? → **−2 °C**. 2 down to 0 uses 2 degrees. There are 2 more to go, so it is −2 °C.
-- **Maths (example, Below zero: negative numbers)**: Which temperature is the coldest? 6 °C, −13 °C, −8 °C, 4 °C → **−13 °C**. On the number line, −13 °C is the furthest left, so it is the coldest.
-- **Maths (example, Factors)**: Which number is a factor of 60? → **3**. 60 ÷ 3 = 20 exactly, so 3 is a factor of 60.
-- **Maths (example, Factors)**: How many factors does 36 have? → **9**. The factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18, 36. That is 9 factors.
-- **Maths (example, 3D objects: faces, edges and vertices)**: How many edges does a pentagonal pyramid have? → **10**. A pentagonal pyramid has 6 faces, 10 edges and 6 vertices.
-- **Maths (example, 3D objects: faces, edges and vertices)**: A pentagonal prism has 7 faces and 10 vertices. Use F + V − E = 2 to find how many edges it has. → **15**. 7 + 10 − E = 2, so E = 7 + 10 − 2 = 15.
-- **Maths (example, Comparing and rounding decimals)**: Which decimal is the smallest? → **3.07**. Written with the same number of places: 3.820, 3.942, 3.400, 3.070. The smallest is 3.07.
-- **Maths (example, Comparing and rounding decimals)**: Round 38.45 to the nearest whole number. → **38**. The tenths digit is 4, which is less than 5, so round down: 38.
-- **Maths (example, Converting mass and capacity)**: An ice core has a mass of 1.9 kg. What is that in grams? → **1,900 g**. 1.9 × 1000 = 1,900 g.
-- **Maths (example, Converting mass and capacity)**: A flask holds 300 mL. How many litres is that? → **0.3 L**. 300 ÷ 1000 = 0.3 L.
-- **Maths (example, Estimating to check)**: Which is the best estimate of 19 × 61? → **1,200**. 19 ≈ 20 and 61 ≈ 60. 20 × 60 = 1,200. (Exact: 1,159.)
-- **Maths (example, Estimating to check)**: Round each number to the nearest hundred to estimate 885 + 297. → **1,200**. 885 ≈ 900 and 297 ≈ 300. 900 + 300 = 1,200. (Exact: 1,182.)
-- **Maths (example, Comparing and ordering fractions)**: Which fraction is the largest? → **11/12**. All are 12ths, so the one with the largest top number, 11/12, is the largest.
-- **Maths (example, Comparing and ordering fractions)**: Which is bigger: 1/3 or 2/9? → **1/3**. 1/3 = 3/9. 3 > 2, so 1/3 is bigger.
-- **Maths (example, Area of rectangles)**: A camp floor on Maat Mons is 9 m long and 8 m wide. What is its area? → **72 m²**. 9 × 8 = 72 m².
-- **Maths (example, Area of rectangles)**: A rectangle has an area of 50 cm² and a length of 10 cm. What is its width? → **5 cm**. 50 ÷ 10 = 5 cm. Check: 10 × 5 = 50.
-- **Maths (example, Budgets and best buys)**: Your budget is $50. You spend $39.10 and $8.75. How much of your budget is left? → **$2.15**. $39.10 + $8.75 = $47.85. $50.00 − $47.85 = $2.15.
-- **Maths (example, Budgets and best buys)**: Which bag of rover snacks is better value? Bag A: 1 kg for $5.50. Bag B: 2 kg for $12.40. → **Bag A**. Bag A: $5.50 ÷ 1 = $5.50 per kg. Bag B: $12.40 ÷ 2 = $6.20 per kg. Bag A costs less per kg.
-- **Maths (example, Finding the missing number)**: What is the missing number? ? ÷ 3 = 9 → **27**. Undo it: 9 × 3 = 27.
-- **Maths (example, Finding the missing number)**: Ava has some bags with 7 ice samples in each, plus 13 loose samples. She has 62 samples altogether. How many bags? → **7**. 62 − 13 = 49, and 49 ÷ 7 = 7 bags.
-- **Maths (example, Adding fractions with the same denominator)**: 6/8 + 1/8 = ? → **7/8**. 6 + 1 = 7, so the answer is 7/8.
-- **Maths (example, Adding fractions with the same denominator)**: A rover used 4/6 of its battery in the morning and 1/6 in the afternoon. What fraction is left? → **1/6**. Used 5/6. 6/6 − 5/6 = 1/6.
-- **Maths (example, Mental strategies for multiplying)**: Use splitting: 3 × 24 = ? → **72**. 3 × 20 = 60 and 3 × 4 = 12. 60 + 12 = 72.
+- **Maths (example, Adding and subtracting money)**: A snorkel costs $1.95 and a pair of flippers costs $6.75. What is the total cost? → **$8.70**. Dollars: 1 + 6 = $7. Cents: 95c + 75c = 170c = $1.70. Total: $8.70.
+- **Maths (example, Adding and subtracting money)**: You pay for a reef tour book costing $25.05 with a $50 note. How much change do you get? → **$24.95**. $25.05 up to $26.00 is 95c. $26.00 up to $50.00 is $24.00. Change: 95c + $24.00 = $24.95.
+- **Maths (example, Coordinates in the first quadrant)**: What are the coordinates of the 🚩? → **(5, 2)**. The 🚩 is 5 across and 2 up, so it is at (5, 2).
+- **Maths (example, Multiplying bigger numbers and remainders)**: A canopy walkway has 4 sections. Each section is 44 metres long. How long is the walkway? → **176 m**. 40 × 4 = 160. 4 × 4 = 16. 160 + 16 = 176. The walkway is 176 m long.
+- **Maths (example, Multiplying bigger numbers and remainders)**: 28 seeds are put into packets of 3. How many FULL packets can be made? → **9**. 3 × 9 = 27, which leaves 1 seeds over. 28 ÷ 3 = 9 remainder 1, so 9 full packets.
+- **Maths (example, 24-hour time)**: What is 1:25 pm in 24-hour time? → **13:25**. 1 + 12 = 13, so 1:25 pm is 13:25.
+- **Maths (example, 24-hour time)**: The rocket launches at 17:20. What is that in 12-hour time? → **5:20 pm**. 17 − 12 = 5, so 17:20 is 5:20 pm.
+- **Maths (example, Fractions of an amount)**: Which number is a factor of 30? → **10**. 30 ÷ 10 = 3 exactly, so 10 is a factor of 30.
+- **Maths (example, Fractions of an amount)**: How many factors does 36 have? → **9**. The factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18, 36. That is 9 factors.
+- **Maths (example, Rounding big numbers)**: Round 5,141 to the nearest 100. → **5,100**. 5,141 is closer to 5,100 than to 5,200, so it rounds to 5,100.
+- **Maths (example, Rounding big numbers)**: Estimate 8,908 + 7,648 by rounding each number to the nearest thousand. → **17,000**. 8,908 ≈ 9,000 and 7,648 ≈ 8,000. 9,000 + 8,000 = 17,000.
+- **Maths (example, Converting lengths with decimals)**: An ice core has a mass of 3.7 kg. What is that in grams? → **3,700 g**. 3.7 × 1000 = 3,700 g.
+- **Maths (example, Converting lengths with decimals)**: A flask holds 300 mL. How many litres is that? → **0.3 L**. 300 ÷ 1000 = 0.3 L.
+- **Maths (example, Measuring angles in degrees)**: What type of angle is 200°? → **reflex**. 200° is reflex.
+- **Maths (example, Measuring angles in degrees)**: The far side dish rotates a half turn. How many degrees is that? → **180°**. A half turn is 180°.
+- **Maths (example, Most common value and range)**: In 6.533, what is the value of the hundredths digit? → **0.03**. The hundredths digit is 3, worth 0.03.
+- **Maths (example, Most common value and range)**: Which number is 3 + 0.2 + 0.02 + 0.005? → **3.225**. 3 ones, 2 tenths, 2 hundredths and 5 thousandths make 3.225.
+- **Maths (example, Patterns that multiply)**: What comes next? 2, 4, 8, 16, … → **32**. Each number is 2 times the one before. 16 × 2 = 32.
+- **Maths (example, Patterns that multiply)**: Each ledge has half as much snow as the one below: 3,200, 1,600, 800, 400, … What comes next? → **200**. 400 ÷ 2 = 200.
+- **Maths (example, Chance as a fraction)**: A bag has 1 red and 7 other marbles. What is the chance of picking red? → **1/8**. There are 1 red out of 1 + 7 = 8 marbles, so the chance is 1/8.
+- **Maths (example, Chance as a fraction)**: You roll a fair six-sided die. What is the chance of rolling a 1 or a 6? → **2/6**. 2 out of the 6 numbers work, so the chance is 2/6.
+- **Maths (example, Below zero: negative numbers)**: At the ice drill it was 10 °C. Then it dropped by 18 degrees. What is the temperature now? → **−8 °C**. 10 down to 0 uses 10 degrees. There are 8 more to go, so it is −8 °C.
+- **Maths (example, Below zero: negative numbers)**: Which temperature is the coldest? 1 °C, −9 °C, −5 °C, −8 °C → **−9 °C**. On the number line, −9 °C is the furthest left, so it is the coldest.
+- **Maths (example, Factors)**: Which number is a factor of 30? → **5**. 30 ÷ 5 = 6 exactly, so 5 is a factor of 30.
+- **Maths (example, Factors)**: How many factors does 40 have? → **8**. The factors of 40 are 1, 2, 4, 5, 8, 10, 20, 40. That is 8 factors.
+- **Maths (example, 3D objects: faces, edges and vertices)**: How many edges does a pentagonal prism have? → **15**. A pentagonal prism has 7 faces, 15 edges and 10 vertices.
+- **Maths (example, 3D objects: faces, edges and vertices)**: A triangular pyramid has 4 faces and 4 vertices. Use F + V − E = 2 to find how many edges it has. → **6**. 4 + 4 − E = 2, so E = 4 + 4 − 2 = 6.
+- **Maths (example, Comparing and rounding decimals)**: Which decimal is the largest? → **6.61**. Written with the same number of places: 6.040, 6.224, 6.610, 6.400. The largest is 6.61.
+- **Maths (example, Comparing and rounding decimals)**: Round 4.87 to the nearest whole number. → **5**. The tenths digit is 8, which is 5 or more, so round up: 5.
+- **Maths (example, Converting mass and capacity)**: An ice core has a mass of 4.1 kg. What is that in grams? → **4,100 g**. 4.1 × 1000 = 4,100 g.
+- **Maths (example, Converting mass and capacity)**: A flask holds 2,800 mL. How many litres is that? → **2.8 L**. 2,800 ÷ 1000 = 2.8 L.
+- **Maths (example, Estimating to check)**: Which is the best estimate of 88 × 79? → **7,200**. 88 ≈ 90 and 79 ≈ 80. 90 × 80 = 7,200. (Exact: 6,952.)
+- **Maths (example, Estimating to check)**: Round each number to the nearest hundred to estimate 715 + 804. → **1,500**. 715 ≈ 700 and 804 ≈ 800. 700 + 800 = 1,500. (Exact: 1,519.)
+- **Maths (example, Comparing and ordering fractions)**: Which fraction is the largest? → **4/5**. All are 5ths, so the one with the largest top number, 4/5, is the largest.
+- **Maths (example, Comparing and ordering fractions)**: Which is bigger: 2/5 or 3/10? → **2/5**. 2/5 = 4/10. 4 > 3, so 2/5 is bigger.
+- **Maths (example, Area of rectangles)**: A camp floor on Maat Mons is 15 m long and 2 m wide. What is its area? → **30 m²**. 15 × 2 = 30 m².
+- **Maths (example, Area of rectangles)**: A rectangle has an area of 72 cm² and a length of 8 cm. What is its width? → **9 cm**. 72 ÷ 8 = 9 cm. Check: 8 × 9 = 72.
+- **Maths (example, Budgets and best buys)**: Your budget is $100. You spend $27.60 and $10.15. How much of your budget is left? → **$62.25**. $27.60 + $10.15 = $37.75. $100.00 − $37.75 = $62.25.
+- **Maths (example, Budgets and best buys)**: Which bag of rover snacks is better value? Bag A: 2 kg for $11.80. Bag B: 5 kg for $33.50. → **Bag A**. Bag A: $11.80 ÷ 2 = $5.90 per kg. Bag B: $33.50 ÷ 5 = $6.70 per kg. Bag A costs less per kg.
+- **Maths (example, Finding the missing number)**: What is the missing number? ? − 24 = 66 → **90**. Undo it: 66 + 24 = 90.
+- **Maths (example, Finding the missing number)**: Ava has some bags with 7 ice samples in each, plus 20 loose samples. She has 62 samples altogether. How many bags? → **6**. 62 − 20 = 42, and 42 ÷ 7 = 6 bags.
+- **Maths (example, Adding fractions with the same denominator)**: 7/8 − 3/8 = ? → **4/8**. 7 − 3 = 4, so the answer is 4/8.
+- **Maths (example, Adding fractions with the same denominator)**: A rover used 7/10 of its battery in the morning and 1/10 in the afternoon. What fraction is left? → **2/10**. Used 8/10. 10/10 − 8/10 = 2/10.
+- **Maths (example, Mental strategies for multiplying)**: Use splitting: 7 × 19 = ? → **133**. 7 × 10 = 70 and 7 × 9 = 63. 70 + 63 = 133.
 - **Maths (example, Mental strategies for multiplying)**: Use doubling and halving: 5 × 32 = ? → **160**. 5 × 32 = 160.
-- **Maths (example, Dividing bigger numbers)**: 56 ÷ 4 = ? → **14**. 14 × 4 = 56, so 56 ÷ 4 = 14.
-- **Maths (example, Dividing bigger numbers)**: 95 ice samples are shared equally into 5 freezer boxes. How many go in each box? → **19**. 95 ÷ 5 = 19.
-- **Maths (example, Finding a missing side)**: A rectangle has a perimeter of 24 m and a length of 9 m. What is its width? → **3 m**. 24 ÷ 2 = 12. 12 − 9 = 3 m.
-- **Maths (example, Finding a missing side)**: A square fence has a perimeter of 40 m. How long is each side? → **10 m**. 40 ÷ 4 = 10 m.
-- **Maths (example, Volume by counting cubes)**: A box is filled with cubes: 2 cubes long, 4 cubes wide and 4 layers high. How many cubes? → **32**. 2 × 4 = 8 per layer. 8 × 4 = 32 cubes.
-- **Maths (example, Volume by counting cubes)**: Each layer of a stack has 19 cubes. There are 6 layers. What is the volume? → **114 cubes**. 19 × 6 = 114 cubes.
-- **Maths (example, Expected results in chance experiments)**: You flip a fair coin 200 times. About how many heads would you expect? → **100**. Half of 200 is 100.
-- **Maths (example, Expected results in chance experiments)**: You roll a fair six-sided dice 60 times. About how many times would you expect to roll a 4? → **10**. 60 ÷ 6 = 10.
-- **Maths (example, Tenths, hundredths and thousandths)**: In 3.170, what is the value of the hundredths digit? → **0.07**. The hundredths digit is 7, worth 0.07.
-- **Maths (example, Tenths, hundredths and thousandths)**: Which number is 6 + 0.8 + 0.04 + 0.003? → **6.843**. 6 ones, 8 tenths, 4 hundredths and 3 thousandths make 6.843.
+- **Maths (example, Dividing bigger numbers)**: 171 ÷ 3 = ? → **57**. 57 × 3 = 171, so 171 ÷ 3 = 57.
+- **Maths (example, Dividing bigger numbers)**: 140 ice samples are shared equally into 5 freezer boxes. How many go in each box? → **28**. 140 ÷ 5 = 28.
+- **Maths (example, Finding a missing side)**: A rectangle has a perimeter of 30 m and a length of 13 m. What is its width? → **2 m**. 30 ÷ 2 = 15. 15 − 13 = 2 m.
+- **Maths (example, Finding a missing side)**: A square fence has a perimeter of 12 m. How long is each side? → **3 m**. 12 ÷ 4 = 3 m.
+- **Maths (example, Volume by counting cubes)**: A box is filled with cubes: 4 cubes long, 3 cubes wide and 3 layers high. How many cubes? → **36**. 4 × 3 = 12 per layer. 12 × 3 = 36 cubes.
+- **Maths (example, Volume by counting cubes)**: Each layer of a stack has 13 cubes. There are 3 layers. What is the volume? → **39 cubes**. 13 × 3 = 39 cubes.
+- **Maths (example, Expected results in chance experiments)**: You flip a fair coin 50 times. About how many heads would you expect? → **25**. Half of 50 is 25.
+- **Maths (example, Expected results in chance experiments)**: You roll a fair six-sided dice 30 times. About how many times would you expect to roll a 4? → **5**. 30 ÷ 6 = 5.
+- **Maths (example, Tenths, hundredths and thousandths)**: In 3.978, what is the value of the hundredths digit? → **0.07**. The hundredths digit is 7, worth 0.07.
+- **Maths (example, Tenths, hundredths and thousandths)**: Which number is 6 + 0.1 + 0.01 + 0.005? → **6.115**. 6 ones, 1 tenths, 1 hundredths and 5 thousandths make 6.115.
+- **Maths (example, Estimating angles)**: How many degrees is a full turn? → **360°**. A full turn is 360°.
+- **Maths (example, Estimating angles)**: An angle looks about half a right angle. Which is the best estimate? → **45°**. About half a right angle is about 45°.
+- **Maths (example, Multiplying two-digit numbers)**: 47 × 17 = ? → **799**. 47 × 10 = 470 and 47 × 7 = 329. 470 + 329 = 799.
+- **Maths (example, Multiplying two-digit numbers)**: Each crystal crate holds 42 crystals. How many crystals are in 30 crates? → **1,260**. 30 × 42 = 1,260.
+- **Maths (example, Easy percentages of amounts)**: What is 10% of 20? → **2**. 10% of 20 = 20 ÷ 10 = 2.
+- **Maths (example, Easy percentages of amounts)**: What is 20% of $140? → **$28**. 10% of $140 = $14. × 2 = $28.
+- **Maths (example, Reading line graphs)**: A line graph of Miranda temperatures shows: hour 1: −213 °C, hour 2: −209 °C, hour 3: −205 °C, hour 4: −201 °C, hour 5: −209 °C. What was the temperature at hour 2? → **−209 °C**. At hour 2 it was −209 °C.
+- **Maths (example, Reading line graphs)**: A graph of crystals grown by hour: hour 0: 18, hour 1: 28, hour 2: 29, hour 3: 31, hour 4: 34. Between which hours did the line rise most steeply? → **hour 0 and hour 1**. From hour 0 to 1 it rose by 10, the biggest jump.
+- **Maths (example, Growing patterns)**: A pattern starts 5, 11, 17, 23, … What is the 6th term? → **35**. 5 + 5 × 6 = 35.
+- **Maths (example, Growing patterns)**: Ice towers use 5 × step + 2 blocks. How many blocks does step 10 need? → **52**. 5 × 10 + 2 = 52.
+- **Maths (example, Hundredths: fractions and decimals)**: Write 36/100 as a decimal. → **0.36**. 36 hundredths = 0.36.
+- **Maths (example, Hundredths: fractions and decimals)**: What is 1/4 as a decimal? → **0.25**. 1/4 = 25/100 = 0.25.
+- **Maths (example, Converting grams and kilograms)**: Write 6,615 g in kilograms. → **6.615 kg**. 6,615 ÷ 1,000 = 6.615 kg.
+- **Maths (example, Converting grams and kilograms)**: Which is heavier: 1.1 kg or 1,972 g? → **1,972 g**. 1.1 kg = 1,100 g, compared with 1,972 g. 1,972 g is heavier.
+- **Maths (example, Enlargement)**: A 9 cm by 7 cm rectangle is enlarged by scale factor 4. What are the new side lengths? → **36 cm by 28 cm**. 9 × 4 = 36 and 7 × 4 = 28.
+- **Maths (example, Enlargement)**: A side of 3 cm becomes 6 cm after an enlargement. What is the scale factor? → **2**. 6 ÷ 3 = 2.
 - **english**: Choose the conjunction that shows a contrast: "The reef is beautiful ____ it is in danger from warming seas." → **but** (others: because, so, when)
 - **english**: Choose the best conjunction: "We wore hats ____ the sun was very hot." → **because** (others: but, although, or)
 - **english**: Choose the conjunction that shows time: "Turtles come ashore ____ they are ready to lay eggs." → **when** (others: but, or, although)
@@ -825,6 +945,42 @@ The first answer listed is the correct one (the game shuffles them). Maths quest
 - **digital**: Which usually takes up the most storage? → **a movie** (others: a text message, a page of text, a single letter)
 - **digital**: About how many megabytes make a gigabyte? → **1,000** (others: 10, 8, 1)
 - **digital**: What is a bit? → **a 0 or a 1** (others: a whole photo, a keyboard key, a small computer)
+- **science**: Which is the fourth planet from the Sun? → **Mars** (others: Earth, Jupiter, Venus)
+- **science**: Which planet is farthest from the Sun? → **Neptune** (others: Uranus, Saturn, Pluto)
+- **science**: What type of planet is Mars? → **rocky** (others: gas giant, ice giant, a star)
+- **science**: Which famous Queensland site has dinosaur footprints? → **Lark Quarry** (others: Uluru, Bondi Beach, Kakadu)
+- **science**: What can fossils tell scientists? → **what living things were like long ago** (others: tomorrow's weather, how to fly, nothing)
+- **science**: Which is a trace fossil (not a body part)? → **a footprint** (others: a bone, a tooth, a shell)
+- **english**: Which is a thinking verb? → **wondered** (others: jumped, shouted, drove)
+- **english**: Which is an action verb? → **drove** (others: is, hoped, replied)
+- **english**: Which verb type is most common in information reports? → **relating verbs like "is" and "has"** (others: saying verbs, thinking verbs, none)
+- **english**: _[passage]_ What did Herschel discover in 1781? → **Uranus** (others: Neptune, a comet, the Moon)
+- **english**: _[passage]_ Who was Caroline Herschel? → **his sister, an astronomer who discovered comets** (others: his teacher, a queen, a musician only)
+- **english**: _[passage]_ What clue showed the object was not a star? → **It moved slowly against the stars.** (others: It was very bright., It was red., It twinkled.)
+- **hass**: Which Tasmanian convict site is now World Heritage listed? → **Port Arthur** (others: Uluru, Bondi, Kakadu)
+- **hass**: What kind of work did convicts often do? → **building roads and bridges** (others: flying planes, running schools, nothing)
+- **hass**: In which year did convict transportation to Australia end? → **1868** (others: 1788, 1901, 1945)
+- **digital**: Which technology connects your headphones to a tablet? → **Bluetooth** (others: a mobile tower, a satellite dish, a USB stick)
+- **digital**: How do space probes send data to Earth? → **radio waves** (others: cables, letters, Bluetooth)
+- **digital**: What does Wi-Fi usually connect devices to? → **the internet** (others: the power point, the TV aerial only, a printer cable)
+- **science**: Which dwarf planet is in the Kuiper Belt? → **Pluto** (others: Ceres, Mars, the Moon)
+- **science**: What shape is Arrokoth? → **like a snowman** (others: like a ring, like a cube, perfectly flat)
+- **science**: Which spacecraft visited Pluto and Arrokoth? → **New Horizons** (others: Apollo 11, Juno, the Hubble Space Telescope)
+- **science**: What makes sugar dissolve faster? → **stirring and warmer water** (others: colder water and no stirring, adding sand, turning off the lights)
+- **science**: How can you get salt back from salty water? → **let the water evaporate** (others: add more water, freeze it for one minute, shake it)
+- **science**: What is the word for a mixture where something has dissolved? → **a solution** (others: a solid, a gas, a magnet)
+- **hass**: What is the capital of Western Australia? → **Perth** (others: Adelaide, Darwin, Hobart)
+- **hass**: Hobart is the capital of… → **Tasmania** (others: Victoria, South Australia, the Northern Territory)
+- **hass**: Why was Canberra chosen as the capital? → **as a compromise between Sydney and Melbourne** (others: because it is the biggest city, because it is by the beach, it was picked by lottery)
+- **english**: In "Please don't tear the page", tear means… → **to rip** (others: a drop from your eye, a stair, to cry)
+- **english**: In "She will lead the team", lead means… → **to guide** (others: a grey metal, a dog lead, a pencil)
+- **english**: How do you know which meaning a homograph has? → **from the context** (others: from the first letter, from the length, you can never tell)
+- **english**: "The dragon spread its wings over the enchanted castle." What genre? → **fantasy** (others: science fiction, mystery, news report)
+- **english**: A story set in the 1850s gold rush is… → **historical fiction** (others: science fiction, fantasy, a riddle)
+- **english**: What helps you guess the genre quickly? → **the setting and objects in the opening** (others: the page numbers, the font size, the book's price)
+- **digital**: What does GPS stand for? → **Global Positioning System** (others: Great Planet Search, General Phone Signal, Giant Picture Screen)
+- **digital**: Which is a use of GPS? → **finding a lost hiker** (others: cooking dinner, printing photos, charging a battery)
+- **digital**: What does the receiver measure? → **how long signals take to arrive** (others: how hot the satellites are, the colour of the sky, the wind speed)
 - **english**: Choose the conjunction that gives a choice: "We can snorkel ____ we can take the glass-bottom boat." → **or** (others: because, when, until)
 - **english**: Choose the best conjunction: "Clownfish live in anemones ____ the stinging tentacles protect them." → **because** (others: but, or, until)
 - **english**: Which word is the conjunction? "Turtles lay eggs on the beach, so the sand must be protected." → **so** (others: lay, beach, must)
@@ -914,59 +1070,75 @@ The first answer listed is the correct one (the game shuffles them). Maths quest
 
 ## Year 6
 
-- **Maths (example, Adding fractions with related denominators)**: A diver fills 1/2 of a basket with shells, then another 1/8. What fraction of the basket is full now? → **5/8**. 1/2 = 4/8. 4/8 + 1/8 = 5/8.
-- **Maths (example, Adding fractions with related denominators)**: A tank is 1/2 full of sea water. 2/10 of the tank is poured out. What fraction is left? → **3/10**. 1/2 = 5/10. 5/10 − 2/10 = 3/10.
-- **Maths (example, Coordinates in all four quadrants)**: What are the coordinates of point P? → **(4, −2)**. P is 4 to the right (4) and 2 down (−2), so P is at (4, −2).
-- **Maths (example, Multiplying and dividing by 10, 100 and 1000)**: What is 0.972 ÷ 100? → **0.00972**. Dividing by 100 moves each digit 2 places right: 0.972 ÷ 100 = 0.00972.
-- **Maths (example, Working with timetables)**: A rocket engine test starts at 10:05 am and ends at 12:30 pm. How long does it last? → **2 h 25 min**. 10:05 am → 11:00 am is 55 min. 11:00 am → 12:00 pm is 1 h. 12:00 pm → 12:30 pm is 30 min. Total: 2 h 25 min.
-- **Maths (example, Easy percentages: 10%, 25% and 50%)**: What is 25% of 160? → **40**. 25% of 160 = 160 ÷ 4 = 40.
-- **Maths (example, Easy percentages: 10%, 25% and 50%)**: A moon base has 44 solar panels. 75% of them need cleaning. How many panels is that? → **33**. 50% is 22 and 25% is 11, so 75% is 33.
-- **Maths (example, Millions and beyond)**: What is the value of the 5 in 25,219,803? → **5,000,000**. The 5 is worth 5,000,000.
-- **Maths (example, Millions and beyond)**: Mars is, on average, about two hundred and twenty-eight million km from the Sun. How is that written in numerals? → **228,000,000**. Two hundred and twenty-eight million is 228,000,000.
-- **Maths (example, Perimeter of rectangles)**: Which of these numbers is prime? → **37**. 37 can only be made as 1 × 37, so it is prime. 9 = 3 × 3; 25 = 5 × 5; 21 = 3 × 7.
-- **Maths (example, Perimeter of rectangles)**: Which of these numbers is composite? → **49**. 49 = 7 × 7, so it has more than two factors. It is composite. The others are prime.
-- **Maths (example, Angles on a line and around a point)**: These angles are on a straight line. What is the missing angle? → **155°**. 180° − 25° = 155°.
-- **Maths (example, Angles on a line and around a point)**: These angles are around a point. What is the missing angle? → **110°**. 360° − 140° − 110° = 110°.
-- **Maths (example, The average (mean))**: The rover drove these distances (km): 15, 5, 6, 2. What is the mean distance? → **7 km**. Total = 15 + 5 + 6 + 2 = 28. 28 ÷ 4 = 7 km.
-- **Maths (example, The average (mean))**: A rover drove 5 days and the mean distance was 25 km. How far did it drive in total? → **125 km**. 25 × 5 = 125 km.
-- **Maths (example, Growing patterns and rules)**: The rule is rocks = 2 × step + 7. How many rocks are at step 12? → **31**. 2 × 12 + 7 = 24 + 7 = 31.
-- **Maths (example, Growing patterns and rules)**: Which rule matches the table? → **rocks = 4 × step + 2**. It goes up by 4, so start with 4 × step. Step 1: 4 × 1 = 4, and 6 − 4 = 2. Rule: 4 × step + 2.
-- **Maths (example, Chance as a decimal and a percentage)**: The chance of a dust storm is 3/4. Write it as a percentage. → **75%**. 3/4 = 0.75 = 75%.
-- **Maths (example, Chance as a decimal and a percentage)**: The chance a rover's wheel gets stuck today is 40%. What is the chance it does NOT get stuck? → **60%**. 100% − 40% = 60%.
-- **Maths (example, Comparing and ordering integers)**: At night the Mars ice cap is −49 °C. Inside the base it is 4 °C. What is the difference in temperature? → **53 degrees**. 49 degrees up to zero, then 4 more: 49 + 4 = 53 degrees.
-- **Maths (example, Comparing and ordering integers)**: Put these in order from smallest to largest: 14, −27, −6, 21 → **−27, −6, 14, 21**. From left to right on the number line: −27, −6, 14, 21.
-- **Maths (example, Prime and composite numbers)**: Which of these numbers is prime? → **7**. 7 can only be made as 1 × 7, so it is prime. 33 = 3 × 11; 9 = 3 × 3; 63 = 3 × 21.
-- **Maths (example, Prime and composite numbers)**: Which of these numbers is composite? → **33**. 33 = 3 × 11, so it has more than two factors. It is composite. The others are prime.
-- **Maths (example, Prisms and pyramids)**: How many faces does a hexagonal pyramid have? → **7**. A hexagonal pyramid has 6 triangle faces plus 1 base: 6 + 1 = 7.
+- **Maths (example, Adding fractions with related denominators)**: A diver fills 1/4 of a basket with shells, then another 3/12. What fraction of the basket is full now? → **6/12**. 1/4 = 3/12. 3/12 + 3/12 = 6/12. That is the same as 1/2.
+- **Maths (example, Adding fractions with related denominators)**: A tank is 1/2 full of sea water. 2/6 of the tank is poured out. What fraction is left? → **1/6**. 1/2 = 3/6. 3/6 − 2/6 = 1/6.
+- **Maths (example, Coordinates in all four quadrants)**: What are the coordinates of point P? → **(5, −3)**. P is 5 to the right (5) and 3 down (−3), so P is at (5, −3).
+- **Maths (example, Multiplying and dividing by 10, 100 and 1000)**: What is 0.825 ÷ 100? → **0.00825**. Dividing by 100 moves each digit 2 places right: 0.825 ÷ 100 = 0.00825.
+- **Maths (example, Working with timetables)**: A rocket engine test starts at 9:55 am and ends at 12:55 pm. How long does it last? → **3 h**. 9:55 am → 10:00 am is 5 min. 10:00 am → 12:00 pm is 2 h. 12:00 pm → 12:55 pm is 55 min. Total: 3 h.
+- **Maths (example, Easy percentages: 10%, 25% and 50%)**: What is 10% of 120? → **12**. 10% of 120 = 120 ÷ 10 = 12.
+- **Maths (example, Easy percentages: 10%, 25% and 50%)**: A moon base has 40 solar panels. 30% of them need cleaning. How many panels is that? → **12**. 10% is 4, so 30% is 3 × 4 = 12.
+- **Maths (example, Millions and beyond)**: What is the value of the 9 in 79,834,488? → **9,000,000**. The 9 is worth 9,000,000.
+- **Maths (example, Millions and beyond)**: Jupiter is, on average, about seven hundred and seventy-eight million km from the Sun. How is that written in numerals? → **778,000,000**. Seven hundred and seventy-eight million is 778,000,000.
+- **Maths (example, Perimeter of rectangles)**: Which of these numbers is prime? → **59**. 59 can only be made as 1 × 59, so it is prime. 63 = 3 × 21; 9 = 3 × 3; 39 = 3 × 13.
+- **Maths (example, Perimeter of rectangles)**: Which of these numbers is composite? → **87**. 87 = 3 × 29, so it has more than two factors. It is composite. The others are prime.
+- **Maths (example, Angles on a line and around a point)**: These angles are on a straight line. What is the missing angle? → **35°**. 180° − 145° = 35°.
+- **Maths (example, Angles on a line and around a point)**: These angles are around a point. What is the missing angle? → **60°**. 360° − 150° − 150° = 60°.
+- **Maths (example, The average (mean))**: The rover drove these distances (km): 16, 6, 12, 6. What is the mean distance? → **10 km**. Total = 16 + 6 + 12 + 6 = 40. 40 ÷ 4 = 10 km.
+- **Maths (example, The average (mean))**: A rover drove 5 days and the mean distance was 16 km. How far did it drive in total? → **80 km**. 16 × 5 = 80 km.
+- **Maths (example, Growing patterns and rules)**: The rule is rocks = 6 × step + 5. How many rocks are at step 20? → **125**. 6 × 20 + 5 = 120 + 5 = 125.
+- **Maths (example, Growing patterns and rules)**: Which rule matches the table? → **rocks = 2 × step + 3**. It goes up by 2, so start with 2 × step. Step 1: 2 × 1 = 2, and 5 − 2 = 3. Rule: 2 × step + 3.
+- **Maths (example, Chance as a decimal and a percentage)**: The chance of a dust storm is 3/10. Write it as a percentage. → **30%**. 3/10 = 0.3 = 30%.
+- **Maths (example, Chance as a decimal and a percentage)**: The chance a rover's wheel gets stuck today is 70%. What is the chance it does NOT get stuck? → **30%**. 100% − 70% = 30%.
+- **Maths (example, Comparing and ordering integers)**: At night the Mars ice cap is −18 °C. Inside the base it is 15 °C. What is the difference in temperature? → **33 degrees**. 18 degrees up to zero, then 15 more: 18 + 15 = 33 degrees.
+- **Maths (example, Comparing and ordering integers)**: Put these in order from smallest to largest: −36, 25, −29, 20 → **−36, −29, 20, 25**. From left to right on the number line: −36, −29, 20, 25.
+- **Maths (example, Prime and composite numbers)**: Which of these numbers is prime? → **11**. 11 can only be made as 1 × 11, so it is prime. 39 = 3 × 13; 91 = 7 × 13; 9 = 3 × 3.
+- **Maths (example, Prime and composite numbers)**: Which of these numbers is composite? → **15**. 15 = 3 × 5, so it has more than two factors. It is composite. The others are prime.
+- **Maths (example, Prisms and pyramids)**: How many faces does a pentagonal prism have? → **7**. A pentagonal prism has 5 rectangle faces plus 2 ends: 5 + 2 = 7.
 - **Maths (example, Prisms and pyramids)**: A 3D object has two matching triangle ends joined by 3 rectangles. What is it? → **triangular prism**. Its base is a triangle, and it has two matching ends, so it is a triangular prism.
-- **Maths (example, Adding and subtracting decimals)**: A cliff path has two ledges, 9.9 m and 9.55 m high. What is their total height? → **19.45 m**. 9.90 + 9.55 = 19.45 m.
-- **Maths (example, Adding and subtracting decimals)**: What is 6.8 − 4.18? → **2.62**. 6.80 − 4.18 = 2.62.
+- **Maths (example, Adding and subtracting decimals)**: A cliff path has two ledges, 8.3 m and 8.09 m high. What is their total height? → **16.39 m**. 8.30 + 8.09 = 16.39 m.
+- **Maths (example, Adding and subtracting decimals)**: What is 7.1 − 5.76? → **1.34**. 7.10 − 5.76 = 1.34.
 - **Maths (example, Problems with mass and capacity)**: Each ice core sample has a mass of 450 g. What is the total mass of 4 samples, in kilograms? → **1.8 kg**. 4 × 450 g = 1,800 g = 1.8 kg.
-- **Maths (example, Problems with mass and capacity)**: A 6 L tank of water is poured into 750 mL bottles. How many bottles are filled? → **8**. 6 L = 6,000 mL. 6,000 ÷ 750 = 8 bottles.
-- **Maths (example, Dividing bigger numbers)**: What is 1,028 ÷ 4? → **257**. 1,028 ÷ 4 = 257. Check: 257 × 4 = 1,028.
-- **Maths (example, Dividing bigger numbers)**: 504 balloons are shared equally between 8 cloud stations. How many does each station get? → **63**. 504 ÷ 8 = 63. Check: 63 × 8 = 504.
-- **Maths (example, Fractions, decimals and percentages)**: Write 1/10 as a percentage. → **10%**. 1/10 = 10/100 = 10%.
-- **Maths (example, Fractions, decimals and percentages)**: Write 10% as a fraction in simplest form. → **1/10**. 10% = 10/100 = 1/10.
-- **Maths (example, Area of composite shapes)**: A rock platform is shaped like this L. What is its area? → **80 m²**. Whole rectangle: 16 × 7 = 112 m². Missing corner: 8 × 4 = 32 m². 112 − 32 = 80 m².
-- **Maths (example, Area of composite shapes)**: A rectangular deck 12 m by 8 m has a rectangular hole 8 m by 5 m for a lift shaft. What area of deck is left? → **56 m²**. 12 × 8 = 96. 8 × 5 = 40. 96 − 40 = 56 m².
+- **Maths (example, Problems with mass and capacity)**: A 3 L tank of water is poured into 250 mL bottles. How many bottles are filled? → **12**. 3 L = 3,000 mL. 3,000 ÷ 250 = 12 bottles.
+- **Maths (example, Dividing bigger numbers)**: What is 2,384 ÷ 8? → **298**. 2,384 ÷ 8 = 298. Check: 298 × 8 = 2,384.
+- **Maths (example, Dividing bigger numbers)**: 225 balloons are shared equally between 9 cloud stations. How many does each station get? → **25**. 225 ÷ 9 = 25. Check: 25 × 9 = 225.
+- **Maths (example, Fractions, decimals and percentages)**: Write 1/25 as a percentage. → **4%**. 1/25 = 4/100 = 4%.
+- **Maths (example, Fractions, decimals and percentages)**: Write 60% as a fraction in simplest form. → **3/5**. 60% = 60/100 = 3/5.
+- **Maths (example, Area of composite shapes)**: A rock platform is shaped like this L. What is its area? → **74 m²**. Whole rectangle: 8 × 10 = 80 m². Missing corner: 3 × 2 = 6 m². 80 − 6 = 74 m².
+- **Maths (example, Area of composite shapes)**: A rectangular deck 8 m by 7 m has a rectangular hole 4 m by 2 m for a lift shaft. What area of deck is left? → **48 m²**. 8 × 7 = 56. 4 × 2 = 8. 56 − 8 = 48 m².
 - **Maths (example, Discounts and sales)**: A model lander costs $240.00. It is on sale with 10% off. What is the sale price? → **$216.00**. 10% of $240.00 is $24.00. $240.00 − $24.00 = $216.00.
-- **Maths (example, Discounts and sales)**: How much do you save with 50% off a $44.00 telescope? → **$22.00**. 50% of $44.00 = $22.00.
-- **Maths (example, Order of operations)**: What is 10 × 8 − 4? → **76**. 10 × 8 = 80 first, then 80 − 4 = 76.
-- **Maths (example, Order of operations)**: What is (8 + 8) × 5? → **80**. (8 + 8) = 16, then 16 × 5 = 80.
-- **Maths (example, Adding fractions with related denominators)**: 1/5 + 2/10 = ? → **4/10 = 2/5**. 1/5 = 2/10. 2/10 + 2/10 = 4/10 = 2/5.
-- **Maths (example, Adding fractions with related denominators)**: 1/2 − 1/4 = ? → **1/4**. 1/2 = 2/4. 2/4 − 1/4 = 1/4.
-- **Maths (example, Map scales)**: A map of Europa's ice cracks has a scale of 1 cm = 20 km. Two cracks are 12 cm apart on the map. How far apart are they really? → **240 km**. 12 × 20 = 240 km.
-- **Maths (example, Map scales)**: A plan has a scale of 1 cm = 20 m. A path is really 240 m long. How long is it on the plan? → **12 cm**. 240 ÷ 20 = 12 cm.
-- **Maths (example, Temperatures below zero)**: The temperature at a polar station is −2 °C. It falls by 10 degrees. What is it now? → **−12 °C**. −2 − 10 = −12 °C.
-- **Maths (example, Temperatures below zero)**: How many degrees warmer is 2 °C than −11 °C? → **13 degrees**. From −11 up to 0 is 11, then 0 to 2 is 2. 11 + 2 = 13 degrees.
-- **Maths (example, Converting lengths with decimals)**: Convert 6.2 m to cm. → **620 cm**. 6.2 × 100 = 620 cm.
-- **Maths (example, Converting lengths with decimals)**: Convert 8,773 cm to m. → **87.73 m**. 8,773 ÷ 100 = 87.73 m.
-- **Maths (example, Volume and capacity: cm³ and mL)**: A tank is 5 cm × 20 cm × 30 cm. How many litres does it hold? → **3 L**. 5 × 20 × 30 = 3,000 cm³ = 3,000 mL = 3 L.
-- **Maths (example, Volume and capacity: cm³ and mL)**: A container has a volume of 950 cm³. How many millilitres does it hold? → **950 mL**. 1 cm³ holds 1 mL, so 950 cm³ holds 950 mL.
-- **Maths (example, Experimental chance)**: A spinner landed on blue 17 times out of 20 spins. What is the relative frequency of blue as a percentage? → **85%**. 17/20 = 0.85 = 85%.
-- **Maths (example, Experimental chance)**: A buggy got stuck in the sand 9 times in 20 runs. What is the relative frequency of getting stuck, as a fraction in simplest form? → **9/20**. 9/20 = 9/20.
-- **Maths (example, Rounding decimals)**: Round 9.21 to one decimal place. → **9.2**. The hundredths digit is 1, so 9.21 rounds down to 9.2.
-- **Maths (example, Rounding decimals)**: A pebble is 6.166 cm wide. Round this to two decimal places. → **6.17**. The thousandths digit is 6, so it rounds to 6.17 cm.
+- **Maths (example, Discounts and sales)**: How much do you save with 25% off a $92.00 telescope? → **$23.00**. 25% of $92.00 = $23.00.
+- **Maths (example, Order of operations)**: What is 3 × 5 − 2? → **13**. 3 × 5 = 15 first, then 15 − 2 = 13.
+- **Maths (example, Order of operations)**: What is (4 + 5) × 6? → **54**. (4 + 5) = 9, then 9 × 6 = 54.
+- **Maths (example, Adding fractions with related denominators)**: 2/3 + 2/6 = ? → **6/6 = 1/1**. 2/3 = 4/6. 4/6 + 2/6 = 6/6 = 1/1.
+- **Maths (example, Adding fractions with related denominators)**: 2/3 − 2/12 = ? → **6/12**. 2/3 = 8/12. 8/12 − 2/12 = 6/12.
+- **Maths (example, Map scales)**: A map of Europa's ice cracks has a scale of 1 cm = 2 km. Two cracks are 8 cm apart on the map. How far apart are they really? → **16 km**. 8 × 2 = 16 km.
+- **Maths (example, Map scales)**: A plan has a scale of 1 cm = 50 m. A path is really 350 m long. How long is it on the plan? → **7 cm**. 350 ÷ 50 = 7 cm.
+- **Maths (example, Temperatures below zero)**: The temperature at a polar station is −4 °C. It falls by 10 degrees. What is it now? → **−14 °C**. −4 − 10 = −14 °C.
+- **Maths (example, Temperatures below zero)**: How many degrees warmer is 1 °C than −16 °C? → **17 degrees**. From −16 up to 0 is 16, then 0 to 1 is 1. 16 + 1 = 17 degrees.
+- **Maths (example, Converting lengths with decimals)**: Convert 4.4 km to m. → **4,400 m**. 4.4 × 1,000 = 4,400 m.
+- **Maths (example, Converting lengths with decimals)**: Convert 5,266 cm to m. → **52.66 m**. 5,266 ÷ 100 = 52.66 m.
+- **Maths (example, Volume and capacity: cm³ and mL)**: A tank is 10 cm × 40 cm × 30 cm. How many litres does it hold? → **12 L**. 10 × 40 × 30 = 12,000 cm³ = 12,000 mL = 12 L.
+- **Maths (example, Volume and capacity: cm³ and mL)**: A container has a volume of 350 cm³. How many millilitres does it hold? → **350 mL**. 1 cm³ holds 1 mL, so 350 cm³ holds 350 mL.
+- **Maths (example, Experimental chance)**: A spinner landed on blue 12 times out of 25 spins. What is the relative frequency of blue as a percentage? → **48%**. 12/25 = 0.48 = 48%.
+- **Maths (example, Experimental chance)**: A buggy got stuck in the sand 2 times in 40 runs. What is the relative frequency of getting stuck, as a fraction in simplest form? → **1/20**. 2/40 = 1/20.
+- **Maths (example, Rounding decimals)**: Round 9.18 to one decimal place. → **9.2**. The hundredths digit is 8, so 9.18 rounds up to 9.2.
+- **Maths (example, Rounding decimals)**: A pebble is 4.874 cm wide. Round this to two decimal places. → **4.87**. The thousandths digit is 4, so it rounds to 4.87 cm.
+- **Maths (example, Angles on a line and around a point)**: Two angles sit on a straight line. One is 112°. What is the other? → **68°**. 180° − 112° = 68°.
+- **Maths (example, Angles on a line and around a point)**: Three angles meet at a point. Two are 61° and 114°. What is the third? → **185°**. 360° − 61° − 114° = 185°.
+- **Maths (example, What to do with remainders)**: 27 crew need rides. Each buggy seats 7. How many buggies are needed so everyone gets a seat? → **4**. 27 ÷ 7 = 3 r 6. The 6 left over need one more buggy: 4.
+- **Maths (example, What to do with remainders)**: 27 crystals are packed 5 to a box. How many boxes can be completely filled? → **5**. 27 ÷ 5 = 5 r 2. Only 5 boxes are full.
+- **Maths (example, Profit and loss)**: A stall spends $38 and earns $84. What is the profit? → **$46**. $84 − $38 = $46.
+- **Maths (example, Profit and loss)**: You sell 33 ice-crystal badges for $6 each. Materials cost $116. What was the result? → **profit of $82**. Income = 33 × $6 = $198. $198 − $116 = $82 profit.
+- **Maths (example, Two-way tables)**: Survey: Year 5: ice 10, rock 12. Year 6: ice 19, rock 7. How many Year 6 students like ice? → **19**. The table shows 19.
+- **Maths (example, Two-way tables)**: Survey: Year 5: ice 18, rock 12. Year 6: ice 10, rock 13. How many students like rock altogether? → **25**. The total is 25.
+- **Maths (example, Rules for patterns)**: Step 1, 2, 3, 4 values: 6, 11, 16, 21. Which rule fits? → **5 × step + 1**. The difference is 5. Step 1: 5 × 1 + 1 = 6 ✅
+- **Maths (example, Rules for patterns)**: The rule is "8 × step + 3". What is the value at step 49? → **395**. 8 × 49 + 3 = 395.
+- **Maths (example, Fractions of amounts)**: What is 2/8 of 72? → **18**. 72 ÷ 8 = 9. 2 × 9 = 18.
+- **Maths (example, Fractions of amounts)**: A rover has driven 6/10 of a 500 m track. How many metres is that? → **300 m**. 500 ÷ 10 = 50. × 6 = 300 m.
+- **Maths (example, Australian time zones)**: It is 12:30 in Brisbane (no daylight saving anywhere). What time is it in Melbourne? → **12:30**. Melbourne is in the same zone, so it is 12:30.
+- **Maths (example, Australian time zones)**: A rocket launch is at 20:00 Perth time. What time is that in Brisbane? → **22:00**. 20:00 + 2 h = 22:00.
+- **Maths (example, Rotational symmetry)**: What is the order of rotational symmetry of a regular pentagon? → **5**. A regular pentagon looks the same 5 times in a full turn.
+- **Maths (example, Rotational symmetry)**: What is the order of rotational symmetry of the letter H? → **2**. The letter H has order 2.
 - **english**: Which sentence is a fact? → **The Great Barrier Reef is off the coast of Queensland.** (others: Clownfish are the cutest fish., Snorkelling is the best holiday activity., Coral looks nicer than seaweed.)
 - **english**: Which sentence is an opinion? → **Sea turtles are the most beautiful animals.** (others: Sea turtles breathe air., Sea turtles lay eggs on beaches., Sea turtles have flippers.)
 - **english**: Which word is a clue that a sentence might be an opinion? → **best** (others: kilometres, June, eggs)
@@ -1128,6 +1300,42 @@ The first answer listed is the correct one (the game shuffles them). Maths quest
 - **digital**: Why should a UI be consistent? → **so users learn it quickly** (others: so it changes every day, to confuse users, to use more colours)
 - **digital**: What is the best way to find problems in a UI? → **test it with real users** (others: never show anyone, add more buttons, make the text smaller)
 - **digital**: Which text is easiest to read? → **dark text on a light background** (others: yellow text on white, grey text on grey, tiny text)
+- **science**: Jupiter and Saturn are mostly made of… → **hydrogen and helium** (others: rock and metal, water, iron)
+- **science**: Why are the outer planets so cold? → **They are far from the Sun.** (others: They have no moons., They spin slowly., They are rocky.)
+- **science**: Which planet is rocky? → **Venus** (others: Uranus, Saturn, Neptune)
+- **science**: A speaker changes electrical energy into… → **sound** (others: light, chemical, heat only)
+- **science**: What energy does a moving buggy have? → **kinetic (movement)** (others: sound only, stored chemical only, none)
+- **science**: Where does the energy in food come from, originally? → **the Sun, captured by plants** (others: the fridge, the oven, the Moon)
+- **english**: Which is a technical word in science? → **orbit** (others: stuff, thing, nice)
+- **english**: Replace "said" with a more precise verb for speaking very quietly. → **whispered** (others: yelled, ran, laughed)
+- **english**: Why use precise words? → **to give the reader a clearer picture** (others: to make writing longer, to confuse readers, to fill space)
+- **english**: _[passage]_ What counterpoint does the writer mention? → **A mission would take many years to arrive.** (others: Uranus is too small., Voyager 2 is lost., Miranda is boring.)
+- **english**: _[passage]_ Which reason uses evidence about other stars? → **Ice giants seem to be common around other stars.** (others: Voyager 2 flew past in 1986., Miranda holds mysteries., It would be worth the wait.)
+- **english**: _[passage]_ How long did Voyager 2's flyby take, according to the text? → **just a few hours** (others: ten years, a few minutes, a whole month)
+- **hass**: Which is a federal responsibility? → **defence** (others: schools, local parks, state police)
+- **hass**: What is a referendum? → **a vote by all voters to change the Constitution** (others: a type of law court, a political party, a census)
+- **hass**: About what share of voters said yes in the 1967 referendum? → **over 90%** (others: about 50%, about 10%, exactly 100%)
+- **digital**: Where does Orbit Academy keep your progress? → **on your own iPad** (others: in the cloud, on a USB stick, on paper)
+- **digital**: Which is a benefit of cloud storage? → **you can open files on different devices** (others: it works without internet, nobody else holds your data, it is always free)
+- **digital**: What is a server? → **a powerful computer that stores and shares data** (others: a waiter, a type of cable, a game)
+- **science**: What did Le Verrier use to find where Neptune should be? → **maths** (others: a spacecraft, a radio, a map of Earth)
+- **science**: What is the step after making a prediction? → **test it** (others: forget it, hide it, start again without testing)
+- **science**: Neptune was the first planet found by… → **maths prediction** (others: looking with the naked eye, a space probe, accident only)
+- **science**: What is lava? → **melted rock on the surface** (others: melted rock underground, frozen water, a type of cloud)
+- **science**: What do Triton's ice volcanoes spray out? → **nitrogen gas and dark dust** (others: hot lava, liquid water, sand)
+- **science**: Where do most earthquakes happen? → **where tectonic plates meet** (others: in the middle of oceans only, only in deserts, on the Moon)
+- **hass**: Latitude measures how far a place is… → **north or south of the Equator** (others: east or west of Greenwich, above sea level, from the Moon)
+- **hass**: Which city is furthest south? → **Hobart** (others: Brisbane, Darwin, they are all the same)
+- **hass**: Australia is east of Greenwich, so its longitudes are… → **° E** (others: ° W, ° N, ° S)
+- **english**: What is the abstract noun from "kind"? → **kindness** (others: kindly, kinder, kinds)
+- **english**: Find the abstract noun: "The crew showed great bravery on the ice." → **bravery** (others: crew, ice, great)
+- **english**: What is the abstract noun from "decide"? → **decision** (others: decided, deciding, decisive)
+- **english**: _[passage]_ Which part of Sam's answers is an opinion? → **It is huge and so blue.** (others: It is about minus 235 degrees outside., Every suit must be sealed., Neptune rises.)
+- **english**: _[passage]_ What advice does Sam give? → **Check your gear twice and always ask questions.** (others: Never go outside., Stay up late., Ignore the cold.)
+- **english**: _[passage]_ Why must every suit and seal be perfect? → **because it is extremely cold outside** (others: because suits are expensive, to look good, because of the rain)
+- **digital**: A program rolls 1 to 6. If 6, give a bonus. It rolls a 4. What happens? → **move on with no bonus** (others: give a bonus, roll forever, the game ends)
+- **digital**: What is the chance of rolling a 6 on a fair dice? → **1 in 6** (others: 1 in 2, 6 in 6, 0)
+- **digital**: Which is a good use of random numbers in a game? → **placing coins in different spots each time** (others: saving the score, showing the title, turning off sound)
 - **english**: Which of these sentences about reefs is a fact? → **Coral reefs are found in warm, shallow seas.** (others: Coral reefs are the prettiest places on Earth., Snorkelling is the best holiday., Everyone should love fish.)
 - **english**: Which of these sentences about clownfish is an opinion? → **Clownfish are the cutest fish.** (others: Clownfish live among sea anemones., Clownfish are orange and white., Clownfish are found on the Great Barrier Reef.)
 - **english**: Which word often signals an opinion? → **should** (others: is, measures, lives)
@@ -1217,61 +1425,77 @@ The first answer listed is the correct one (the game shuffles them). Maths quest
 
 ## Year 7
 
-- **Maths (example, Adding and subtracting integers)**: A diver is at −24 m (24 metres below sea level). The diver swims up 11 m. What is the diver's new depth? → **−13 m**. −24 + 11 = −13. The diver is now 13 m below sea level.
-- **Maths (example, Adding and subtracting integers)**: The water in a rock pool is 10 °C. A freezer is −15 °C. How many degrees warmer is the rock pool? → **25 °C**. 10 − (−15) = 10 + 15 = 25. From −15 up to 0 is 15, then up to 10 is 10 more.
-- **Maths (example, Adding and subtracting integers)**: What is −12 + (−7)? → **−19**. −12 + (−7) = −19. Adding a negative moves down. Start at −12 and go down 7: −19.
-- **Maths (example, Translations and reflections)**: Point A (−2, 1) is translated 2 left and 3 up. What are the coordinates of its image A′? → **(−4, 4)**. x: −2 − 2 = −4. y: 1 + 3 = 4. So A′ is (−4, 4).
-- **Maths (example, Translations and reflections)**: Point B (−4, 3) is reflected in the y-axis. What are the coordinates of its image? → **(4, 3)**. Reflecting in the y-axis keeps y = 3 and changes the sign of x: −4 becomes 4. The image is (4, 3).
-- **Maths (example, Order of operations)**: What is 4 + 7 × 3? → **25**. Multiply first: 7 × 3 = 21. Then 4 + 21 = 25.
-- **Maths (example, Speed, distance and time)**: How long does it take to drive 30 km at 15 km/h? → **2 hours**. 30 ÷ 15 = 2 hours.
-- **Maths (example, Percentages of quantities)**: What is 65% of 80? → **52**. 65% = 0.65, and 0.65 × 80 = 52.
-- **Maths (example, Percentages of quantities)**: A rover tested 20 rock samples and 8 contained ice. What percentage contained ice? → **40%**. 8 ÷ 20 = 0.4, which is 40%.
-- **Maths (example, Powers of ten and index notation)**: What is 10⁶? → **1,000,000**. 10⁶ = 1 followed by 6 zeros = 1,000,000.
-- **Maths (example, Powers of ten and index notation)**: Write 4 × 10³ as an ordinary number. → **4,000**. 4 × 1,000 = 4,000.
-- **Maths (example, Area of rectangles, triangles and parallelograms)**: What is the area of this rectangular solar panel field? → **112 m²**. 14 × 8 = 112 m².
-- **Maths (example, Area of rectangles, triangles and parallelograms)**: A triangle has a base of 6 m and a perpendicular height of 10 m. What is its area? → **30 m²**. ½ × 6 × 10 = 30 m².
-- **Maths (example, Angles in a triangle)**: What is the missing angle in this triangle? → **66°**. 180° − 61° − 53° = 66°.
-- **Maths (example, Angles in a triangle)**: An isosceles triangle has a top angle of 78°. The two base angles are equal. What is each base angle? → **51°**. 180° − 78° = 102°, and 102° ÷ 2 = 51°.
-- **Maths (example, Mean, median, mode and range)**: Find the median: 21, 6, 38, 39, 11 → **21**. In order: 6, 11, 21, 38, 39. The middle value is 21.
-- **Maths (example, Mean, median, mode and range)**: Find the median: 18, 5, 20, 17, 7, 2 → **12**. In order: 2, 5, 7, 17, 18, 20. The middle two are 7 and 17. (7 + 17) ÷ 2 = 12.
-- **Maths (example, Substituting into formulas)**: If x = 6, what is 6x + 3? → **39**. 6 × 6 = 36. 36 + 3 = 39.
-- **Maths (example, Substituting into formulas)**: The formula A = ½ × b × h gives the area of a triangle. Find A when b = 10 and h = 8. → **40**. 10 × 8 = 80. Half of 80 is 40.
-- **Maths (example, Sample spaces and outcomes)**: How many possible outcomes are there when you use a spinner with 5 colours and a coin together? → **10**. 5 × 2 = 10 outcomes.
-- **Maths (example, Sample spaces and outcomes)**: Two fair dice are rolled. What is the probability of getting a total of 12? → **1/36**. 1 of the 36 outcomes work, so the probability is 1/36.
-- **Maths (example, Volume of rectangular prisms)**: An ice core box is 4 cm long, 10 cm wide and 9 cm high. What is its volume? → **360 cm³**. 4 × 10 × 9 = 360 cm³.
-- **Maths (example, Volume of rectangular prisms)**: A tank holds 384 cm³ of melted ice. Its base is 12 cm by 4 cm. How high is the water? → **8 cm**. 12 × 4 = 48. 384 ÷ 48 = 8 cm.
-- **Maths (example, Square numbers and square roots)**: What is √81? → **9**. 9 × 9 = 81, so √81 = 9.
-- **Maths (example, Square numbers and square roots)**: √77 is between which two whole numbers? → **8 and 9**. 8² = 64 and 9² = 81. 77 is between them, so √77 is between 8 and 9.
-- **Maths (example, Angles in quadrilaterals)**: Three angles of a quadrilateral are 80°, 90° and 100°. What is the fourth angle? → **90°**. 80 + 90 + 100 = 270. 360 − 270 = 90°.
+- **Maths (example, Adding and subtracting integers)**: A diver is at −16 m (16 metres below sea level). The diver swims up 10 m. What is the diver's new depth? → **−6 m**. −16 + 10 = −6. The diver is now 6 m below sea level.
+- **Maths (example, Adding and subtracting integers)**: The water in a rock pool is 3 °C. A freezer is −19 °C. How many degrees warmer is the rock pool? → **22 °C**. 3 − (−19) = 3 + 19 = 22. From −19 up to 0 is 19, then up to 3 is 3 more.
+- **Maths (example, Adding and subtracting integers)**: What is −3 + (−2)? → **−5**. −3 + (−2) = −5. Adding a negative moves down. Start at −3 and go down 2: −5.
+- **Maths (example, Translations and reflections)**: Point A (3, 2) is translated 3 left and 2 down. What are the coordinates of its image A′? → **(0, 0)**. x: 3 − 3 = 0. y: 2 − 2 = 0. So A′ is (0, 0).
+- **Maths (example, Translations and reflections)**: Point B (−2, −1) is reflected in the x-axis. What are the coordinates of its image? → **(−2, 1)**. Reflecting in the x-axis keeps x = −2 and changes the sign of y: −1 becomes 1. The image is (−2, 1).
+- **Maths (example, Order of operations)**: What is 12 × 9 − 5 × 4? → **88**. Do both multiplications first: 12 × 9 = 108 and 5 × 4 = 20. Then 108 − 20 = 88.
+- **Maths (example, Speed, distance and time)**: A rover drives 60 km in 1.5 hours. What is its average speed? → **40 km/h**. 60 ÷ 1.5 = 40 km/h.
+- **Maths (example, Percentages of quantities)**: What is 85% of 20? → **17**. 85% = 0.85, and 0.85 × 20 = 17.
+- **Maths (example, Percentages of quantities)**: A rover tested 20 rock samples and 3 contained ice. What percentage contained ice? → **15%**. 3 ÷ 20 = 0.15, which is 15%.
+- **Maths (example, Powers of ten and index notation)**: What is 10²? → **100**. 10² = 1 followed by 2 zeros = 100.
+- **Maths (example, Powers of ten and index notation)**: What is 5²? → **25**. 5 × 5 = 25.
+- **Maths (example, Area of rectangles, triangles and parallelograms)**: What is the area of this rectangular solar panel field? → **48 m²**. 8 × 6 = 48 m².
+- **Maths (example, Area of rectangles, triangles and parallelograms)**: A triangle has a base of 18 m and a perpendicular height of 7 m. What is its area? → **63 m²**. ½ × 18 × 7 = 63 m².
+- **Maths (example, Angles in a triangle)**: What is the missing angle in this triangle? → **76°**. 180° − 63° − 41° = 76°.
+- **Maths (example, Angles in a triangle)**: An isosceles triangle has a top angle of 94°. The two base angles are equal. What is each base angle? → **43°**. 180° − 94° = 86°, and 86° ÷ 2 = 43°.
+- **Maths (example, Mean, median, mode and range)**: Find the median: 25, 29, 22, 32, 24 → **25**. In order: 22, 24, 25, 29, 32. The middle value is 25.
+- **Maths (example, Mean, median, mode and range)**: Find the median: 2, 26, 16, 21, 10, 20 → **18**. In order: 2, 10, 16, 20, 21, 26. The middle two are 16 and 20. (16 + 20) ÷ 2 = 18.
+- **Maths (example, Substituting into formulas)**: If x = 9, what is 2x − 12? → **6**. 2 × 9 = 18. 18 − 12 = 6.
+- **Maths (example, Substituting into formulas)**: The formula d = s × t gives distance. A helicopter flies at s = 60 km/h for t = 6 hours. Find d. → **360 km**. d = 60 × 6 = 360 km.
+- **Maths (example, Sample spaces and outcomes)**: A zipline trolley travels 150 m in 15 s. What is its speed? → **10 m/s**. 150 ÷ 15 = 10 m/s.
+- **Maths (example, Sample spaces and outcomes)**: A rover drives at 54 km/h for 4 hours. How far does it go? → **216 km**. 54 × 4 = 216 km.
+- **Maths (example, Volume of rectangular prisms)**: Two straight lines cross. One angle is 82°. What is the angle vertically opposite it? → **82°**. Vertically opposite angles are equal: 82°.
+- **Maths (example, Volume of rectangular prisms)**: What angle is supplementary to 16°? → **164°**. 180° − 16° = 164°.
+- **Maths (example, Square numbers and square roots)**: What is √169? → **13**. 13 × 13 = 169, so √169 = 13.
+- **Maths (example, Square numbers and square roots)**: √120 is between which two whole numbers? → **10 and 11**. 10² = 100 and 11² = 121. 120 is between them, so √120 is between 10 and 11.
+- **Maths (example, Angles in quadrilaterals)**: Three angles of a quadrilateral are 70°, 110° and 100°. What is the fourth angle? → **80°**. 70 + 110 + 100 = 280. 360 − 280 = 80°.
 - **Maths (example, Angles in quadrilaterals)**: One angle of a parallelogram is 70°. What size is the angle next to it? → **110°**. Angles next to each other add to 180°: 180 − 70 = 110°.
-- **Maths (example, Multiplying and dividing decimals)**: A climbing rope piece is 5 m long. How long are 8 pieces end to end? → **40 m**. 50 × 8 = 400, so 5 × 8 = 40 m.
-- **Maths (example, Multiplying and dividing decimals)**: What is 4.8 ÷ 3? → **1.6**. 4.8 ÷ 3 = 1.6. Check: 1.6 × 3 = 4.8.
-- **Maths (example, Ratios)**: Write the ratio 15 : 40 in simplest form. → **3 : 8**. Both 15 and 40 divide by 5: 15 ÷ 5 = 3, 40 ÷ 5 = 8. So 15 : 40 = 3 : 8.
-- **Maths (example, Ratios)**: 20 kg of ice is shared between two drill teams in the ratio 1 : 4. How much does the first team get? → **4 kg**. 1 + 4 = 5 parts. One part = 20 ÷ 5 = 4 kg. The first team gets 1 × 4 = 4 kg.
-- **Maths (example, Highest common factor and lowest common multiple)**: What is the highest common factor (HCF) of 33 and 22? → **11**. The biggest number that divides into both 33 and 22 is 11.
-- **Maths (example, Highest common factor and lowest common multiple)**: Two cloud lifts leave together. One leaves every 11 minutes and the other every 8 minutes. After how many minutes do they next leave together? → **88 min**. Multiples of 11: 11, 22, 33, 44… Multiples of 8: 8, 16, 24… The first one they share is 88.
-- **Maths (example, Multiplying and dividing fractions)**: What is 4/6 × 2/3? Give the answer in simplest form. → **4/9**. 4 × 2 = 8 and 6 × 3 = 18. 8/18 = 4/9.
-- **Maths (example, Multiplying and dividing fractions)**: How many 1/4 m pieces of rover cable can be cut from 8 m of cable? → **32**. 8 ÷ 1/4 = 8 × 4 = 32 pieces.
-- **Maths (example, Big areas: square metres and hectares)**: How many square metres are in 1.5 hectares? → **15,000 m²**. 1.5 × 10,000 = 15,000 m².
-- **Maths (example, Big areas: square metres and hectares)**: A lava field is 200 m long and 250 m wide. What is its area in hectares? → **5 ha**. 200 × 250 = 50,000 m². 50,000 ÷ 10,000 = 5 ha.
-- **Maths (example, GST and profit)**: A camera costs $28.00 before GST. What does it cost with 10% GST added? → **$30.80**. 10% of $28.00 = $2.80. $28.00 + $2.80 = $30.80.
-- **Maths (example, GST and profit)**: A shop buys a model lander for $27.50 and sells it for $44.50. What is the profit? → **$17.00**. $44.50 − $27.50 = $17.00.
-- **Maths (example, Solving simple equations)**: Solve: 7x + 11 = 53 → **x = 6**. 7x = 53 − 11 = 42, so x = 42 ÷ 7 = 6.
-- **Maths (example, Solving simple equations)**: Solve: 3x − 4 = 20 → **x = 8**. 3x = 20 + 4 = 24, so x = 24 ÷ 3 = 8.
-- **Maths (example, Dividing by a fraction)**: 5 ÷ 1/8 = ? → **40**. Each whole holds 8 pieces of 1/8, so 5 wholes hold 5 × 8 = 40.
-- **Maths (example, Dividing by a fraction)**: 3 ÷ 1/4 = ? → **12**. 3 ÷ 1/4 = 3 × 4/1 = 12/1 = 12.
-- **Maths (example, Prime factors and index form)**: Which shows 18 as a product of prime factors? → **2 × 3 × 3**. 2 × 3 × 3 = 18, and every factor is prime.
-- **Maths (example, Prime factors and index form)**: Write 30 in index form using prime factors. → **2 × 3 × 5**. 30 = 2 × 3 × 5 = 2 × 3 × 5.
-- **Maths (example, Mode and range)**: Ice cores per day: 9, 1, 9, 10, 9, 10, 2. What is the mode? → **9**. 9 appears 3 times, more than any other value.
-- **Maths (example, Mode and range)**: Temperatures (°C): 11, −12, 13, 10, 9, 23. What is the range? → **35 degrees**. 23 − (−12) = 35 degrees.
-- **Maths (example, Area of parallelograms and triangles)**: A parallelogram has a base of 15 m, a perpendicular height of 9 m and a slanting side of 11 m. What is its area? → **135 m²**. 15 × 9 = 135 m².
-- **Maths (example, Area of parallelograms and triangles)**: A triangle has a base of 18 cm and a perpendicular height of 9 cm. What is its area? → **81 cm²**. ½ × 18 × 9 = 81 cm².
-- **Maths (example, The unitary method)**: 4 fuel cells cost $80. How much would 12 cost? → **$240**. $80 ÷ 4 = $20 each. 12 × $20 = $240.
-- **Maths (example, The unitary method)**: A pump moves 36 L of methane in 3 minutes. How much does it move in 4 minutes? → **48 L**. 36 ÷ 3 = 12 L per minute. 4 × 12 = 48 L.
-- **Maths (example, Probability as a fraction)**: A bag has 5 red, 4 blue and 6 green pebbles. You pick one without looking. What is P(green)? → **2/5**. There are 15 pebbles and 6 are green. P = 6/15 = 2/5.
-- **Maths (example, Probability as a fraction)**: A spinner has 8 equal sections. 4 of them are gold. What is the probability of NOT landing on gold? → **1/2**. 4 of 8 sections are not gold. P = 4/8 = 1/2.
-- **Maths (example, Dividing decimals)**: 3.6 ÷ 3 = ? → **1.2**. 1.2 × 3 = 3.6, so 3.6 ÷ 3 = 1.2.
-- **Maths (example, Dividing decimals)**: 0.7 ÷ 0.1 = ? → **7**. 0.7 ÷ 0.1 = 7 ÷ 1 = 7.
+- **Maths (example, Multiplying and dividing decimals)**: A climbing rope piece is 3.4 m long. How long are 6 pieces end to end? → **20.4 m**. 34 × 6 = 204, so 3.4 × 6 = 20.4 m.
+- **Maths (example, Multiplying and dividing decimals)**: What is 21.9 ÷ 3? → **7.3**. 21.9 ÷ 3 = 7.3. Check: 7.3 × 3 = 21.9.
+- **Maths (example, Ratios)**: Write the ratio 42 : 54 in simplest form. → **7 : 9**. Both 42 and 54 divide by 6: 42 ÷ 6 = 7, 54 ÷ 6 = 9. So 42 : 54 = 7 : 9.
+- **Maths (example, Ratios)**: 30 kg of ice is shared between two drill teams in the ratio 2 : 3. How much does the second team get? → **18 kg**. 2 + 3 = 5 parts. One part = 30 ÷ 5 = 6 kg. The second team gets 3 × 6 = 18 kg.
+- **Maths (example, Highest common factor and lowest common multiple)**: What is the highest common factor (HCF) of 42 and 48? → **6**. The biggest number that divides into both 42 and 48 is 6.
+- **Maths (example, Highest common factor and lowest common multiple)**: Two cloud lifts leave together. One leaves every 7 minutes and the other every 4 minutes. After how many minutes do they next leave together? → **28 min**. Multiples of 7: 7, 14, 21, 28… Multiples of 4: 4, 8, 12… The first one they share is 28.
+- **Maths (example, Multiplying and dividing fractions)**: What is 5/6 × 5/9? Give the answer in simplest form. → **25/54**. 5 × 5 = 25 and 6 × 9 = 54. 25/54.
+- **Maths (example, Multiplying and dividing fractions)**: How many 1/8 m pieces of rover cable can be cut from 2 m of cable? → **16**. 2 ÷ 1/8 = 2 × 8 = 16 pieces.
+- **Maths (example, Big areas: square metres and hectares)**: How many square metres are in 2.5 hectares? → **25,000 m²**. 2.5 × 10,000 = 25,000 m².
+- **Maths (example, Big areas: square metres and hectares)**: A lava field is 100 m long and 300 m wide. What is its area in hectares? → **3 ha**. 100 × 300 = 30,000 m². 30,000 ÷ 10,000 = 3 ha.
+- **Maths (example, GST and profit)**: A camera costs $44.00 before GST. What does it cost with 10% GST added? → **$48.40**. 10% of $44.00 = $4.40. $44.00 + $4.40 = $48.40.
+- **Maths (example, GST and profit)**: A shop buys a model lander for $10.00 and sells it for $20.00. What is the profit? → **$10.00**. $20.00 − $10.00 = $10.00.
+- **Maths (example, Solving simple equations)**: Solve: 5x + 14 = 49 → **x = 7**. 5x = 49 − 14 = 35, so x = 35 ÷ 5 = 7.
+- **Maths (example, Solving simple equations)**: Solve: 6x − 24 = 48 → **x = 12**. 6x = 48 + 24 = 72, so x = 72 ÷ 6 = 12.
+- **Maths (example, Dividing by a fraction)**: 7 ÷ 1/6 = ? → **42**. Each whole holds 6 pieces of 1/6, so 7 wholes hold 7 × 6 = 42.
+- **Maths (example, Dividing by a fraction)**: 16 ÷ 4/5 = ? → **20**. 16 ÷ 4/5 = 16 × 5/4 = 80/4 = 20.
+- **Maths (example, Prime factors and index form)**: Which shows 75 as a product of prime factors? → **3 × 5 × 5**. 3 × 5 × 5 = 75, and every factor is prime.
+- **Maths (example, Prime factors and index form)**: Write 180 in index form using prime factors. → **2² × 3² × 5**. 180 = 2 × 2 × 3 × 3 × 5 = 2² × 3² × 5.
+- **Maths (example, Mode and range)**: Ice cores per day: 7, 10, 2, 6, 2, 11, 2. What is the mode? → **2**. 2 appears 3 times, more than any other value.
+- **Maths (example, Mode and range)**: Temperatures (°C): −3, 27, 7, 17, 4, 10, 4. What is the range? → **30 degrees**. 27 − (−3) = 30 degrees.
+- **Maths (example, Area of parallelograms and triangles)**: A parallelogram has a base of 14 m, a perpendicular height of 10 m and a slanting side of 13 m. What is its area? → **140 m²**. 14 × 10 = 140 m².
+- **Maths (example, Area of parallelograms and triangles)**: A triangle has a base of 10 cm and a perpendicular height of 3 cm. What is its area? → **15 cm²**. ½ × 10 × 3 = 15 cm².
+- **Maths (example, The unitary method)**: 8 fuel cells cost $176. How much would 7 cost? → **$154**. $176 ÷ 8 = $22 each. 7 × $22 = $154.
+- **Maths (example, The unitary method)**: A pump moves 28 L of methane in 2 minutes. How much does it move in 10 minutes? → **140 L**. 28 ÷ 2 = 14 L per minute. 10 × 14 = 140 L.
+- **Maths (example, Probability as a fraction)**: A bag has 1 red, 6 blue and 4 green pebbles. You pick one without looking. What is P(green)? → **4/11**. There are 11 pebbles and 4 are green. P = 4/11.
+- **Maths (example, Probability as a fraction)**: A spinner has 10 equal sections. 6 of them are gold. What is the probability of NOT landing on gold? → **2/5**. 4 of 10 sections are not gold. P = 4/10 = 2/5.
+- **Maths (example, Dividing decimals)**: 16 ÷ 8 = ? → **2**. 2 × 8 = 16, so 16 ÷ 8 = 2.
+- **Maths (example, Dividing decimals)**: 1.4 ÷ 0.2 = ? → **7**. 1.4 ÷ 0.2 = 14 ÷ 2 = 7.
+- **Maths (example, Vertically opposite and complementary angles)**: Two straight lines cross. One angle is 136°. What is the angle next to it (on the same straight line)? → **44°**. 180° − 136° = 44°.
+- **Maths (example, Vertically opposite and complementary angles)**: What angle is complementary to 60°? → **30°**. 90° − 60° = 30°.
+- **Maths (example, Cube numbers and cube roots)**: What is 10³? → **1,000**. 10 × 10 × 10 = 1,000.
+- **Maths (example, Cube numbers and cube roots)**: What is ∛512? → **8**. 8 × 8 × 8 = 512, so ∛512 = 8.
+- **Maths (example, Percentage increase and decrease)**: $140 decreased by 25% is… → **$105**. 25% of $140 = $35. $140 − $35 = $105.
+- **Maths (example, Percentage increase and decrease)**: A ticket price rose from $60 to $66. What was the percentage increase? → **10%**. Increase = $6. 6 ÷ 60 × 100 = 10%.
+- **Maths (example, Stem-and-leaf plots)**: In a stem-and-leaf plot, the row "8 | 2 3 5" includes which value? → **85**. Stem 8 and leaf 5 make 85.
+- **Maths (example, Stem-and-leaf plots)**: Stem-and-leaf plot: 2 | 3 6 ; 3 | 1 5 8 ; 5 | 0 4 5. What is the largest value? → **55**. The largest value is 55.
+- **Maths (example, Collecting like terms)**: Simplify: 9y + 9y → **18y**. 9 + 9 = 18, so 18y.
+- **Maths (example, Collecting like terms)**: Simplify: 6a + 4x + 6a + 6x → **12a + 10x**. 6 + 6 = 12 lots of a; 4 + 6 = 10 lots of x.
+- **Maths (example, Fractions, decimals and percentages)**: Write 5/4 as a percentage. → **125%**. 5 ÷ 4 = 1.25. × 100 = 125%.
+- **Maths (example, Fractions, decimals and percentages)**: Write 5% as a decimal. → **0.05**. 5 ÷ 100 = 0.05.
+- **Maths (example, Speed, distance and time)**: A zipline trolley travels 280 m in 20 s. What is its speed? → **14 m/s**. 280 ÷ 20 = 14 m/s.
+- **Maths (example, Speed, distance and time)**: A rover drives 96 km at 48 km/h. How long does it take? → **2 h**. 96 ÷ 48 = 2 h.
+- **Maths (example, Angles and parallel lines)**: A transversal crosses two parallel lines. One angle is 91°. What is its alternate angle? → **91°**. Alternate angles are equal: 91°.
+- **Maths (example, Angles and parallel lines)**: Angles in a F-shape between parallel lines are called… → **corresponding**. A F-shape shows corresponding angles.
 - **english**: "The jellyfish drifted like a plastic bag." What type of language is this? → **simile** (others: metaphor, personification, alliteration)
 - **english**: "The coral reef is a busy city under the sea." What type of language is this? → **metaphor** (others: simile, personification, onomatopoeia)
 - **english**: "The waves whispered secrets to the shore." What type of language is this? → **personification** (others: simile, metaphor, hyperbole)
@@ -1432,6 +1656,42 @@ The first answer listed is the correct one (the game shuffles them). Maths quest
 - **digital**: Which graph best compares the number of moons of each planet? → **a column graph** (others: a line graph, a pie chart, a scatter plot)
 - **digital**: Why must graphs have labelled axes? → **so readers know what the numbers mean** (others: to make them colourful, to hide the data, they don't need labels)
 - **digital**: Which graph shows whether taller students have longer arm spans? → **a scatter plot** (others: a pie chart, a single column, a timeline)
+- **science**: Why can't mission controllers drive a Uranus probe in real time? → **Radio messages take hours to get there and back.** (others: Radios don't work in space., Uranus has no air., The probe has no camera.)
+- **science**: Light takes about 8 minutes to reach Earth. If the Sun suddenly went dark, when would we notice? → **about 8 minutes later** (others: straight away, next year, never)
+- **science**: Which planet does sunlight take longest to reach? → **Neptune** (others: Uranus, Jupiter, Earth)
+- **science**: Why does the Moon look red in a total lunar eclipse? → **Earth's air bends red sunlight onto it.** (others: The Moon gets hot., It is covered in rust., It reflects Mars.)
+- **science**: In a lunar eclipse, what is between the Sun and the Moon? → **Earth** (others: Venus, the Moon, nothing)
+- **science**: What is the safe way to watch a solar eclipse? → **use proper eclipse glasses or a pinhole projector** (others: stare at it, use sunglasses only, look through binoculars)
+- **english**: What can an ellipsis show in a quotation? → **that words have been left out** (others: a new paragraph, a question, a plural)
+- **english**: Why should writers use ellipses sparingly? → **Too many make writing hard to read.** (others: They are against the rules., They change the tense., They are only for poems.)
+- **english**: "I opened the hatch and saw – nothing." What does the dash do? → **creates a pause before a surprise** (others: joins two lists, shows speech, marks a question)
+- **english**: _[passage]_ How do the others feel about the beacon? → **They think it will never shine again.** (others: They love it., They are scared of it., They built it.)
+- **english**: _[passage]_ What message does the story suggest? → **Hope and persistence can pay off.** (others: Never climb cliffs., Storms are fun., Old things are useless.)
+- **english**: _[passage]_ What powered the beacon that night? → **a tiny battery** (others: the base's power, the Sun, a rover engine)
+- **hass**: Which number idea did the Maya use? → **zero** (others: negative numbers only, Roman numerals, none)
+- **hass**: What were Maya glyphs? → **symbols in their writing system** (others: types of food, boats, musical instruments)
+- **hass**: Do Maya people still live in Central America? → **Yes, millions do.** (others: No, none remain., Only in museums., They moved to Antarctica.)
+- **digital**: Sort [3, 1] with one bubble sort comparison. What do you get? → **[1, 3]** (others: [3, 1], [1, 1], [3, 3])
+- **digital**: Why is bubble sort not used for huge lists? → **It is slow for big lists.** (others: It cannot sort numbers., It deletes data., It only works on words.)
+- **digital**: In [2, 5, 4], which pair gets swapped first? → **5 and 4** (others: 2 and 5, 2 and 4, none)
+- **science**: In what year did Voyager 2 fly past Neptune? → **1989** (others: 1977, 1986, 1981)
+- **science**: How did the Voyagers travel from planet to planet? → **using each planet's gravity to swing on** (others: by refuelling at each moon, pulled by a rope, using sails)
+- **science**: What is on the Golden Record? → **sounds and pictures of Earth** (others: a map to buried treasure, rocket fuel, nothing)
+- **science**: When are spring tides? → **at new and full Moon** (others: only in spring, at first quarter Moon, never)
+- **science**: What are smaller tides at quarter Moon called? → **neap tides** (others: spring tides, king tides, storm tides)
+- **science**: Why are spring tides bigger? → **The Sun and Moon pull in a line together.** (others: It rains more in spring., The Moon gets bigger., The sea is warmer.)
+- **hass**: Which of these is an artefact? → **a stone tool** (others: a cloud, a river, a tree)
+- **hass**: What does Lake Mungo show? → **Aboriginal people have lived in Australia for tens of thousands of years** (others: dinosaurs lived in NSW, Australia was found in 1770, Lake Mungo is a city)
+- **hass**: Why do archaeologists dig carefully? → **so they don't damage artefacts or lose where they were found** (others: to save time, because shovels are expensive, to find gold)
+- **english**: Change to reported speech: Leo said, "I will help." → **Leo said that he would help.** (others: Leo said that I will help., Leo said, "he would help.", Leo will help, said Leo.)
+- **english**: Which punctuation does reported speech NOT need? → **quotation marks** (others: full stops, capital letters, commas)
+- **english**: Change to reported speech: Ava said, "I saw a geyser." → **Ava said that she had seen a geyser.** (others: Ava said that I saw a geyser., Ava says she sees a geyser., Ava said, "she saw a geyser.")
+- **english**: _[passage]_ What does Sprocket think Kira is doing? → **carefully checking the brakes** (others: crying, giving up, racing)
+- **english**: _[passage]_ What does the reader know that the others don't? → **Kira is frightened** (others: the cable is broken, Sprocket is lying, the zipline is closed)
+- **english**: _[passage]_ What shows Kira is gripping hard? → **her knuckles went white** (others: she waved, she laughed, she zoomed across)
+- **digital**: What is hex 10 in decimal? → **16** (others: 10, 2, 100)
+- **digital**: How many binary digits does one hex digit stand for? → **4** (others: 2, 8, 16)
+- **digital**: What is the biggest single hex digit? → **F** (others: 9, Z, 10)
 - **english**: "The sea was a sheet of glass." What type of language is this? → **metaphor** (others: simile, onomatopoeia, alliteration)
 - **english**: "Splash! Crash! The waves hit the rocks." Which technique is used? → **onomatopoeia** (others: metaphor, personification, simile)
 - **english**: "Seven silly seals sat on the sand." Which technique is used? → **alliteration** (others: hyperbole, metaphor, personification)
@@ -1701,6 +1961,46 @@ The first answer listed is the correct one (the game shuffles them). Maths quest
 - **ja** ⚠️: How do you say "mouth" in Japanese? → **くち (kuchi)**
 - **ja** ⚠️: What does あし (ashi) mean? → **foot**
 - **ja** ⚠️: How do you say "head" in Japanese? → **あたま (atama)**
+- **fr**: What does la veste mean? → **jacket**
+- **fr**: How do you say "shoes" in French? → **les chaussures**
+- **fr**: What does le tee-shirt mean? → **T-shirt**
+- **fr**: How do you say "hat" in French? → **le chapeau**
+- **es**: What does la chaqueta mean? → **jacket**
+- **es**: How do you say "shoes" in Spanish? → **los zapatos**
+- **es**: What does la camiseta mean? → **T-shirt**
+- **es**: How do you say "hat" in Spanish? → **el sombrero**
+- **de**: What does die Jacke mean? → **jacket**
+- **de**: How do you say "shoes" in German? → **die Schuhe**
+- **de**: What does das T-Shirt mean? → **T-shirt**
+- **de**: How do you say "hat" in German? → **der Hut**
+- **zh** ⚠️: What does 外套 (wàitào) mean? → **jacket**
+- **zh** ⚠️: How do you say "shoes" in Mandarin? → **鞋子 (xiézi)**
+- **zh** ⚠️: What does T恤 (T xù) mean? → **T-shirt**
+- **zh** ⚠️: How do you say "hat" in Mandarin? → **帽子 (màozi)**
+- **ja** ⚠️: What does ジャケット (jaketto) mean? → **jacket**
+- **ja** ⚠️: How do you say "shoes" in Japanese? → **くつ (kutsu)**
+- **ja** ⚠️: What does シャツ (shatsu) mean? → **T-shirt**
+- **ja** ⚠️: How do you say "hat" in Japanese? → **ぼうし (bōshi)**
+- **fr**: What does le crayon mean? → **pencil**
+- **fr**: How do you say "school" in French? → **l'école**
+- **fr**: What does le sac mean? → **school bag**
+- **fr**: How do you say "book" in French? → **le livre**
+- **es**: What does el lápiz mean? → **pencil**
+- **es**: How do you say "school" in Spanish? → **la escuela**
+- **es**: What does la mochila mean? → **school bag**
+- **es**: How do you say "book" in Spanish? → **el libro**
+- **de**: What does der Bleistift mean? → **pencil**
+- **de**: How do you say "school" in German? → **die Schule**
+- **de**: What does die Tasche mean? → **school bag**
+- **de**: How do you say "book" in German? → **das Buch**
+- **zh** ⚠️: What does 铅笔 (qiānbǐ) mean? → **pencil**
+- **zh** ⚠️: How do you say "school" in Mandarin? → **学校 (xuéxiào)**
+- **zh** ⚠️: What does 书包 (shūbāo) mean? → **school bag**
+- **zh** ⚠️: How do you say "book" in Mandarin? → **书 (shū)**
+- **ja** ⚠️: What does えんぴつ (enpitsu) mean? → **pencil**
+- **ja** ⚠️: How do you say "school" in Japanese? → **がっこう (gakkō)**
+- **ja** ⚠️: What does かばん (kaban) mean? → **school bag**
+- **ja** ⚠️: How do you say "book" in Japanese? → **ほん (hon)**
 
 ## Reading passages
 
@@ -1806,6 +2106,24 @@ Version B: Lena gripped the zipline handle and stared down into the black crater
 **Year 6:** Orientation: Leo had flown the Dragonfly drone a hundred times over Titan's dunes.<br>Complication: Today, a methane storm rolled in, and the drone's signal began to crackle and fade.<br>Rising action: Leo steered blind through the haze, counting the seconds as the battery dropped.<br>Resolution: At the last moment, the landing lights of Titan Base blinked through the rain, and the drone touched down safely.
 
 **Year 7:** Source A (a space agency website): "The Huygens probe landed on Titan on 14 January 2005 and sent back data from the surface for about 72 minutes."<br>Source B (an anonymous social media post): "Huygens found ALIENS on Titan!!! They are hiding it from us!!!"<br>Source C (a science magazine article quoting mission scientists): "Huygens photographed rounded pebbles, probably made of water ice, on a damp, sandy surface."
+
+**Year 3:** Monday 4 March<br>Today was the best day ever! We flew the jet sled past the giant ice towers. From the top, Uranus looked like a huge blue-green marble lying on its side. My hands were shaking because it was so high, but I didn't give up. Sprocket says tomorrow we can visit the Crystal Field. I can't wait!
+
+**Year 4:** The Proud Pebble<br>On an icy moon, a shiny pebble sat at the top of a tall cliff. "Look at me," it boasted to the dull rocks below. "I am the highest and the brightest!" Then a moonquake shook the cliff, and the pebble tumbled all the way down. It landed among the dull rocks, who helped it settle safely into the ice. "Thank you," said the pebble quietly. "I was wrong to look down on you."<br>Moral: Pride comes before a fall.
+
+**Year 5:** William Herschel (1738–1822) was born in Germany and moved to England as a young man. He worked as a musician, but at night he studied the stars. Because good telescopes were expensive, he learned to grind his own mirrors and built some of the best telescopes of his time. On 13 March 1781 he noticed a fuzzy object that moved slowly against the stars. It turned out to be a new planet: Uranus. His sister, Caroline Herschel, also became a famous astronomer, discovering several comets.
+
+**Year 6:** Should we send a new spacecraft to Uranus? Yes! First, Uranus has only been visited once, by Voyager 2 in 1986, which flew past in just a few hours. Second, ice giants seem to be common around other stars, so studying Uranus could help us understand many other worlds. Finally, its strange tilt and its moons, like Miranda, hold mysteries we cannot solve from Earth. A mission would take many years to arrive, but the discoveries would be worth the wait.
+
+**Year 7:** At the edge of Miranda's great cliff stood an old beacon, its light long dead. Each night, Ana climbed up and polished its cracked glass, though no ship had come in years. The others laughed. "It will never shine again," they said. But on the night the storm knocked out the base's power, it was Ana's beacon, lit by a tiny battery and a lot of hope, that guided the lost rover home.
+
+**Year 3:** I have a face but no eyes.<br>I have hands but cannot clap.<br>I tick all day and never sleep.<br>What am I?
+
+**Year 4:** <b>GEYSERS SPOTTED ON ICY MOON</b><br>Triton Base, Tuesday. Young explorers at Triton Base saw three dark plumes shoot up from the polar cap this morning. "It looked like black smoke rising into space," said Cadet Jo. Scientists say sunlight warms nitrogen ice under the surface until it bursts out. The base has closed the Polar Cap Hop until midday for safety.
+
+**Year 6:** <b>Q:</b> What is the hardest part of living on Triton Base?<br><b>Engineer Sam:</b> The cold. It is about minus 235 degrees outside, so every suit and seal must be perfect.<br><b>Q:</b> What do you enjoy most?<br><b>Engineer Sam:</b> Watching Neptune rise. It is huge and so blue. I never get tired of it.<br><b>Q:</b> Any advice for young explorers?<br><b>Engineer Sam:</b> Check your gear twice, and always ask questions.
+
+**Year 7:** Kira glared at the frozen zipline. Everyone else had zoomed across already, laughing. "Stupid cable," she muttered, gripping the handle until her knuckles went white. She didn't tell anyone that her stomach was doing somersaults. From across the gap, Sprocket waved cheerfully. "Kira is taking her time to check the brakes," he told the others. "Very sensible."
 
 **Year 3:** The Daintree Rainforest is in far north Queensland. It is one of the oldest rainforests in the world. Many plants and animals live there, such as tree frogs, butterflies and cassowaries. Visitors can walk on boardwalks so they do not damage the plants.
 

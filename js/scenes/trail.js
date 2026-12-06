@@ -208,6 +208,12 @@ export function jetSled() {   // a little sit-on jet sled for airless moons: a s
   const flick = k => { let a = 0; return { rotation: { get y() { return a; }, set y(v) { a = v; flames.forEach(f => f.scale.setScalar(0.8 + 0.3 * Math.abs(Math.sin(v * 0.7 + k)))); } } }; };
   g.userData.rotor = flick(0); g.userData.rotor2 = flick(1.3); return g;
 }
+function crystalCluster() {   // a cluster of glassy ice crystals
+  const g = new THREE.Group(); const cols = ['#8fe0ff', '#b8a8ff', '#e8f8ff'];
+  for (let k = 0; k < 6; k++) { const h = 0.6 + (k % 3) * 0.45; const c = mesh(new THREE.OctahedronGeometry(0.35, 0), M(cols[k % 3], { e: 0x2a4a88, unique: true, op: 0.9 }), Math.cos(k * 1.1) * 0.5, h * 0.7, Math.sin(k * 1.1) * 0.5); c.scale.set(0.7, h * 2.2, 0.7); c.rotation.z = Math.cos(k) * 0.35; c.rotation.x = Math.sin(k) * 0.35; g.add(c); }
+  g.add(mesh(new THREE.CylinderGeometry(0.9, 1.1, 0.25, 10), M('#9aa2ae', { flat: true }), 0, 0.1, 0));
+  return g;
+}
 function geyserVent(anim) {   // an icy vent in the ground that puffs a little plume of water vapour
   const g = new THREE.Group();
   const mound = mesh(new THREE.CylinderGeometry(0.5, 1.3, 0.5, 12), M('#dbe6f2', { flat: true }), 0, 0.25, 0); g.add(mound);
@@ -320,7 +326,7 @@ const TEMPLATE = {
 };
 const ZW = {};   // zone id -> { w: world id, z: zone config }
 for (const [w, WC] of Object.entries(WORLDS)) for (const z of WC.zones) { ZW[z.id] = { w, z }; THEMES[z.id] = { ...TEMPLATE[z.mode](), label: i => `${z.e} ${i + 1}`, world: w }; }
-const LABEL_H = { flag: 3.1, lander: 3.4, panel: 2.8, pylon: 3.2, ledge: 2.2, floatpad: 2.4, geyser: 2.0 };
+const LABEL_H = { flag: 3.1, lander: 3.4, panel: 2.8, pylon: 3.2, ledge: 2.2, floatpad: 2.4, geyser: 2.0, crystal: 2.6 };
 const VEHICLE = { rover: () => marsRover(), buggy: () => moonBuggy(), quad: () => quadBike() };
 
 export function trailScene(p, theme, cb) {
@@ -479,6 +485,7 @@ export function trailScene(p, theme, cb) {
       else if (k === 'pylon') { obj = pylon(pos.y); obj.position.copy(pos); }
       else if (k === 'tower') { obj = rockTower(pos.y - 0.55, E.G.rim); obj.position.set(pos.x, 0, pos.z); }
       else if (k === 'geyser') { obj = geyserVent(anim); obj.position.set(pos.x + 2.0, 0, pos.z - 0.3); }
+      else if (k === 'crystal') { obj = crystalCluster(); obj.position.set(pos.x + 2.0, 0, pos.z - 0.3); }
       else { obj = rockSample(); obj.position.set(pos.x + 1.8, 0, pos.z); }
     }
     else if (theme === 'rainforest') {
