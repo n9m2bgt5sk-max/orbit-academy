@@ -111,6 +111,7 @@ export function hubScene(p, cb) {
   camera.position.copy(av.position).add(camOff);
 
   const ctl = {
+    targets: () => pickables.map(o => ({ name: o.userData.ia.name, x: o.userData.ia.at.x, z: o.userData.ia.at.z })),   // for the reachability check
     scene, camera,
     update(dt, t) {
       let state = 'idle';

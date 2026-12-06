@@ -82,6 +82,7 @@ export function reefScene(p, cb) {
 
   const arrow = guideArrow(); scene.add(arrow);
   const ctl = {
+    targets: () => clams.map(c => ({ x: c.position.x, z: c.position.z })),   // for the reachability check
     scene, camera,
     update(dt, t) {
       let moving = false;

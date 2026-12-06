@@ -11,13 +11,14 @@ export function flightScene(p, cb) {
   lights(scene, { sky: 0xcfe0ff, ground: 0x6a5a8a, hemi: 1.1, key: 0.6, rim: 0.7 });
   // ecliptic plane = XZ; longitude measured anticlockwise seen from above
   const fromEcl = (lon, lat = 0) => new THREE.Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon));
-  const dir = fromEcl(mp.lon, mp.lat).normalize();
+  const HOME = cb.to === 'earth';   // flying home: start at the Moon, head the opposite way to Earth
+  const dir = fromEcl(mp.lon, mp.lat).normalize(); if (HOME) dir.negate();
   const sunDir = fromEcl(sp.lon).normalize();
   const sunLight = new THREE.DirectionalLight(0xfff0d6, 2.2); sunLight.position.copy(sunDir).multiplyScalar(100); scene.add(sunLight);
   const stars = starField(2500, 3000, 1.8); scene.add(stars);
   const D = 1400, START = 120, SECS = 85;
-  const earth = buildEarth(70); scene.add(earth);
-  const moonM = buildMoon(45); moonM.position.copy(dir).multiplyScalar(D + 80); scene.add(moonM);
+  const earth = HOME ? buildMoon(45) : buildEarth(70); scene.add(earth);
+  const moonM = HOME ? buildEarth(70) : buildMoon(45); moonM.position.copy(dir).multiplyScalar(D + (HOME ? 105 : 80)); scene.add(moonM);
   const sun = buildSun(120); sun.position.copy(sunDir).multiplyScalar(2800); scene.add(sun);
   // rail frame
   const up0 = Math.abs(dir.y) > 0.9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
