@@ -84,3 +84,66 @@ export function asteroid(r = 1) {
   for (let i = 0; i < p.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(p, i); v.multiplyScalar(0.8 + Math.random() * 0.35); p.setXYZ(i, v.x, v.y, v.z); }
   geo.computeVertexNormals(); return mesh(geo, M(['#b59a7f', '#a08a78', '#c2a98c'][Math.floor(Math.random() * 3)], { flat: true, r: 0.85 }));
 }
+
+/* ---------- cosy-style scenery (original shapes: jagged leafy bushes, grass blades, speckled dirt) ---------- */
+// A leafy clump with a jagged, star-like outline: every second point of a sphere is pushed outwards.
+function spikyBlob(r, col) {
+  const geo = new THREE.IcosahedronGeometry(r, 2).toNonIndexed(); const p = geo.attributes.position; const v = new THREE.Vector3();
+  const key = x => Math.round(x * 1000);
+  const push = new Map();
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = key(v.x) + ',' + key(v.y) + ',' + key(v.z); if (!push.has(k)) push.set(k, rnd() < 0.4 ? 1.22 + rnd() * 0.12 : 0.94); v.multiplyScalar(push.get(k)); v.y *= 0.82; p.setXYZ(i, v.x, v.y, v.z); }
+  geo.computeVertexNormals(); return mesh(geo, M(col));
+}
+export function spikyBush(r = 1.2, berries = true) {
+  const g = new THREE.Group(); const greens = ['#3f8f3a', '#4a9e3f', '#367f33'];
+  const parts = [[0, r * 0.75, 0, r], [r * 0.7, r * 0.55, r * 0.2, r * 0.7], [-r * 0.65, r * 0.6, -r * 0.1, r * 0.75], [r * 0.1, r * 1.25, -r * 0.2, r * 0.6]];
+  parts.forEach(([x, y, z, rr], i) => {
+    const b = spikyBlob(rr, greens[i % 3]); b.position.set(x, y, z); b.rotation.y = rnd() * 6; g.add(b);
+    if (berries) for (let k = 0; k < 4; k++) { const d = dir(); if (d.y < -0.2) d.y = -d.y; const be = mesh(new THREE.SphereGeometry(0.07 * r + 0.03, 8, 6), M('#e8413c')); be.position.set(x, y, z).addScaledVector(d, rr * 1.02); g.add(be); }
+  });
+  return g;
+}
+export function cosyTree(h = 3) {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.CylinderGeometry(0.18, 0.28, h * 0.55, 7), M('#7a5032'), 0, h * 0.27, 0));
+  [[0, h * 0.62, 0, h * 0.34], [h * 0.2, h * 0.5, h * 0.05, h * 0.24], [-h * 0.2, h * 0.52, -h * 0.05, h * 0.25], [0, h * 0.85, 0, h * 0.22]].forEach(([x, y, z, r], i) => { const b = spikyBlob(r, ['#3f8f3a', '#4a9e3f', '#367f33', '#4fa944'][i]); b.position.set(x, y, z); g.add(b); });
+  return g;
+}
+export function mushroom(s = 1, col = '#e8513f') {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.CylinderGeometry(0.06 * s, 0.08 * s, 0.25 * s, 8), M('#f4ece0'), 0, 0.12 * s, 0));
+  const cap = mesh(new THREE.SphereGeometry(0.17 * s, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), M(col), 0, 0.22 * s, 0); g.add(cap);
+  return g;
+}
+export function logPile() {
+  const g = new THREE.Group(); const geo = new THREE.CylinderGeometry(0.28, 0.28, 2, 12);
+  const rows = [[-0.9, -0.3, 0.3, 0.9], [-0.6, 0, 0.6], [-0.3, 0.3]];
+  rows.forEach((row, ri) => row.forEach(x => {
+    const l = mesh(geo, M(ri % 2 ? '#8a5a35' : '#7d5130'), x * 1.0, 0.28 + ri * 0.5, 0); l.rotation.x = Math.PI / 2; g.add(l);
+    const end = mesh(new THREE.CircleGeometry(0.24, 12), M('#d9a96a'), x, 0.28 + ri * 0.5, 1.01); g.add(end);
+    const ring = mesh(new THREE.RingGeometry(0.1, 0.13, 12), M('#b9824a'), x, 0.28 + ri * 0.5, 1.015); g.add(ring);
+  }));
+  return g;
+}
+// Thousands of grass blades in one draw call. inside(x,z) says where grass may grow.
+export function grassBlades(n, R, inside, cols = ['#3d9a37', '#4caf45', '#2f8a33']) {
+  const g = new THREE.Group(); const geo = new THREE.ConeGeometry(0.07, 0.55, 3); geo.translate(0, 0.27, 0);
+  cols.forEach((c, ci) => {
+    const im = new THREE.InstancedMesh(geo, M(c), Math.ceil(n / cols.length)); const o = new THREE.Object3D(); let k = 0;
+    for (let tries = 0; tries < n * 4 && k < im.count; tries++) {
+      const a = rnd() * 6.283, r = Math.sqrt(rnd()) * R, x = Math.cos(a) * r, z = Math.sin(a) * r; if (!inside(x, z)) continue;
+      o.position.set(x, 0.1, z); o.rotation.set((rnd() - 0.5) * 0.4, rnd() * 3, (rnd() - 0.5) * 0.4); o.scale.set(1, 0.6 + rnd() * 0.9, 1); o.updateMatrix(); im.setMatrixAt(k++, o.matrix);
+    }
+    im.count = k; g.add(im);
+  });
+  return g;
+}
+// A flat dirt clearing with a wobbly edge and darker speckles.
+export function dirtPatch(R, col = '#ad7a44', speck = '#9c6b3b') {
+  const g = new THREE.Group(); const sh = new THREE.Shape();
+  for (let i = 0; i <= 48; i++) { const a = i / 48 * Math.PI * 2, r = R * (1 + Math.sin(a * 3) * 0.06 + Math.sin(a * 7 + 1) * 0.03); i ? sh.lineTo(Math.cos(a) * r, Math.sin(a) * r) : sh.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
+  const d = mesh(new THREE.ShapeGeometry(sh), M(col)); d.rotation.x = -Math.PI / 2; g.add(d);
+  const sg = new THREE.CircleGeometry(0.12, 7); const im = new THREE.InstancedMesh(sg, M(speck), Math.round(R * R * 1.6)); const o = new THREE.Object3D();
+  for (let i = 0; i < im.count; i++) { const a = rnd() * 6.283, r = Math.sqrt(rnd()) * R * 0.95; o.position.set(Math.cos(a) * r, 0.01, Math.sin(a) * r); o.rotation.set(-Math.PI / 2, 0, rnd() * 3); o.scale.set(0.8 + rnd() * 0.7, 0.45 + rnd() * 0.25, 1); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }
+  g.add(im); return g;
+}

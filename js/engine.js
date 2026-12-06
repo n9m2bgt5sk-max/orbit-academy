@@ -9,7 +9,9 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 // Art style. 'soft' = chunky flat-shaded shapes, matte pastel colours, soft sun shadows (a cosy hand-made toy look).
 export const STYLE = new URLSearchParams(location.search).get('style') || localStorage.getItem('oa-style') || 'classic';
 const SOFT = STYLE === 'soft';
-renderer.toneMapping = SOFT ? THREE.NeutralToneMapping : THREE.ACESFilmicToneMapping;
+// 'cosy' = flat cartoon colours with a single soft shade band, no hard shadows, only round blob shadows on the ground.
+export const COSY = STYLE === 'cosy';
+renderer.toneMapping = COSY ? THREE.NoToneMapping : SOFT ? THREE.NeutralToneMapping : THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = SOFT ? 1.0 : 1.05;
 if (SOFT) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
 
@@ -148,6 +150,11 @@ const matCache = new Map();
 export function M(color, opt = {}) {
   const key = color + JSON.stringify(opt);
   if (!opt.unique && matCache.has(key)) return matCache.get(key);
+  if (COSY && !opt.op && !opt.e) { // flat poster colours: lit side is the true colour, shade side one gentle step darker
+    const c = new THREE.Color(color); const hsl = {}; c.getHSL(hsl); c.setHSL(hsl.h, Math.min(1, hsl.s * 0.9), Math.min(0.9, hsl.l * 0.96 + 0.03));
+    const m = new THREE.MeshToonMaterial({ color: c, gradientMap: toonRamp(), side: opt.side ?? THREE.FrontSide });
+    if (!opt.unique) matCache.set(key, m); return m;
+  }
   if (SOFT && !opt.op && !opt.e) { // matte, faceted and a touch softer in colour
     const c = new THREE.Color(color); const hsl = {}; c.getHSL(hsl); c.setHSL(hsl.h, hsl.s * 0.82, Math.min(0.92, hsl.l * 0.94 + 0.06));
     const m = new THREE.MeshLambertMaterial({ color: c, flatShading: true, side: opt.side ?? THREE.FrontSide });
@@ -157,8 +164,19 @@ export function M(color, opt = {}) {
   if (!opt.unique) matCache.set(key, m);
   return m;
 }
+let ramp = null;
+function toonRamp() {
+  if (ramp) return ramp;
+  ramp = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 255, 255, 255, 255]), 2, 1, THREE.RGBAFormat);
+  ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true; return ramp;
+}
 export function mesh(geo, mat, x = 0, y = 0, z = 0) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); return m; }
 export function lights(scene, { sky = 0xbfd9ff, ground = 0x3a2f66, hemi = 0.9, key = 1.5, rim = 0.8, keyColor = 0xfff0d6, rimColor = 0x7fb2ff } = {}) {
+  if (COSY) { // even, bright light so colours read flat; the key light only decides which side gets the shade band
+    scene.add(new THREE.AmbientLight(0xffffff, 0.95));
+    const k = new THREE.DirectionalLight(0xffffff, 1.0); k.position.set(4, 10, 6); scene.add(k);
+    return { k, r: k };
+  }
   if (SOFT) { hemi *= 0.55; key *= 1.35; rim *= 0.4; keyColor = 0xfff2dc; }
   scene.add(new THREE.HemisphereLight(sky, ground, hemi));
   const k = new THREE.DirectionalLight(keyColor, key); k.position.set(6, 9, 7); scene.add(k);

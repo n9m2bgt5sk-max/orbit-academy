@@ -1,7 +1,7 @@
 // Earth Hangar hub: tap to walk. Zone portals with beacons, Hangar shop, launch pad, Discovery Dome, Results board.
-import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, pick, gradientSky, glowSprite, walkStick, actionButton, guideArrow, starField } from '../engine.js';
+import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, pick, gradientSky, glowSprite, walkStick, actionButton, guideArrow, starField, COSY } from '../engine.js';
 import { buildAvatar, animate, wave } from '../avatar.js';
-import { buildRocket, buildSprocket, beacon, tree, rock, buildEarth } from '../models.js';
+import { buildRocket, buildSprocket, beacon, tree, rock, buildEarth, spikyBush, cosyTree, mushroom, logPile, grassBlades, dirtPatch } from '../models.js';
 
 export function hubScene(p, cb) {
   const scene = new THREE.Scene(); const moon = cb.world === 'moon'; const W = moon ? 'moon' : 'earth';
@@ -12,7 +12,7 @@ export function hubScene(p, cb) {
     // ocean and island
     sea = mesh(new THREE.CircleGeometry(200, 64), M('#2a9df4', { r: 0.25 }), 0, -0.35, 0); sea.rotation.x = -Math.PI / 2; scene.add(sea);
     const sand = mesh(new THREE.CylinderGeometry(25, 26.5, 0.6, 72), M('#f3d9a0'), 0, -0.3, 0); scene.add(sand);
-    const grass = mesh(new THREE.CylinderGeometry(21.5, 22.5, 0.5, 72), M('#5cc062'), 0, -0.12, 0); scene.add(grass);
+    const grass = mesh(new THREE.CylinderGeometry(21.5, 22.5, 0.5, 72), M(COSY ? '#4caf45' : '#5cc062'), 0, -0.12, 0); scene.add(grass);
     ground.push(grass, sand);
     for (const [x, z, r] of [[-15, -8, 4], [15, -9, 3.5], [-6, 14, 3], [16, 10, 2.6]]) { const h = mesh(new THREE.SphereGeometry(r, 24, 12), M('#4fb257'), x, -r * 0.7, z); scene.add(h); }
   } else {
@@ -28,9 +28,18 @@ export function hubScene(p, cb) {
     }
     earth = buildEarth(9); earth.position.set(-45, 42, -110); scene.add(earth);
   }
+  if (COSY && !moon) {
+    // cosy look: a speckled dirt clearing in the middle, grass blades, jagged berry bushes, mushrooms and a log pile
+    const dirt = dirtPatch(10.5); dirt.position.set(0, 0.135, -1.5); scene.add(dirt);
+    scene.add(grassBlades(2600, 21, (x, z) => Math.hypot(x, z + 1.5) > 11.2 && Math.hypot(x, z) < 21));
+    [[-13, 9, 1.3], [12, 12, 1.1], [-16, -6, 1.4], [15, -6, 1.0], [-6, 17, 1.2], [5, -17, 1.1], [18, 4, 1.0], [-19, 2, 1.0]].forEach(([x, z, r]) => { const b = spikyBush(r); b.position.set(x, 0.1, z); scene.add(b); });
+    [[-11, -13], [-17, 7.5], [6, 17.5], [17, -9], [-3, -18.5], [13, 15]].forEach(([x, z], i) => { const t = cosyTree(3.6 + (i % 3) * 0.5); t.position.set(x, 0.1, z); scene.add(t); });
+    [[-11.5, 6.5], [-11, 7.2], [-12.2, 7], [10.5, 11.5], [11.2, 11], [-4.5, 15.5]].forEach(([x, z], i) => { const m = mushroom(1.6 + (i % 2) * 0.5); m.position.set(x, 0.1, z); scene.add(m); });
+    const logs = logPile(); logs.position.set(-12.5, 0.1, -1.5); logs.rotation.y = 0.5; scene.add(logs);
+  }
   // path stones
-  for (let i = 0; i < 9; i++) { const s = mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.08, 16), M(moon ? '#d4d7e2' : '#e7dcc4'), Math.sin(i * 0.5) * 0.6, 0.14, 3 - i * 2); scene.add(s); }
-  if (!moon) {
+  if (!(COSY && !moon)) for (let i = 0; i < 9; i++) { const s = mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.08, 16), M(moon ? '#d4d7e2' : '#e7dcc4'), Math.sin(i * 0.5) * 0.6, 0.14, 3 - i * 2); scene.add(s); }
+  if (!moon && !COSY) {
     const trees = [[-17, 0], [-14, 12], [-9, 16], [10, 15], [17, -2], [-18, -4], [4, 18], [-3, -17], [12, -15], [19, 5]];
     trees.forEach(([x, z], i) => { const t = tree(Math.hypot(x, z) > 17 ? 'palm' : 'gum'); t.position.set(x, 0.1, z); t.rotation.y = i; t.scale.setScalar(1.3); scene.add(t); });
   }
@@ -107,7 +116,7 @@ export function hubScene(p, cb) {
   let target = null, pending = null, nearIa; const tmp = new THREE.Vector3();
   const marker = mesh(new THREE.TorusGeometry(0.5, 0.08, 8, 24), M('#ffffff', { op: 0.8, unique: true }), 0, 0.2, 0); marker.rotation.x = Math.PI / 2; marker.visible = false; scene.add(marker);
   if (cb.start) { av.position.set(...cb.start); }
-  const camOff = new THREE.Vector3(0, 12, 15.5);
+  const camOff = COSY ? new THREE.Vector3(0, 15, 12.5) : new THREE.Vector3(0, 12, 15.5);
   camera.position.copy(av.position).add(camOff);
 
   const ctl = {
