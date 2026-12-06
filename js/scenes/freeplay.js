@@ -6,7 +6,7 @@
 import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, gradientSky, glowSprite, walkStick, actionButton, guideArrow, angDiff, starField, COSY } from '../engine.js';
 import { buildAvatar, animate } from '../avatar.js';
 import { buildEarth, rock, cosyPalm, spikyBush, grassBlades, speckles, shell, crab } from '../models.js';
-import { quadBike, moonBuggy, helicopter, marsRover } from './trail.js';
+import { quadBike, moonBuggy, helicopter, marsRover, jetSled } from './trail.js';
 import { sfx } from '../ui.js';
 import { WORLDS, worldSky, worldExtras, worldRock } from '../worlds.js';
 
@@ -33,7 +33,7 @@ export function freePlayScene(p, world, cb) {
   const hAt = (x, z) => { let h = 0; for (const b of bumps) { const d2 = ((x - b.x) ** 2 + (z - b.z) ** 2) / (b.w * b.w); if (d2 < 9) h += b.h * Math.exp(-d2); } const r = Math.hypot(x, z); if (r > SIZE - 3) h += (r - (SIZE - 3)) * 1.2; return h; };
 
   if (E) {
-    anim.push(...worldSky(scene, E)); anim.push(...worldExtras(scene, E, (E.extras || []).filter(x => x === 'volcano'), { farOnly: true }));
+    anim.push(...worldSky(scene, E)); anim.push(...worldExtras(scene, E, (E.extras || []).filter(x => x === 'volcano' || x === 'lineae' || x === 'dunes'), { farOnly: true }));
   } else if (mars) {
     scene.add(gradientSky('#d89a6e', '#f4d2a8')); scene.fog = new THREE.Fog('#f0c49a', 60, 170);
     lights(scene, { sky: 0xffe0c0, ground: 0x8a3a1a, hemi: 1.0, key: 1.6, keyColor: 0xffe8d0, rim: 0.5 });
@@ -119,7 +119,7 @@ export function freePlayScene(p, world, cb) {
   const fire = () => { if (cool > 0 || finished) return; cool = 0.22; const b = mesh(new THREE.SphereGeometry(0.22, 8, 6), glowMat('#5ef0c0'), base.x, y + 0.9, base.z); scene.add(b); bolts.push({ m: b, v: new THREE.Vector3(Math.sin(heading), 0, Math.cos(heading)).multiplyScalar(38), life: 1.1 }); sfx.tap(); };
 
   // the buggy and driver
-  const VEH = { rover: marsRover, buggy: moonBuggy, quad: quadBike, heli: helicopter };
+  const VEH = { rover: marsRover, buggy: moonBuggy, quad: quadBike, heli: helicopter, jet: jetSled };
   const vehicle = W.vehicle ? VEH[W.vehicle]() : mars ? helicopter() : moon ? moonBuggy() : quadBike(); scene.add(vehicle);
   const av = buildAvatar(p.look); scene.add(av);
   const sh = blobShadow(1.1); scene.add(sh);
@@ -198,7 +198,7 @@ export function freePlayScene(p, world, cb) {
   // make the avatar position readable by tests like the other scenes (base is the buggy's logical spot)
   av.userData.base = base;
   setScene(ctl); walkStick(ctl);
-  actionButton(FLY ? '🚁 Lift' : '🦘 Jump', jump);
+  actionButton(FLY ? (W.vehicle === 'jet' ? '🚀 Lift' : '🚁 Lift') : '🦘 Jump', jump);
   if (MODE === 'targets') {   // a second big button, above the first, for firing
     const fb = document.createElement('button'); fb.className = 'actbtn firebtn'; fb.innerHTML = '🎯 FIRE'; fb.style.bottom = 'calc(160px + var(--safe-b))'; fb.style.background = '#ff5a36';
     fb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); let fi = null;

@@ -32,6 +32,18 @@ export function worldExtras(scene, E, list, { z0 = -150, z1 = 18, keepX = 10, hu
       if (!farOnly && !hub) for (let i = 0; i < 10; i++) { const fl = mesh(new THREE.BoxGeometry(R(1, 2), 0.06, R(8, 18)), M('#ff7a2e', { e: 0xff4400, unique: true }), (Math.random() < 0.5 ? -1 : 1) * R(keepX + 6, 45), 0.05, R(z0, z1 - 20)); fl.rotation.y = R(-0.5, 0.5); scene.add(fl);
         anim.push(t => { fl.material.emissiveIntensity = 0.7 + Math.sin(t * 2 + i) * 0.3; }); }   // glowing lava cracks, well away from the track
     }
+    if (x === 'lineae') {   // Europa's long reddish-brown cracks running across the white ice
+      for (let i = 0; i < (hub ? 14 : 22); i++) { const side = Math.random() < 0.5 ? -1 : 1; const len = R(20, 60); const ln = mesh(new THREE.BoxGeometry(R(0.4, 1.2), 0.04, len), M(['#b07450', '#9a5a3a', '#c48a5a'][i % 3]), hub ? R(-60, 60) : side * R(keepX + 10, 50), 0.04, hub ? R(-60, 60) : R(z0, z1)); ln.rotation.y = hub ? R(-1.2, 1.2) : R(-0.25, 0.25);   // in a zone the cracks run alongside the track, never across it
+        if (hub && Math.hypot(ln.position.x, ln.position.z) < 22) continue; scene.add(ln); }
+      for (let i = 0; i < 12; i++) { const r = R(3, 9), sx = (Math.random() < 0.5 ? -1 : 1); const ridge = mesh(new THREE.ConeGeometry(r, R(2, 5), 6), M('#eef2f8', { flat: true }), sx * R(keepX + 25, 90), 0, hub ? R(-90, 90) : R(z0 - 20, z1)); ridge.scale.z = 3; ridge.rotation.y = R(-0.4, 0.4); if (hub && Math.abs(ridge.position.x) < 40 && Math.abs(ridge.position.z) < 40) continue; scene.add(ridge); }
+    }
+    if (x === 'dunes') {   // long dark dunes of Titan, lined up by the wind, well away from the play area
+      for (let i = 0; i < 16; i++) { const sx = Math.random() < 0.5 ? -1 : 1; const d = mesh(new THREE.SphereGeometry(1, 16, 8), M(['#5e3e24', '#6e4a2c', '#674529'][i % 3], { flat: true }), sx * R(keepX + 14, 80), -0.5, hub ? R(-90, 90) : R(z0 - 20, z1)); d.scale.set(R(5, 9), R(2, 4), R(25, 45)); if (hub && Math.abs(d.position.x) < 35 && Math.abs(d.position.z) < 35) continue; scene.add(d); }
+    }
+    if (x === 'lake') {   // a dark, glassy lake of liquid methane under the zipline, with a far shore
+      const lk = mesh(new THREE.CircleGeometry(80, 48), M('#2a2f3e', { r: 0.15, metal: 0.3 }), 0, 0.06, -60); lk.rotation.x = -Math.PI / 2; scene.add(lk);
+      for (let i = 0; i < 30; i++) { const w = mesh(new THREE.PlaneGeometry(R(2, 6), 0.12), M('#c98a44', { e: 0x6a4010, unique: true, op: 0.6 }), R(-40, 40), 0.08, R(z0, z1)); w.rotation.x = -Math.PI / 2; scene.add(w); const ph = R(0, 6); anim.push(t => { w.material.opacity = 0.3 + 0.3 * Math.sin(t * 1.5 + ph); }); }
+    }
     if (x === 'shadowice') {   // a dark, sunless crater floor with frosty ice patches
       const fl = mesh(new THREE.CircleGeometry(70, 48), M('#3c3a40', { r: 1 }), 0, 0.03, -60); fl.rotation.x = -Math.PI / 2; scene.add(fl);
       for (let i = 0; i < 40; i++) { const ic = mesh(new THREE.CircleGeometry(R(0.8, 2.6), 10), M(['#e8f6ff', '#cfeaff', '#ffffff'][i % 3]), R(-40, 40), 0.05, R(z0, z1)); ic.rotation.x = -Math.PI / 2; scene.add(ic); }

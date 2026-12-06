@@ -1,7 +1,7 @@
 // Orbit Academy service worker: downloads the whole game so it works offline.
 // When a new version is published, the browser notices this file changed, downloads the new files
 // in the background, and the next launch uses them.
-const VERSION = 'oa-ef057a436cc5';
+const VERSION = 'oa-d2948a28d1e6';
 const FILES = [
  "./",
  "./index.html",
@@ -35,6 +35,7 @@ const FILES = [
  "./js/content/grow6.js",
  "./js/content/grow7.js",
  "./js/content/index.js",
+ "./js/content/jupiter.js",
  "./js/content/mars.js",
  "./js/content/maths.js",
  "./js/content/maths2.js",
@@ -42,10 +43,13 @@ const FILES = [
  "./js/content/maths4.js",
  "./js/content/maths5.js",
  "./js/content/maths6.js",
+ "./js/content/maths7.js",
+ "./js/content/maths8.js",
  "./js/content/mercury.js",
  "./js/content/moon.js",
  "./js/content/mtools.js",
  "./js/content/reef.js",
+ "./js/content/saturn.js",
  "./js/content/venus.js",
  "./js/content/vis.js",
  "./js/scenes/creator.js",

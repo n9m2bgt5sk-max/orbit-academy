@@ -11,14 +11,14 @@ Golden rule: anything the author is not 100% sure of is listed here. Maths quest
 - Question (language, all years): "How do you say "thank you" in Mandarin?" Answer: **谢谢 (xièxie)**
 - Question (language, all years): "What does 再见 (zàijiàn) mean?" Answer: **goodbye**
 - Question (language, all years): "How do you say "three" in Mandarin?" Answer: **三 (sān)**
-- …and 27 more language items with the same note (see QUESTIONS.md).
+- …and 37 more language items with the same note (see QUESTIONS.md).
 
 ## 3. Japanese: kana and romaji checked by the author, but not by a native speaker. 4 can also be "し (shi)".
 
 - Question (language, all years): "How do you say "thank you" in Japanese?" Answer: **ありがとう (arigatō)**
 - Question (language, all years): "What does さようなら (sayōnara) mean?" Answer: **goodbye**
 - Question (language, all years): "How do you say "three" in Japanese?" Answer: **さん (san)**
-- …and 22 more language items with the same note (see QUESTIONS.md).
+- …and 27 more language items with the same note (see QUESTIONS.md).
 
 ## 4. Spanish: "caliente" is hot to touch; for hot weather Spanish says "hace calor". Check this is acceptable.
 
@@ -80,71 +80,103 @@ Golden rule: anything the author is not 100% sure of is listed here. Maths quest
 
 - Question (hass, Year 6): "Which country is Australia's biggest trading partner?" Answer: **China**
 
-## 14. "many heads" meaning and ~25 km distance are commonly given; please confirm.
+## 14. Japanese: kana and romaji checked by the author, but not by a native speaker. 4 can also be "し (shi)". あし (ashi) means both "foot" and "leg".
+
+- Question (language, all years): "What does あたま (atama) mean?" Answer: **head**
+- Question (language, all years): "How do you say "mouth" in Japanese?" Answer: **くち (kuchi)**
+- Question (language, all years): "What does あし (ashi) mean?" Answer: **foot**
+- Question (language, all years): "How do you say "head" in Japanese?" Answer: **あたま (atama)**
+- Lesson "Japanese: my body": "(whole lesson)" Answer: ****
+
+## 15. "many heads" meaning and ~25 km distance are commonly given; please confirm.
 
 - Question (hass, Year 4): "Which famous rock formation is near Uluru?" Answer: **Kata Tjuta**
 
-## 15. Passage claim: "more than half of the world's kinds of plants and animals" live in rainforests (commonly quoted estimate). Please confirm wording.
+## 16. Passage claim: "more than half of the world's kinds of plants and animals" live in rainforests (commonly quoted estimate). Please confirm wording.
 
 - Question (english, Year 4): "What is the main idea of this text?" Answer: **Rainforests are important to the whole planet.**
 
-## 16. Many eucalypt adult leaves hang vertically; generally accepted water-saving adaptation. Please confirm wording.
+## 17. Many eucalypt adult leaves hang vertically; generally accepted water-saving adaptation. Please confirm wording.
 
 - Question (science, Year 5): "A gum tree's leaves often hang down edge-on to the Sun. How does this help?" Answer: **Less leaf faces the hot sun, so it loses less water.**
 
-## 17. Most Australian schools teach 7 continents and 5 oceans, but some models count differently (for example, 6 continents, or "Oceania" instead of "Australia").
+## 18. Most Australian schools teach 7 continents and 5 oceans, but some models count differently (for example, 6 continents, or "Oceania" instead of "Australia").
 
 - Practice question in lesson "Continents and oceans": "How many continents are there?" Answer: **7**
 
-## 18. Average temperatures are NASA fact-sheet values (Mercury 167, Venus 464, Earth 15, Mars −65 °C), rounded. Check they match the source you prefer.
+## 19. Average temperatures are NASA fact-sheet values (Mercury 167, Venus 464, Earth 15, Mars −65 °C), rounded. Check they match the source you prefer.
 
 - Lesson "Using data: is closer always hotter?": "(whole lesson)" Answer: ****
 
-## 19. The "can't walk backwards" reason for the Coat of Arms animals is a popular explanation, not an official one. Worded as "people say".
+## 20. The "can't walk backwards" reason for the Coat of Arms animals is a popular explanation, not an official one. Worded as "people say".
 
 - Lesson "Australia's national symbols": "(whole lesson)" Answer: ****
 
-## 20. "More than 60,000 years" and "more than 250 languages" follow common Australian government and AIATSIS wording; some sources say 65,000 years. Check you are happy with this wording.
+## 21. "More than 60,000 years" and "more than 250 languages" follow common Australian government and AIATSIS wording; some sources say 65,000 years. Check you are happy with this wording.
 
 - Lesson "First Nations Australians and Country": "(whole lesson)" Answer: ****
 
-## 21. 1902: the Commonwealth Franchise Act gave most women the federal vote but excluded most Aboriginal people. Worded "most women". Check you are happy with this simplification.
+## 22. 1902: the Commonwealth Franchise Act gave most women the federal vote but excluded most Aboriginal people. Worded "most women". Check you are happy with this simplification.
 
 - Lesson "Voting and democracy in Australia": "(whole lesson)" Answer: ****
 
-## 22. 753 BC is the traditional (legendary) founding date of Rome; the Colosseum was finished around AD 80. Both worded with "legend" and "around".
+## 23. 753 BC is the traditional (legendary) founding date of Rome; the Colosseum was finished around AD 80. Both worded with "legend" and "around".
 
 - Lesson "Ancient Rome": "(whole lesson)" Answer: ****
 
-## 23. Venera 13 (1982) is recorded as lasting about 127 minutes on the surface; Venera 7 (1970) sent data for about 23 minutes. Check the figures if you use them elsewhere.
+## 24. Venera 13 (1982) is recorded as lasting about 127 minutes on the surface; Venera 7 (1970) sent data for about 23 minutes. Check the figures if you use them elsewhere.
 
 - Lesson "Organising data in tables": "(whole lesson)" Answer: ****
 
-## 24. "Millions of Australian homes have solar panels" follows Clean Energy Regulator / Australian Energy Council figures (over 3 million rooftop systems by the mid-2020s). Check you are happy with "millions".
+## 25. "Millions of Australian homes have solar panels" follows Clean Energy Regulator / Australian Energy Council figures (over 3 million rooftop systems by the mid-2020s). Check you are happy with "millions".
 
 - Lesson "Energy from the Sun": "(whole lesson)" Answer: ****
 
-## 25. Platypus length: Australian Museum gives roughly 40 to 50 cm including the tail (males larger). Check you are happy with this range.
+## 26. Platypus length: Australian Museum gives roughly 40 to 50 cm including the tail (males larger). Check you are happy with this range.
 
 - Lesson "Reading a fact file": "(whole lesson)" Answer: ****
 
-## 26. "About 18 of the original crew made it back" follows the usual count of survivors on the Victoria in 1522; sources differ slightly. Worded "about".
+## 27. "About 18 of the original crew made it back" follows the usual count of survivors on the Victoria in 1522; sources differ slightly. Worded "about".
 
 - Lesson "Sailing around the world": "(whole lesson)" Answer: ****
 
-## 27. "More than a quarter of Australians were born overseas" follows ABS figures (about 30% in recent years). Check the latest ABS release.
+## 28. "More than a quarter of Australians were born overseas" follows ABS figures (about 30% in recent years). Check the latest ABS release.
 
 - Lesson "Coming to Australia": "(whole lesson)" Answer: ****
 
-## 28. Trading partners and main exports follow DFAT trade statistics (China is the largest two-way partner). These can change; check the latest DFAT "Trade and investment at a glance".
+## 29. Trading partners and main exports follow DFAT trade statistics (China is the largest two-way partner). These can change; check the latest DFAT "Trade and investment at a glance".
 
 - Lesson "Australia trades with the world": "(whole lesson)" Answer: ****
 
-## 29. The Terracotta Army was found in 1974 near Xi'an; "thousands" follows common estimates (about 8,000 figures). Check you are happy with the wording.
+## 30. The Terracotta Army was found in 1974 near Xi'an; "thousands" follows common estimates (about 8,000 figures). Check you are happy with the wording.
 
 - Lesson "Ancient China": "(whole lesson)" Answer: ****
 
-## 30. Curriculum year placement
+## 31. Europa's ocean is very strongly supported by evidence (Galileo magnetometer data) but has not been seen directly. Wording says "strong evidence". Check you are happy.
+
+- Lesson "An ocean under the ice": "(whole lesson)" Answer: ****
+
+## 32. Harmony Week is held in March (around 21 March). NAIDOC Week is usually the first full week of July. Check you are happy with the month-level wording.
+
+- Lesson "Celebrations and commemorations": "(whole lesson)" Answer: ****
+
+## 33. Huygens descent lasted about 2 h 28 min (ESA). The lesson says "over two hours".
+
+- Lesson "Air resistance and parachutes": "(whole lesson)" Answer: ****
+
+## 34. Titan dune facts (heights around 100 m, grains of organic/hydrocarbon material) are from NASA/Cassini summaries. Check you are happy with "about 100 metres".
+
+- Lesson "Information reports": "(whole lesson)" Answer: ****
+
+## 35. Huygens transmitted from Titan's surface for about 72 minutes before Cassini moved out of range (ESA). Pebbles "probably water ice" is the mission scientists' interpretation.
+
+- Lesson "Judging how reliable a source is": "(whole lesson)" Answer: ****
+
+## 36. Indus Valley dates vary by source (mature phase about 2600–1900 BCE). "About 4,500 years ago" is a rounded figure.
+
+- Lesson "Ancient India": "(whole lesson)" Answer: ****
+
+## 37. Curriculum year placement
 
 Each lesson names the Australian Curriculum v9 strand it teaches, but the exact year placement of each topic was written from the author's knowledge, not checked line by line against the official v9 content descriptions. Please glance down the table below and flag any topic that looks like it belongs in a different year.
 
@@ -347,6 +379,86 @@ Each lesson names the Australian Curriculum v9 strand it teaches, but the exact 
 | 5 | Adverbial phrases (English); Coming to Australia (HASS); Converting mass and capacity (Maths) |
 | 6 | Formal and informal language (English); Australia trades with the world (HASS); Problems with mass and capacity (Maths) |
 | 7 | Commonly confused words (English); Ancient China (HASS); Ratios (Maths) |
+
+### ⛲ Geyser Field
+
+| Year | Lessons |
+|---|---|
+| 3 | What living things need (Science); Celebrations and commemorations (HASS); Number patterns (Maths) |
+| 4 | Weathering and erosion (Science); Using resources sustainably (HASS); Multiplying by 10 and 100 (Maths) |
+| 5 | Gases are matter too (Science); How people use land (HASS); Finding the missing number (Maths) |
+| 6 | Life in extreme places (Science); Rights and responsibilities (HASS); Order of operations (Maths) |
+| 7 | Separating mixtures (Science); Ancient Greece (HASS); Solving simple equations (Maths) |
+
+### 🏎️ Crack Canyon Drive
+
+| Year | Lessons |
+|---|---|
+| 3 | Four kinds of sentences (English); Fractions on a number line (Maths) |
+| 4 | Adverbs (English); Mixed numbers (Maths) |
+| 5 | Relative clauses (English); Adding fractions with the same denominator (Maths) |
+| 6 | Semicolons and colons (English); Adding fractions with related denominators (Maths) |
+| 7 | Cohesion: holding a text together (English); Dividing by a fraction (Maths) |
+
+### 🚀 Jet Sled Run
+
+| Year | Lessons |
+|---|---|
+| 3 | Reading a letter (English); What is the internet? (Digital Tech); Days, weeks and months (Maths) |
+| 4 | Following dialogue (English); Keeping personal information private (Digital Tech); Converting units of time (Maths) |
+| 5 | Text features: bold words and glossaries (English); What is artificial intelligence? (Digital Tech); Mental strategies for multiplying (Maths) |
+| 6 | First person and third person (English); Lists in programs (Digital Tech); Map scales (Maths) |
+| 7 | Imagery and sensory language (English); Tracing code (Digital Tech); Prime factors and index form (Maths) |
+
+### 🧊 Ice Ridge Climb
+
+| Year | Lessons |
+|---|---|
+| 3 | Jupiter: the giant planet (Science); Adding 9, 19 and 29 (Maths) |
+| 4 | Moons of the planets (Science); Rounding to estimate (Maths) |
+| 5 | An ocean under the ice (Science); Dividing bigger numbers (Maths) |
+| 6 | Storms on Earth and Jupiter (Science); Temperatures below zero (Maths) |
+| 7 | Magnetic fields (Science); Mode and range (Maths) |
+
+### 🚁 Dragonfly Flight
+
+| Year | Lessons |
+|---|---|
+| 3 | Saturn and its rings (Science); Patterns in data (Digital Tech); Choosing cm, m or km (Maths) |
+| 4 | Titan: a moon with weather (Science); Using other people's work (Digital Tech); Perimeter of rectangles (Maths) |
+| 5 | Air resistance and parachutes (Science); Storing data: bytes and beyond (Digital Tech); Finding a missing side (Maths) |
+| 6 | How space probes work (Science); Designing user interfaces (Digital Tech); Converting lengths with decimals (Maths) |
+| 7 | Density: will it float? (Science); Choosing the right graph (Digital Tech); Area of parallelograms and triangles (Maths) |
+
+### 🌊 Methane Lake Zipline
+
+| Year | Lessons |
+|---|---|
+| 3 | Habitats (Science); Litres and millilitres (Maths) |
+| 4 | Pollination (Science); Converting litres and millilitres (Maths) |
+| 5 | What speeds up evaporation? (Science); Volume by counting cubes (Maths) |
+| 6 | Generating electricity (Science); Volume and capacity: cm³ and mL (Maths) |
+| 7 | Human impacts: invasive species (Science); The unitary method (Maths) |
+
+### 🏜️ Dune Buggy Run
+
+| Year | Lessons |
+|---|---|
+| 3 | Capital letters (English); The equator and hemispheres (HASS); Tally marks (Maths) |
+| 4 | Antonyms (English); Rivers: the Murray–Darling (HASS); Reading data tables (Maths) |
+| 5 | Idioms (English); Bushfires and caring for Country (HASS); Expected results in chance experiments (Maths) |
+| 6 | Subordinating conjunctions (English); Australia and the world (HASS); Experimental chance (Maths) |
+| 7 | Parenthesis: brackets, dashes and commas (English); Ancient India (HASS); Probability as a fraction (Maths) |
+
+### 🛰️ Huygens Trail
+
+| Year | Lessons |
+|---|---|
+| 3 | Characters and setting (English); Expanding numbers (Maths) |
+| 4 | Information reports (English); Ordering big numbers (Maths) |
+| 5 | Reading a timeline (English); Tenths, hundredths and thousandths (Maths) |
+| 6 | Narrative structure (English); Rounding decimals (Maths) |
+| 7 | Judging how reliable a source is (English); Dividing decimals (Maths) |
 
 
 ## How to report a problem while playing

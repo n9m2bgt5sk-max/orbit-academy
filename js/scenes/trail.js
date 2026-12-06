@@ -163,9 +163,9 @@ function ledge(h, side = '#8f3f25', top = '#b5583a') {   // a flat-topped rock l
   g.add(mesh(new THREE.CylinderGeometry(1.75, 1.75, 0.12, 8), M(top, { flat: true }), 0, h + 0.02, 0));
   return g;
 }
-function rockTower(h) {   // a tall rock spire with a round landing pad on top
+function rockTower(h, col = '#a9512f') {   // a tall rock (or ice) spire with a round landing pad on top
   const g = new THREE.Group();
-  g.add(mesh(new THREE.CylinderGeometry(1.4, 2.4, h, 7), M('#a9512f', { flat: true }), 0, h / 2, 0));
+  g.add(mesh(new THREE.CylinderGeometry(1.4, 2.4, h, 7), M(col, { flat: true }), 0, h / 2, 0));
   g.add(mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.15, 20), M('#e8ecff'), 0, h + 0.05, 0));
   const H = mesh(new THREE.TorusGeometry(0.9, 0.06, 6, 24), M('#ff7a2e'), 0, h + 0.14, 0); H.rotation.x = Math.PI / 2; g.add(H);
   return g;
@@ -194,6 +194,29 @@ export function helicopter() {   // a little sit-on Mars helicopter: skids, a se
 }
 
 // ---- props for the worlds beyond Mars (all original, built from simple shapes) ----
+export function jetSled() {   // a little sit-on jet sled for airless moons: a sled body, a seat and two glowing thrusters (no rotors: there is no air to push on)
+  const g = new THREE.Group();   // origin = bottom of the skids
+  [-0.45, 0.45].forEach(x => { const sk = mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.5, 6), M('#4f5677'), x, 0.05, 0); sk.rotation.x = Math.PI / 2; g.add(sk);
+    g.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.3, 5), M('#4f5677'), x, 0.2, 0.4), mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.3, 5), M('#4f5677'), x, 0.2, -0.4)); });
+  g.add(mesh(new THREE.BoxGeometry(1.0, 0.28, 1.2), M('#5ec8ff'), 0, 0.45, 0));
+  g.add(mesh(new THREE.BoxGeometry(0.6, 0.1, 0.55), M('#ff7a2e'), 0, 0.62, -0.05));   // seat
+  const nose = mesh(new THREE.SphereGeometry(0.42, 14, 10), M('#e8ecff'), 0, 0.5, 0.62); nose.scale.set(1.1, 0.6, 0.8); g.add(nose);
+  const flames = [];
+  [-0.38, 0.38].forEach(x => { g.add(mesh(new THREE.CylinderGeometry(0.17, 0.2, 0.55, 12), M('#8a90a8', { metal: 0.4 }), x, 0.5, -0.75).rotateX(Math.PI / 2));
+    const f = mesh(new THREE.ConeGeometry(0.15, 0.6, 10), M('#7fe0ff', { e: 0x3aa0ff, unique: true, op: 0.85 }), x, 0.5, -1.15); f.rotation.x = -Math.PI / 2; g.add(f); flames.push(f); });
+  // the scenes spin "rotors"; on the sled they just flicker the thruster flames
+  const flick = k => { let a = 0; return { rotation: { get y() { return a; }, set y(v) { a = v; flames.forEach(f => f.scale.setScalar(0.8 + 0.3 * Math.abs(Math.sin(v * 0.7 + k)))); } } }; };
+  g.userData.rotor = flick(0); g.userData.rotor2 = flick(1.3); return g;
+}
+function geyserVent(anim) {   // an icy vent in the ground that puffs a little plume of water vapour
+  const g = new THREE.Group();
+  const mound = mesh(new THREE.CylinderGeometry(0.5, 1.3, 0.5, 12), M('#dbe6f2', { flat: true }), 0, 0.25, 0); g.add(mound);
+  const hole = mesh(new THREE.CircleGeometry(0.35, 14), M('#4a6a8a'), 0, 0.51, 0); hole.rotation.x = -Math.PI / 2; g.add(hole);
+  const puffs = []; for (let k = 0; k < 5; k++) { const p = glowSprite(0xeaf6ff, 1.4); p.material.opacity = 0.5; g.add(p); puffs.push(p); }
+  const ph = Math.random() * 6; anim.push(t => { puffs.forEach((p, k) => { const u = ((t * 0.6 + ph + k / 5) % 1); p.position.set(Math.sin(k * 2) * 0.15, 0.7 + u * 3.2, 0); p.scale.setScalar(0.8 + u * 1.8); p.material.opacity = 0.55 * (1 - u); }); });
+  return g;
+}
+
 function floatPad() {   // a floating landing pad held up by two balloons, for the cloud tops of Venus
   const g = new THREE.Group();   // origin = top of the deck
   g.add(mesh(new THREE.CylinderGeometry(1.7, 1.2, 0.5, 20), M('#d9dde8'), 0, -0.25, 0));
@@ -297,7 +320,7 @@ const TEMPLATE = {
 };
 const ZW = {};   // zone id -> { w: world id, z: zone config }
 for (const [w, WC] of Object.entries(WORLDS)) for (const z of WC.zones) { ZW[z.id] = { w, z }; THEMES[z.id] = { ...TEMPLATE[z.mode](), label: i => `${z.e} ${i + 1}`, world: w }; }
-const LABEL_H = { flag: 3.1, lander: 3.4, panel: 2.8, pylon: 3.2, ledge: 2.2, floatpad: 2.4 };
+const LABEL_H = { flag: 3.1, lander: 3.4, panel: 2.8, pylon: 3.2, ledge: 2.2, floatpad: 2.4, geyser: 2.0 };
 const VEHICLE = { rover: () => marsRover(), buggy: () => moonBuggy(), quad: () => quadBike() };
 
 export function trailScene(p, theme, cb) {
@@ -379,7 +402,7 @@ export function trailScene(p, theme, cb) {
     }
     anim.push(...worldExtras(scene, E, ZC.extras || E.extras, { keepX: 10 }));
     if (ZC.vehicle) { vehicle = VEHICLE[ZC.vehicle](); scene.add(vehicle); }
-    if (ZC.mode === 'fly') { heli = helicopter(); scene.add(heli); }
+    if (ZC.mode === 'fly') { heli = ZC.craft === 'jet' ? jetSled() : helicopter(); scene.add(heli); }
   } else if (MARS) {
     // Mars: butterscotch sky, red dusty ground, Phobos overhead. The ice drill is on the white polar cap.
     const ICE = theme === 'icedrill';
@@ -454,6 +477,8 @@ export function trailScene(p, theme, cb) {
       else if (k === 'lander') { obj = lander(['#d9a520', '#c9cfe8', '#ff7a2e'][i % 3]); obj.position.set(pos.x + 2.0, 0, pos.z - 0.4); }
       else if (k === 'panel') { obj = solarPanel(); obj.position.set(pos.x + 2.2, 0, pos.z); }
       else if (k === 'pylon') { obj = pylon(pos.y); obj.position.copy(pos); }
+      else if (k === 'tower') { obj = rockTower(pos.y - 0.55, E.G.rim); obj.position.set(pos.x, 0, pos.z); }
+      else if (k === 'geyser') { obj = geyserVent(anim); obj.position.set(pos.x + 2.0, 0, pos.z - 0.3); }
       else { obj = rockSample(); obj.position.set(pos.x + 1.8, 0, pos.z); }
     }
     else if (theme === 'rainforest') {
@@ -465,7 +490,7 @@ export function trailScene(p, theme, cb) {
     const ring = mesh(new THREE.TorusGeometry(1.1, 0.08, 8, 32), M('#fff4a0', { e: 0xffd000, unique: true, op: 0.9 }), pos.x, pos.y + 0.2, pos.z); ring.rotation.x = Math.PI / 2; scene.add(ring);
     const glow = glowSprite(0xfff4c2, 2.6); glow.position.set(pos.x, pos.y + 1.4, pos.z); scene.add(glow);
     obj.userData.idx = i; obj.userData.pos = pos; obj.userData.ring = ring; obj.userData.glow = glow; obj.userData.done = false;
-    obj.userData.label = addLabel(obj, T.label(i), { rainforest: 3.2, outback: 3.1, apollo: 3.1, farside: 4.6, buggy: 3.4, crater: 1.6, rover: 2.6, olympus: 2.2, glide: 2.4, icedrill: 3.6 }[theme] || (WZ && LABEL_H[ZC.prop]) || 2.6);
+    obj.userData.label = addLabel(obj, T.label(i), { rainforest: 3.2, outback: 3.1, apollo: 3.1, farside: 4.6, buggy: 3.4, crater: 1.6, rover: 2.6, olympus: 2.2, glide: 2.4, icedrill: 3.6 }[theme] || (WZ && (ZC.prop === 'tower' ? pos.y + 1.6 : LABEL_H[ZC.prop])) || 2.6);
     stops.push(obj);
     // safety net: every stop must be reachable, so the walking area always widens to include it with room to spare
     if (T.bounds) { const B = T.bounds; B[0] = Math.min(B[0], pos.x - 3); B[1] = Math.max(B[1], pos.x + 3); B[2] = Math.min(B[2], pos.z - 3); B[3] = Math.max(B[3], pos.z + 3); }
@@ -500,7 +525,8 @@ export function trailScene(p, theme, cb) {
 
   const av = buildAvatar(p.look); av.position.copy(T.start); scene.add(av);
   const sh = blobShadow(0.8); scene.add(sh); sh.visible = !ZIP && !FLY;
-  if (WZ && FLY) { const st = floatPad(); st.position.set(T.start.x, T.start.y - 0.55, T.start.z); scene.add(st); }
+  if (WZ && FLY && ZC.prop === 'tower') { const st = rockTower(T.start.y - 0.55, E.G.rim); st.position.set(T.start.x, 0, T.start.z); scene.add(st); }
+  else if (WZ && FLY) { const st = floatPad(); st.position.set(T.start.x, T.start.y - 0.55, T.start.z); scene.add(st); }
   if (WZ && ZIP) { const st = pylon(T.start.y); st.position.copy(T.start); scene.add(st); }
   if (theme === 'glide') { const st = rockTower(T.start.y - 0.55); st.position.set(T.start.x, 0, T.start.z); scene.add(st); }
   const trolley = new THREE.Group(); trolley.add(mesh(new THREE.BoxGeometry(0.35, 0.25, 0.5), M('#ffc22e'))); trolley.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.9, 6), M('#20243a'), 0, -0.5, 0));
