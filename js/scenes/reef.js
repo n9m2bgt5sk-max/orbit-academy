@@ -1,7 +1,7 @@
 // Reef Dive mini-game: swim (tap where to go) between giant clams on a coral reef. Each clam holds a question.
-import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, pick, glowSprite, walkStick, guideArrow, angDiff } from '../engine.js';
+import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, pick, glowSprite, walkStick, guideArrow, angDiff, COSY } from '../engine.js';
 import { buildAvatar, animate, wave } from '../avatar.js';
-import { buildSprocket } from '../models.js';
+import { buildSprocket, speckles, grassBlades, shell, starfish } from '../models.js';
 import { sfx } from '../ui.js';
 
 const CORAL = ['#ff7ab6', '#ff9a5a', '#ffc22e', '#8a4dff', '#ff5a6e', '#5ef0c0', '#ff8fd0'];
@@ -51,6 +51,12 @@ export function reefScene(p, cb) {
   for (let i = 0; i < fp.count; i++) fp.setZ(i, Math.sin(fp.getX(i) * 0.25) * 0.35 + Math.cos(fp.getY(i) * 0.3) * 0.35);
   floorGeo.computeVertexNormals();
   const floor = mesh(floorGeo, M('#f0d9a2', { r: 0.95 })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
+  if (COSY) {   // cosy reef floor: sand ripples speckled, swaying sea grass, shells and starfish
+    const hy = (x, z) => Math.sin(x * 0.25) * 0.35 + Math.cos(-z * 0.3) * 0.35;
+    scene.add(speckles(900, () => { const a = Math.random() * 6.28, r = Math.sqrt(Math.random()) * 30; return [Math.cos(a) * r, Math.sin(a) * r]; }, '#e0c58a', 0.14, hy));
+    scene.add(grassBlades(1500, 30, (x, z) => Math.hypot(x, z) > 4, ['#2fa86a', '#3fbf7a', '#279060'], (x, z) => hy(x, z) - 0.05, 1.6));
+    for (let i = 0; i < 30; i++) { const a = Math.random() * 6.28, r = 3 + Math.random() * 25, x = Math.cos(a) * r, z = Math.sin(a) * r; const sh = i % 3 ? shell(i) : starfish(); sh.position.set(x, hy(x, z) + 0.02, z); sh.scale.setScalar(2); sh.rotation.y = i; scene.add(sh); }
+  }
   // light shafts
   for (let i = 0; i < 7; i++) { const c = mesh(new THREE.CylinderGeometry(0.6, 2.2, 22, 12, 1, true), new THREE.MeshBasicMaterial({ color: 0xbff6ff, transparent: true, opacity: 0.06, depthWrite: false, side: THREE.DoubleSide }), -18 + i * 6, 9, -6 + (i % 3) * 6); c.rotation.z = 0.25; scene.add(c); }
   // coral garden
@@ -75,7 +81,7 @@ export function reefScene(p, cb) {
   const sh = blobShadow(0.9); scene.add(sh);
   const bot = buildSprocket(); scene.add(bot);
   const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 300);
-  const camOff = new THREE.Vector3(0, 7, 9.5);
+  const camOff = COSY ? new THREE.Vector3(0, 9, 8.5) : new THREE.Vector3(0, 7, 9.5);
   camera.position.copy(av.position).add(camOff);
   let target = null, pending = null, current = 0, locked = false; const tmp = new THREE.Vector3();
   const marker = mesh(new THREE.TorusGeometry(0.5, 0.07, 8, 24), M('#ffffff', { op: 0.8, unique: true }), 0, 0.2, 0); marker.rotation.x = Math.PI / 2; marker.visible = false; scene.add(marker);

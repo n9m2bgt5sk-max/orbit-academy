@@ -1,7 +1,7 @@
 // Orbit Academy service worker: downloads the whole game so it works offline.
 // When a new version is published, the browser notices this file changed, downloads the new files
 // in the background, and the next launch uses them.
-const VERSION = 'oa-8aa8dc46ab54';
+const VERSION = 'oa-5a7e8a991776';
 const FILES = [
  "./",
  "./index.html",

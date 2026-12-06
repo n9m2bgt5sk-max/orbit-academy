@@ -1,7 +1,7 @@
 // Earth Hangar hub: tap to walk. Zone portals with beacons, Hangar shop, launch pad, Discovery Dome, Results board.
 import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, pick, gradientSky, glowSprite, walkStick, actionButton, guideArrow, starField, COSY } from '../engine.js';
 import { buildAvatar, animate, wave } from '../avatar.js';
-import { buildRocket, buildSprocket, beacon, tree, rock, buildEarth, spikyBush, grassBlades, dirtPatch, cosyPalm, driftwood, rockPool, shell, crab } from '../models.js';
+import { buildRocket, buildSprocket, beacon, tree, rock, buildEarth, spikyBush, grassBlades, dirtPatch, cosyPalm, driftwood, rockPool, shell, crab, speckles } from '../models.js';
 
 export function hubScene(p, cb) {
   const scene = new THREE.Scene(); const moon = cb.world === 'moon'; const W = moon ? 'moon' : 'earth';
@@ -25,6 +25,11 @@ export function hubScene(p, cb) {
     for (const [x, z, r] of [[-16, -8, 3.6], [15, -10, 3], [-7, 15, 2.6], [17, 9, 2.4], [5, 17, 1.8], [-18, 4, 1.6], [-10, -14, 2]]) {
       const rim = mesh(new THREE.TorusGeometry(r, r * 0.22, 10, 32), M('#8e919e', { r: 1 }), x, 0.05, z); rim.rotation.x = Math.PI / 2; rim.scale.z = 0.6; scene.add(rim);
       const floor = mesh(new THREE.CircleGeometry(r, 28), M('#7a7d89', { r: 1 }), x, 0.02, z); floor.rotation.x = -Math.PI / 2; scene.add(floor);
+    }
+    if (COSY) {   // dusty speckles and pebbles around Moon Base
+      scene.add(speckles(1200, () => { const a = Math.random() * 6.28, r = Math.sqrt(Math.random()) * 24; return [Math.cos(a) * r, Math.sin(a) * r]; }, '#8d909c', 0.15));
+      scene.add(speckles(400, () => { const a = Math.random() * 6.28, r = Math.sqrt(Math.random()) * 24; return [Math.cos(a) * r, Math.sin(a) * r]; }, '#c3c6d0', 0.11));
+      for (let i = 0; i < 60; i++) { const a = Math.random() * 6.28, r = 3 + Math.random() * 20; const pb = rock(0.08 + Math.random() * 0.14, ['#8e919e', '#7d808c', '#b4b7c2'][i % 3]); pb.position.set(Math.cos(a) * r, 0.18, Math.sin(a) * r); scene.add(pb); }
     }
     earth = buildEarth(9); earth.position.set(-45, 42, -110); scene.add(earth);
   }

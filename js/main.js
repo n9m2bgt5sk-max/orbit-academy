@@ -14,7 +14,7 @@ import { dealZone, similar, renderQuestion, trainingBay, fieldGuide, openLesson,
 import { skySVG, moon as moonNow, moonPhase, planets, distanceKm } from './sky.js';
 import { PAINTS, TRAILS } from './models.js';
 
-const VERSION = 'Build 3 Moon (6 Dec)';
+const VERSION = 'Build 3.1 Cosy (6 Dec)';
 const fmt = n => n.toLocaleString('en-AU');
 const P = () => store.profile();
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -490,7 +490,7 @@ function settings() {
     <div class="list">
       <div class="li"><div class="t"><b>Change my explorer</b><span>Species, colours, outfits and name</span></div><button class="btn small" id="edit">Open</button></div>
       <div class="li"><div class="t"><b>Year level and language</b><span>Year ${p.year} · ${LANGS[p.lang]}</span></div><button class="btn small" id="year">Change</button></div>
-      <div class="li"><div class="t"><b>Art style (trial)</b><span>${STYLE === 'soft' ? 'Soft: chunky shapes, matte colours and sun shadows' : 'Classic: smooth and shiny'}</span></div><button class="btn small ghost" id="art">Try ${STYLE === 'soft' ? 'Classic' : 'Soft'}</button></div>
+      <div class="li"><div class="t"><b>Art style</b><span>${STYLE === 'classic' ? 'Classic: smooth and shiny' : 'Cosy: flat cartoon colours'}</span></div><button class="btn small ghost" id="art">Use ${STYLE === 'classic' ? 'Cosy' : 'Classic'}</button></div>
       <div class="li"><div class="t"><b>Sound effects</b><span>${p.settings.sound !== false ? 'On' : 'Off'}</span></div><button class="btn small ghost" id="snd">${p.settings.sound !== false ? 'Turn off' : 'Turn on'}</button></div>
       <div class="li"><div class="t"><b>Read-aloud speed</b><span>${p.settings.voiceRate < 1 ? 'Slower' : 'Normal'}</span></div><button class="btn small ghost" id="rate">${p.settings.voiceRate < 1 ? 'Normal' : 'Slower'}</button><button class="btn small ghost" id="test">🔊 Test</button></div>
       <div class="li"><div class="t"><b>Switch explorer</b><span>Go back to the profile cards</span></div><button class="btn small" id="sw">Switch</button></div>
@@ -500,7 +500,7 @@ function settings() {
     </div><p class="muted" style="font-size:14px">${VERSION}. Tip for grown-ups: in iPad Settings → Accessibility → Spoken Content → Voices, download an enhanced English (Australia) voice and the voice for ${LANGS[p.lang]} for better read-aloud.</p></div></div>`);
   $('#x').onclick = () => modal(null);
   $('#edit').onclick = () => creatorScreen(p);
-  $('#art').onclick = () => { localStorage.setItem('oa-style', STYLE === 'soft' ? 'classic' : 'soft'); location.reload(); };
+  $('#art').onclick = () => { localStorage.setItem('oa-style', STYLE === 'classic' ? 'cosy' : 'classic'); location.reload(); };
   $('#year').onclick = () => setupScreen(p, false);
   $('#snd').onclick = () => { p.settings.sound = p.settings.sound === false; store.save(); applySettings(p); settings(); };
   $('#rate').onclick = () => { p.settings.voiceRate = p.settings.voiceRate < 1 ? 1 : 0.8; store.save(); settings(); };

@@ -7,7 +7,7 @@ export const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, power
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 // Art style. 'soft' = chunky flat-shaded shapes, matte pastel colours, soft sun shadows (a cosy hand-made toy look).
-export const STYLE = new URLSearchParams(location.search).get('style') || localStorage.getItem('oa-style') || 'classic';
+export const STYLE = new URLSearchParams(location.search).get('style') || ({ soft: 'cosy' }[localStorage.getItem('oa-style')] ?? localStorage.getItem('oa-style')) || 'cosy';   // the old 'soft' trial now means cosy
 const SOFT = STYLE === 'soft';
 // 'cosy' = flat cartoon colours with a single soft shade band, no hard shadows, only round blob shadows on the ground.
 export const COSY = STYLE === 'cosy';

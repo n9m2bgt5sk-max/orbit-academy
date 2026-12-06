@@ -126,22 +126,22 @@ export function logPile() {
   return g;
 }
 // Thousands of grass blades in one draw call. inside(x,z) says where grass may grow.
-export function grassBlades(n, R, inside, cols = ['#3d9a37', '#4caf45', '#2f8a33']) {
+export function grassBlades(n, R, inside, cols = ['#3d9a37', '#4caf45', '#2f8a33'], hy = () => 0.1, tall = 1) {
   const g = new THREE.Group(); const geo = new THREE.ConeGeometry(0.07, 0.55, 3); geo.translate(0, 0.27, 0);
   cols.forEach((c, ci) => {
     const im = new THREE.InstancedMesh(geo, M(c), Math.ceil(n / cols.length)); const o = new THREE.Object3D(); let k = 0;
     for (let tries = 0; tries < n * 4 && k < im.count; tries++) {
       const a = rnd() * 6.283, r = Math.sqrt(rnd()) * R, x = Math.cos(a) * r, z = Math.sin(a) * r; if (!inside(x, z)) continue;
-      o.position.set(x, 0.1, z); o.rotation.set((rnd() - 0.5) * 0.4, rnd() * 3, (rnd() - 0.5) * 0.4); o.scale.set(1, 0.6 + rnd() * 0.9, 1); o.updateMatrix(); im.setMatrixAt(k++, o.matrix);
+      o.position.set(x, hy(x, z), z); o.rotation.set((rnd() - 0.5) * 0.4, rnd() * 3, (rnd() - 0.5) * 0.4); o.scale.set(1, (0.6 + rnd() * 0.9) * tall, 1); o.updateMatrix(); im.setMatrixAt(k++, o.matrix);
     }
     im.count = k; g.add(im);
   });
   return g;
 }
 // A flat dirt clearing with a wobbly edge and darker speckles.
-export function speckles(n, place, col, size = 0.12) {
+export function speckles(n, place, col, size = 0.12, hy = () => 0) {
   const im = new THREE.InstancedMesh(new THREE.CircleGeometry(size, 7), M(col), n); const o = new THREE.Object3D();
-  for (let i = 0; i < n; i++) { const [x, z] = place(); o.position.set(x, 0.02, z); o.rotation.set(-Math.PI / 2, 0, rnd() * 3); o.scale.set(0.8 + rnd() * 0.7, 0.45 + rnd() * 0.25, 1); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }
+  for (let i = 0; i < n; i++) { const [x, z] = place(); o.position.set(x, hy(x, z) + 0.03, z); o.rotation.set(-Math.PI / 2, 0, rnd() * 3); o.scale.set(0.8 + rnd() * 0.7, 0.45 + rnd() * 0.25, 1); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }
   return im;
 }
 export function dirtPatch(R, col = '#ad7a44', speck = '#9c6b3b') {
@@ -194,5 +194,27 @@ export function crab() {
     const claw = mesh(new THREE.SphereGeometry(0.09, 8, 6), red, 0.33 * s, 0.2, 0.16); claw.scale.set(1, 0.7, 1.2); g.add(claw);
     for (let k = 0; k < 3; k++) { const l = mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.22, 4), red, 0.28 * s, 0.1, -0.12 + k * 0.1); l.rotation.z = 0.9 * s; g.add(l); }
   });
+  return g;
+}
+export function starfish(col = '#ff7a4d') {
+  const g = new THREE.Group(); g.add(mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.05, 10), M(col), 0, 0.03, 0));
+  for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; const arm = mesh(new THREE.ConeGeometry(0.06, 0.22, 5), M(col), Math.cos(a) * 0.12, 0.03, Math.sin(a) * 0.12); arm.rotation.set(0, -a, -Math.PI / 2); g.add(arm); }
+  return g;
+}
+// small flower: stem and a flat five-petal head
+export function flower(col = '#ff7ab6') {
+  const g = new THREE.Group(); g.add(mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.4, 4), M('#2f8a33'), 0, 0.2, 0));
+  for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; const p = mesh(new THREE.SphereGeometry(0.07, 6, 4), M(col), Math.cos(a) * 0.07, 0.42, Math.sin(a) * 0.07); p.scale.y = 0.4; g.add(p); }
+  g.add(mesh(new THREE.SphereGeometry(0.04, 6, 4), M('#ffd23a'), 0, 0.44, 0)); return g;
+}
+// ground fern: jagged fronds arching up and out from the middle
+export function cosyFern(s = 1) {
+  const g = new THREE.Group(); const n = 7;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2 + rnd() * 0.4, L = (0.9 + rnd() * 0.4) * s; const sh = new THREE.Shape();
+    sh.moveTo(0, 0); for (let k = 1; k <= 7; k++) { const u = k / 7; sh.lineTo(u * L, 0.22 * s * Math.sin(Math.PI * u) + (k % 2 ? 0.08 * s : 0)); } for (let k = 6; k >= 1; k--) { const u = k / 7; sh.lineTo(u * L, -0.22 * s * Math.sin(Math.PI * u) - (k % 2 ? 0.08 * s : 0)); }
+    const f = mesh(new THREE.ShapeGeometry(sh), M(i % 2 ? '#2f8a3a' : '#3c9f45', { side: THREE.DoubleSide })); f.rotation.x = -Math.PI / 2;
+    const tilt = new THREE.Group(); tilt.rotation.z = 0.7 + rnd() * 0.3; tilt.add(f); const piv = new THREE.Group(); piv.rotation.y = a; piv.position.y = 0.05; piv.add(tilt); g.add(piv);
+  }
   return g;
 }

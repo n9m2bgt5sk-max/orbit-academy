@@ -4,7 +4,7 @@
 //  mission    = Mission Control: walk between glowing consoles in the control room
 import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, pick, glowSprite, gradientSky, walkStick, guideArrow, angDiff, starField, COSY } from '../engine.js';
 import { buildAvatar, animate, wave } from '../avatar.js';
-import { buildSprocket, buildRocket, buildEarth, tree, rock, spikyBush, cosyTree, grassBlades, speckles } from '../models.js';
+import { buildSprocket, buildRocket, buildEarth, tree, rock, spikyBush, cosyTree, grassBlades, speckles, flower, cosyFern } from '../models.js';
 import { sfx } from '../ui.js';
 
 const R = (a, b) => a + Math.random() * (b - a);
@@ -201,7 +201,13 @@ export function trailScene(p, theme, cb) {
     lights(scene, { sky: 0xe8ffe8, ground: 0x1e4a2a, hemi: 1.15, key: 1.4, keyColor: 0xfff4d0, rim: 0.5 });
     const floor = mesh(new THREE.PlaneGeometry(200, 220), M('#3d7a3a', { r: 1 }), 0, 0, -60); floor.rotation.x = -Math.PI / 2; scene.add(floor); ground.push(floor);
     const river = mesh(new THREE.PlaneGeometry(6, 220), M('#4fc3e8', { r: 0.2, e: 0x0a3a4a }), 0, 0.05, -60); river.rotation.x = -Math.PI / 2; scene.add(river);
-    for (let i = 0; i < 80; i++) { const f = fern(); f.position.set(R(-30, 30), 0, R(-150, 20)); if (Math.abs(f.position.x) < 3.5) f.position.x += 7; f.scale.setScalar(R(1, 2)); scene.add(f); }
+    for (let i = 0; i < 80; i++) { const f = COSY ? cosyFern(R(1.2, 1.8)) : fern(); f.position.set(R(-30, 30), 0, R(-150, 20)); if (Math.abs(f.position.x) < 3.5) f.position.x += 7; f.scale.setScalar(R(1, 2)); scene.add(f); }
+    if (COSY) {   // cosy rainforest floor: leaf-litter speckles, dense dark grass, ferny bushes and small flowers
+      scene.add(speckles(1500, () => [R(-30, 30), R(-150, 20)], '#356b33', 0.16));
+      scene.add(grassBlades(3500, 80, (x, z) => Math.abs(x) > 3.6 && Math.abs(x) < 30 && z > -150 && z < 20, ['#2f7a35', '#3a8f3c', '#286b2e'], () => 0, 1.3));
+      for (let i = 0; i < 50; i++) { const b = spikyBush(R(0.7, 1.4), false, ['#2f7a35', '#3a8f3c', '#286b2e']); b.position.set((Math.random() < 0.5 ? -1 : 1) * R(4.5, 30), 0, R(-150, 18)); scene.add(b); }
+      for (let i = 0; i < 70; i++) { const fl = flower(['#ff7ab6', '#ffffff', '#ffc22e', '#ff5a36'][i % 4]); fl.position.set((Math.random() < 0.5 ? -1 : 1) * R(3.8, 22), 0, R(-140, 16)); fl.scale.setScalar(2); scene.add(fl); }
+    }
     for (let i = 0; i < 40; i++) { const t = bigTree(R(8, 13)); t.position.set((Math.random() < 0.5 ? -1 : 1) * R(10, 40), 0, R(-160, 25)); scene.add(t); }
     // waterfall at the far end
     const cliff = mesh(new THREE.BoxGeometry(40, 22, 6), M('#5a6a5a', { flat: true }), 0, 11, -150); scene.add(cliff);
@@ -232,6 +238,11 @@ export function trailScene(p, theme, cb) {
     for (let i = 0; i < 45; i++) { const r = R(0.8, 3.5); const x = (Math.random() < 0.5 ? -1 : 1) * R(theme === 'crater' ? 12 : 6, 45), z = R(-150, 18);
       const rim = mesh(new THREE.TorusGeometry(r, r * 0.22, 8, 28), M('#8e919e', { r: 1 }), x, 0.05, z); rim.rotation.x = Math.PI / 2; rim.scale.z = 0.6; scene.add(rim);
       const fl = mesh(new THREE.CircleGeometry(r, 24), M('#868996', { r: 1 }), x, 0.03, z); fl.rotation.x = -Math.PI / 2; scene.add(fl); }
+    if (COSY) {   // cosy Moon: dusty speckles and lots of small pebbles; no plants on the Moon
+      scene.add(speckles(1800, () => [R(-30, 30), R(-150, 18)], '#8d909c', 0.15));
+      scene.add(speckles(500, () => [R(-30, 30), R(-150, 18)], '#c3c6d0', 0.11));
+      for (let i = 0; i < 90; i++) { const r = rock(R(0.08, 0.22), ['#8e919e', '#7d808c', '#b4b7c2'][i % 3]); r.position.set(R(-30, 30), 0.05, R(-150, 18)); scene.add(r); }
+    }
     for (let i = 0; i < 60; i++) { const r = rock(R(0.2, 0.8), '#8e919e'); r.position.set((Math.random() < 0.5 ? -1 : 1) * R(4, 40), 0.1, R(-150, 18)); scene.add(r); }
     const earth = buildEarth(10); earth.position.set(-40, 45, -150); scene.add(earth); anim.push((t, dt) => { earth.rotation.y += dt * 0.05; });
     if (theme === 'apollo') { // the landing site at the end of the trail: a generic lunar lander and a flag
