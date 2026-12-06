@@ -1,24 +1,36 @@
-// Flight from Earth to the Moon. The Moon, Sun and Earth are placed in their real directions for today.
+// Flight between worlds (Earth, Moon, Mars…). Every body is placed in its real direction for today.
 // Distances are squeezed so the trip takes about a minute and a half; the real distance shows on screen.
 import { THREE, setScene, lights, mesh, M, starField, glowSprite } from '../engine.js';
-import { buildEarth, buildMoon, buildSun, buildRocket, asteroid } from '../models.js';
-import { moon as moonPos, sun as sunPos } from '../sky.js';
+import { buildEarth, buildMoon, buildSun, buildRocket, asteroid, buildMars } from '../models.js';
+import { moon as moonPos, sun as sunPos, planets, AU_KM } from '../sky.js';
+
+// size of each world as the ship leaves or arrives (squeezed, not to scale)
+const BODY = { earth: [buildEarth, 70], moon: [buildMoon, 45], mars: [buildMars, 55] };
+/** where a world is today: ecliptic x, y, z in km, from the Sun (the Moon is Earth plus its real offset) */
+export function worldPos(name, date = new Date()) {
+  const P = planets(date); const E = P.find(p => p.name === 'Earth');
+  if (name === 'earth') return [E.x * AU_KM, E.y * AU_KM, 0];
+  if (name === 'moon') { const m = moonPos(date); return [E.x * AU_KM + m.km * Math.cos(m.lat) * Math.cos(m.lon), E.y * AU_KM + m.km * Math.cos(m.lat) * Math.sin(m.lon), m.km * Math.sin(m.lat)]; }
+  const B = P.find(p => p.name.toLowerCase() === name); return [B.x * AU_KM, B.y * AU_KM, 0];
+}
+export function routeKm(from, to, date = new Date()) { const a = worldPos(from, date), b = worldPos(to, date); return Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); }
 import { sfx } from '../ui.js';
 
 export function flightScene(p, cb) {
-  const now = new Date(); const mp = moonPos(now), sp = sunPos(now);
+  const now = new Date(); const sp = sunPos(now);
+  const TO = cb.to || 'moon', FROM = cb.from || (TO === 'moon' ? 'earth' : 'moon');
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#050a26');
   lights(scene, { sky: 0xcfe0ff, ground: 0x6a5a8a, hemi: 1.1, key: 0.6, rim: 0.7 });
   // ecliptic plane = XZ; longitude measured anticlockwise seen from above
   const fromEcl = (lon, lat = 0) => new THREE.Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon));
-  const HOME = cb.to === 'earth';   // flying home: start at the Moon, head the opposite way to Earth
-  const dir = fromEcl(mp.lon, mp.lat).normalize(); if (HOME) dir.negate();
+  const a = worldPos(FROM, now), b = worldPos(TO, now); const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2]; const routeKm = Math.hypot(dx, dy, dz);
+  const dir = new THREE.Vector3(dx, dz, -dy).normalize();   // ecliptic → scene (same convention as fromEcl)
   const sunDir = fromEcl(sp.lon).normalize();
   const sunLight = new THREE.DirectionalLight(0xfff0d6, 2.2); sunLight.position.copy(sunDir).multiplyScalar(100); scene.add(sunLight);
   const stars = starField(2500, 3000, 1.8); scene.add(stars);
   const D = 1400, START = 120, SECS = 85;
-  const earth = HOME ? buildMoon(45) : buildEarth(70); scene.add(earth);
-  const moonM = HOME ? buildEarth(70) : buildMoon(45); moonM.position.copy(dir).multiplyScalar(D + (HOME ? 105 : 80)); scene.add(moonM);
+  const earth = BODY[FROM][0](BODY[FROM][1]); scene.add(earth);
+  const moonM = BODY[TO][0](BODY[TO][1]); moonM.position.copy(dir).multiplyScalar(D + BODY[TO][1] * 1.6); scene.add(moonM);
   const sun = buildSun(120); sun.position.copy(sunDir).multiplyScalar(2800); scene.add(sun);
   // rail frame
   const up0 = Math.abs(dir.y) > 0.9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
@@ -80,11 +92,11 @@ export function flightScene(p, cb) {
           if (Math.abs(v.s - u.s) < v.r + 3 && Math.hypot(v.x - u.x, v.y - u.y) < v.r + 1.5) { burst(a.position); sfx.boom(); coins++; cb.onCoin && cb.onCoin(coins); scene.remove(a); rocks.splice(k, 1); scene.remove(l); lasers.splice(i, 1); break; } } }
       for (let i = sparks.length - 1; i >= 0; i--) { const m = sparks[i]; m.userData.life -= dt; m.position.addScaledVector(m.userData.v, dt); m.material.opacity = m.userData.life / 0.7; if (m.userData.life <= 0) { scene.remove(m); sparks.splice(i, 1); } }
       if (factI < facts.length && prog > facts[factI].at) { cb.onFact && cb.onFact(facts[factI]); factI++; }
-      cb.onProgress && cb.onProgress(prog, Math.round(mp.km * (1 - prog)));
+      cb.onProgress && cb.onProgress(prog, Math.round(routeKm * (1 - prog)));
       if (!done && s >= D) { done = true; rocks.forEach(a => scene.remove(a)); rocks.length = 0; cb.onArrive && cb.onArrive(coins); }
     },
     setJoy(x, y) { joy.x = x; joy.y = y; }, fire,
-    moonKm: mp.km, sunDirFromRoute: () => { const d = sunDir.dot(dir); return d > 0.5 ? 'ahead' : d < -0.5 ? 'behind you' : (sunDir.dot(right) > 0 ? 'on your right' : 'on your left'); },
+    moonKm: routeKm, routeKm, sunDirFromRoute: () => { const d = sunDir.dot(dir); return d > 0.5 ? 'ahead' : d < -0.5 ? 'behind you' : (sunDir.dot(right) > 0 ? 'on your right' : 'on your left'); },
   };
   setScene(ctl);
   return ctl;

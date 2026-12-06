@@ -4,7 +4,9 @@ import './maths2.js';
 import { POOL, LESSONS, REEF } from './reef.js';
 import './earth2.js';
 import './maths3.js';
+import './maths4.js';
 import './moon.js';
+import './mars.js';
 import './grow3.js';
 import './grow4.js';
 import './grow5.js';
@@ -22,8 +24,12 @@ export const ZONES = {
   apollo: { id: 'apollo', world: 'moon', name: 'Apollo Trail', emoji: '👣', verb: 'Follow the trail', where: 'marker' },
   buggy: { id: 'buggy', world: 'moon', name: 'Moon Buggy Rally', emoji: '🏁', verb: 'Start the rally', where: 'checkpoint' },
   farside: { id: 'farside', world: 'moon', name: 'Far Side Telescope', emoji: '📡', verb: 'Start listening', where: 'dish' },
+  rover: { id: 'rover', world: 'mars', name: 'Rover Drive', emoji: '🚙', verb: 'Start driving', where: 'rock sample' },
+  olympus: { id: 'olympus', world: 'mars', name: 'Olympus Climb', emoji: '🌋', verb: 'Start climbing', where: 'ledge' },
+  glide: { id: 'glide', world: 'mars', name: 'Dust Storm Glide', emoji: '🚁', verb: 'Start flying', where: 'landing pad' },
+  icedrill: { id: 'icedrill', world: 'mars', name: 'Polar Ice Drill', emoji: '🧊', verb: 'Start drilling', where: 'drill site' },
 };
-export const WORLD_ZONES = { earth: ['reef', 'outback', 'rainforest', 'mission'], moon: ['crater', 'apollo', 'buggy', 'farside'] };
+export const WORLD_ZONES = { earth: ['reef', 'outback', 'rainforest', 'mission'], moon: ['crater', 'apollo', 'buggy', 'farside'], mars: ['rover', 'olympus', 'glide', 'icedrill'] };
 const zoneOf = L => L.zone || (L.subj === 'language' ? null : 'reef');
 /** Lessons the Training Bay offers for a zone, for one year level and language. */
 export function zoneLessons(zone, year, lang) {

@@ -129,6 +129,69 @@ function radioDish() {
   g.userData.head = head; return g;
 }
 
+// ---- Mars props (all original, built from simple shapes) ----
+export function marsRover() {   // a six-wheeled science rover the explorer rides on, with a camera mast
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.BoxGeometry(1.5, 0.45, 2.2), M('#f2efe8'), 0, 0.78, 0));
+  g.add(mesh(new THREE.BoxGeometry(1.3, 0.06, 1.0), M('#2b3a66', { e: 0x0a1433 }), 0, 1.03, 0.55));            // solar panel deck
+  g.add(mesh(new THREE.BoxGeometry(0.75, 0.16, 0.6), M('#ff7a2e'), 0, 1.08, -0.3));                         // seat
+  g.add(mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.1, 6), M('#c9cfe8'), 0.55, 1.55, -0.9));                // mast
+  g.add(mesh(new THREE.BoxGeometry(0.4, 0.22, 0.25), M('#f2efe8'), 0.55, 2.15, -0.9));                        // camera head
+  g.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 10), M('#20243a'), 0.45, 2.15, -1.03).rotateX(Math.PI / 2));
+  g.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 10), M('#20243a'), 0.65, 2.15, -1.03).rotateX(Math.PI / 2));
+  const wheels = [];
+  [[-0.85, 0.8], [0.85, 0.8], [-0.85, 0], [0.85, 0], [-0.85, -0.8], [0.85, -0.8]].forEach(([x, z]) => {
+    const w = new THREE.Group(); w.position.set(x, 0.32, z); g.add(w);
+    const tyre = mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.28, 14), M('#5a5f72'), 0, 0, 0); tyre.rotation.z = Math.PI / 2; w.add(tyre);
+    const hub = mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.3, 10), M('#c9cfe8'), 0, 0, 0); hub.rotation.z = Math.PI / 2; w.add(hub);
+    wheels.push(w);
+  });
+  g.userData.wheels = wheels; return g;
+}
+function rockSample() {   // a striped rock with a little science flag beside it
+  const g = new THREE.Group();
+  const r = rock(0.7, '#9a4a2a'); r.position.y = 0.3; g.add(r);
+  g.add(mesh(new THREE.TorusGeometry(0.62, 0.06, 6, 20), M('#ffc22e'), 0, 0.35, 0).rotateX(Math.PI / 2));
+  g.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.4, 6), M('#e8ecff'), 0.7, 0.7, 0));
+  g.add(mesh(new THREE.BoxGeometry(0.45, 0.3, 0.04), M('#2b5cff'), 0.93, 1.25, 0));
+  return g;
+}
+function ledge(h) {   // a flat-topped lava-rock ledge rising from the ground to height h
+  const g = new THREE.Group();
+  const b = mesh(new THREE.CylinderGeometry(1.7, 2.1, h, 8), M('#8f3f25', { flat: true }), 0, h / 2, 0); g.add(b);
+  g.add(mesh(new THREE.CylinderGeometry(1.75, 1.75, 0.12, 8), M('#b5583a', { flat: true }), 0, h + 0.02, 0));
+  return g;
+}
+function rockTower(h) {   // a tall rock spire with a round landing pad on top
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.CylinderGeometry(1.4, 2.4, h, 7), M('#a9512f', { flat: true }), 0, h / 2, 0));
+  g.add(mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.15, 20), M('#e8ecff'), 0, h + 0.05, 0));
+  const H = mesh(new THREE.TorusGeometry(0.9, 0.06, 6, 24), M('#ff7a2e'), 0, h + 0.14, 0); H.rotation.x = Math.PI / 2; g.add(H);
+  return g;
+}
+function drillRig() {   // an ice-core drill: a tripod tower over a hole in the ice
+  const g = new THREE.Group();
+  for (let k = 0; k < 3; k++) { const a = k / 3 * Math.PI * 2; const leg = mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.6, 6), M('#ff7a2e'), Math.cos(a) * 0.6, 1.2, Math.sin(a) * 0.6); leg.rotation.z = Math.cos(a) * 0.25; leg.rotation.x = -Math.sin(a) * 0.25; g.add(leg); }
+  g.add(mesh(new THREE.BoxGeometry(0.5, 0.4, 0.5), M('#c9cfe8'), 0, 2.4, 0));
+  g.add(mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.2, 8), M('#8a90a8', { metal: 0.4 }), 0, 1.2, 0));
+  const hole = mesh(new THREE.CircleGeometry(0.4, 16), M('#3a5a7a'), 0, 0.03, 0); hole.rotation.x = -Math.PI / 2; g.add(hole);
+  return g;
+}
+export function helicopter() {   // a little sit-on Mars helicopter: skids, a seat, and two rotors on a mast above the rider
+  const g = new THREE.Group();   // origin = bottom of the skids
+  [-0.45, 0.45].forEach(x => { const sk = mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.4, 6), M('#4f5677'), x, 0.04, 0); sk.rotation.x = Math.PI / 2; g.add(sk);
+    g.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.3, 5), M('#4f5677'), x, 0.18, 0.35), mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.3, 5), M('#4f5677'), x, 0.18, -0.35)); });
+  g.add(mesh(new THREE.BoxGeometry(0.9, 0.25, 1.0), M('#c9cfe8'), 0, 0.42, 0));
+  g.add(mesh(new THREE.BoxGeometry(0.6, 0.1, 0.55), M('#ff7a2e'), 0, 0.58, -0.05));                         // seat
+  g.add(mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.0, 6), M('#4f5677'), 0, 1.5, -0.5));                  // mast behind the rider
+  const rotor = new THREE.Group(); rotor.position.set(0, 2.5, -0.5); g.add(rotor);
+  rotor.add(mesh(new THREE.BoxGeometry(3.0, 0.03, 0.16), M('#20243a')));
+  const r2 = new THREE.Group(); r2.position.set(0, 2.35, -0.5); g.add(r2);
+  r2.add(mesh(new THREE.BoxGeometry(3.0, 0.03, 0.16), M('#20243a')));
+  g.add(mesh(new THREE.BoxGeometry(0.5, 0.04, 0.3), M('#2b3a66', { e: 0x0a1433 }), 0, 2.62, -0.5));       // solar panel on top
+  g.userData.rotor = rotor; g.userData.rotor2 = r2; return g;
+}
+
 /* ---------- themes ---------- */
 const THEMES = {
   outback: {
@@ -161,6 +224,26 @@ const THEMES = {
     start: new THREE.Vector3(0, 0, 10), camOff: new THREE.Vector3(0, 8, 10.5), look: new THREE.Vector3(0, 1.5, -4), speed: 5.5,
     label: i => `📡 ${i + 1}`, mode: 'walk', bounds: [-20, 20, -150, 16],
   },
+  rover: {
+    stopPos: i => new THREE.Vector3(Math.sin(i * 0.8 + 0.5) * 8, 0, 5 - i * 8.5),
+    start: new THREE.Vector3(0, 0, 14), camOff: new THREE.Vector3(0, 7.5, 11), look: new THREE.Vector3(0, 1, -4), speed: 8,
+    label: i => `🪨 ${i + 1}`, mode: 'ride', bounds: [-32, 32, -150, 18],
+  },
+  olympus: {   // hop up the ledges of a giant volcano: every ledge is higher than the last
+    stopPos: i => new THREE.Vector3((i % 2 ? 3.5 : -3.5), 0.8 + i * 1.1, 2 - i * 5.5),
+    start: new THREE.Vector3(0, 0, 9), camOff: new THREE.Vector3(0, 6.5, 11), look: new THREE.Vector3(0, 0.5, -5), speed: 7,
+    label: i => `🌋 ${i + 1}`, mode: 'hop', followY: true,
+  },
+  glide: {     // fly a little helicopter between landing pads on rock towers
+    stopPos: i => new THREE.Vector3((i % 2 ? 5 : -5) + Math.sin(i * 1.3) * 1.5, 4 + (i % 3) * 1.5, 3 - i * 8),
+    start: new THREE.Vector3(0, 4, 11), camOff: new THREE.Vector3(0, 4.5, 10), look: new THREE.Vector3(0, 0, -5), speed: 8,
+    label: i => `🚁 ${i + 1}`, mode: 'fly', followY: true,
+  },
+  icedrill: {
+    stopPos: i => new THREE.Vector3(Math.sin(i * 0.9) * 6, 0, 4 - i * 7),
+    start: new THREE.Vector3(0, 0, 11), camOff: new THREE.Vector3(0, 8, 10.5), look: new THREE.Vector3(0, 1, -4), speed: 5.5,
+    label: i => `🧊 ${i + 1}`, mode: 'walk', bounds: [-30, 30, -150, 18],
+  },
   mission: {
     stopPos: i => { const row = Math.floor(i / 5), k = i % 5, x = (row % 2 ? 2 - k : k - 2) * 4.2; return new THREE.Vector3(x, 0, 2 - row * 6); },
     start: new THREE.Vector3(0, 0, 7), camOff: new THREE.Vector3(0, 9, 10.5), look: new THREE.Vector3(0, 1, -3), speed: 5,
@@ -169,7 +252,8 @@ const THEMES = {
 };
 
 export function trailScene(p, theme, cb) {
-  const T = THEMES[theme]; const ZIP = T.mode === 'zip', HOP = T.mode === 'hop', RAIL = ZIP || HOP, WALK = T.mode === 'walk';
+  const T = THEMES[theme]; const ZIP = T.mode === 'zip', HOP = T.mode === 'hop', FLY = T.mode === 'fly', RAIL = ZIP || HOP || FLY, WALK = T.mode === 'walk', MARS = ['rover', 'olympus', 'glide', 'icedrill'].includes(theme);
+  let heli = null;
   const scene = new THREE.Scene();
   const ground = []; const stops = []; const anim = [];
   let vehicle = null;
@@ -228,6 +312,32 @@ export function trailScene(p, theme, cb) {
     const rk = buildRocket(p.ship); rk.scale.setScalar(2); rk.position.set(11, 6.6, -25.2); scene.add(rk); rk.userData.flame.visible = false;
     const strip = mesh(new THREE.BoxGeometry(60, 0.3, 0.2), M('#8a4dff', { e: 0x4a1a99 }), 0, 15.5, -25.6); scene.add(strip);
     for (let i = 0; i < 18; i++) { const b = mesh(new THREE.SphereGeometry(0.12, 8, 6), M('#ffc22e', { e: 0x996600, unique: true }), -24 + i * 2.8, 13.5, -25.6); scene.add(b); anim.push(t => { b.material.emissive.setScalar(0.3 + 0.3 * Math.sin(t * 3 + i)); }); }
+  } else if (MARS) {
+    // Mars: butterscotch sky, red dusty ground, Phobos overhead. The ice drill is on the white polar cap.
+    const ICE = theme === 'icedrill';
+    scene.add(gradientSky(ICE ? '#e2b28c' : '#d89a6e', ICE ? '#f8e2c8' : '#f4d2a8')); scene.fog = new THREE.Fog(theme === 'glide' ? '#e8b88e' : '#f0c49a', theme === 'glide' ? 30 : 45, theme === 'glide' ? 110 : 150);
+    lights(scene, { sky: 0xffe0c0, ground: 0x8a3a1a, hemi: 1.0, key: 1.6, keyColor: 0xffe8d0, rim: 0.5 });
+    const g = new THREE.PlaneGeometry(260, 260, 60, 60); const gp = g.attributes.position;
+    for (let i = 0; i < gp.count; i++) { const x = gp.getX(i), y = gp.getY(i); gp.setZ(i, (Math.abs(x) > 16 ? 1 : 0) * (Math.sin(x * 0.15) * 1.2 + Math.cos(y * 0.11) * 1.2)); }
+    g.computeVertexNormals(); const dust = mesh(g, M(ICE ? '#eef3f8' : '#c96f44', { r: 1 })); dust.rotation.x = -Math.PI / 2; dust.position.z = -60; scene.add(dust); ground.push(dust);
+    if (COSY) { scene.add(speckles(1800, () => [R(-30, 30), R(-150, 18)], ICE ? '#d9c4b4' : '#a8502e', 0.15)); scene.add(speckles(500, () => [R(-30, 30), R(-150, 18)], ICE ? '#ffffff' : '#e09a6c', 0.11)); }
+    for (let i = 0; i < 70; i++) { const r = rock(R(0.2, 0.9), ICE ? '#b98a72' : ['#8f3f25', '#a9512f', '#7a3520'][i % 3]); r.position.set((Math.random() < 0.5 ? -1 : 1) * R(4, 40), 0.1, R(-150, 18)); scene.add(r); }
+    const ph = rock(2.2, '#8a7a6e'); ph.position.set(-40, 45, -150); scene.add(ph);   // Phobos
+    if (theme === 'rover') vehicle = marsRover();
+    if (theme === 'olympus') {   // the giant volcano rising behind the ledges, and a wide base slope
+      const cone = mesh(new THREE.CylinderGeometry(18, 80, 40, 24), M('#b5583a', { flat: true }), 0, 20, -120); scene.add(cone);
+      const crater = mesh(new THREE.CylinderGeometry(14, 16, 1, 24), M('#8f3f25'), 0, 40.4, -120); scene.add(crater);
+      const sideA = mesh(new THREE.BoxGeometry(6, 1, 80), M('#b25c37'), -9, 0.3, -30); scene.add(sideA);
+    }
+    if (theme === 'glide') {   // tall rock towers, and red dust blowing past
+      for (let i = 0; i < 26; i++) { const h = R(5, 16); const t = mesh(new THREE.CylinderGeometry(R(1.2, 2.2), R(2, 3.4), h, 7), M(['#b5583a', '#a9512f', '#c96f44'][i % 3], { flat: true }), (Math.random() < 0.5 ? -1 : 1) * R(10, 40), h / 2, R(-150, 15)); scene.add(t); }
+      for (let i = 0; i < 60; i++) { const d = glowSprite(0xe0a070, R(2, 5)); d.material.opacity = 0.18; scene.add(d); const ph2 = R(0, 100), y = R(1, 10), z = R(-120, 15); anim.push(t => { d.position.set(((t * 6 + ph2 * 7) % 80) - 40, y + Math.sin(t + ph2) * 0.5, z); }); }
+      heli = helicopter(); scene.add(heli);
+    }
+    if (ICE) {   // layered ice cliffs with stripes of red dust
+      for (const side of [-1, 1]) for (let k = 0; k < 6; k++) { const L = mesh(new THREE.BoxGeometry(8, 1.2, 170), M(k % 2 ? '#f6fbff' : '#e7c4ac'), side * (24 + k * 0.6), 0.6 + k * 1.2, -60); scene.add(L); }
+    }
+    if (vehicle) scene.add(vehicle);
   } else {
     // The Moon: black sky, stars, Earth overhead, grey ground pocked with craters
     scene.background = new THREE.Color('#05060f'); scene.add(starField(1800, 300, 1.6));
@@ -263,6 +373,10 @@ export function trailScene(p, theme, cb) {
     else if (theme === 'crater') { obj = craterStop(); obj.position.set(pos.x, 0, pos.z); }
     else if (theme === 'apollo') { obj = flagPost(['#ff5a36', '#ffc22e', '#2b5cff', '#18a35d'][i % 4]); obj.position.set(pos.x + 1.8, 0, pos.z); }
     else if (theme === 'buggy') { obj = gate(); obj.position.set(pos.x, 0, pos.z); }
+    else if (theme === 'rover') { obj = rockSample(); obj.position.set(pos.x + 1.8, 0, pos.z); }
+    else if (theme === 'olympus') { obj = ledge(pos.y); obj.position.set(pos.x, 0, pos.z); }
+    else if (theme === 'glide') { obj = rockTower(pos.y - 0.55); obj.position.set(pos.x, 0, pos.z); }
+    else if (theme === 'icedrill') { obj = drillRig(); obj.position.set(pos.x + 1.8, 0, pos.z - 0.4); }
     else if (theme === 'farside') { obj = radioDish(); obj.position.set(pos.x + (pos.x > 0 ? 2.4 : -2.4), 0, pos.z - 0.5); obj.rotation.y = pos.x > 0 ? -0.6 : 0.6; }
     else if (theme === 'rainforest') {
       obj = new THREE.Group(); obj.position.copy(pos);
@@ -273,7 +387,7 @@ export function trailScene(p, theme, cb) {
     const ring = mesh(new THREE.TorusGeometry(1.1, 0.08, 8, 32), M('#fff4a0', { e: 0xffd000, unique: true, op: 0.9 }), pos.x, pos.y + 0.2, pos.z); ring.rotation.x = Math.PI / 2; scene.add(ring);
     const glow = glowSprite(0xfff4c2, 2.6); glow.position.set(pos.x, pos.y + 1.4, pos.z); scene.add(glow);
     obj.userData.idx = i; obj.userData.pos = pos; obj.userData.ring = ring; obj.userData.glow = glow; obj.userData.done = false;
-    obj.userData.label = addLabel(obj, T.label(i), { rainforest: 3.2, outback: 3.1, apollo: 3.1, farside: 4.6, buggy: 3.4, crater: 1.6 }[theme] || 2.6);
+    obj.userData.label = addLabel(obj, T.label(i), { rainforest: 3.2, outback: 3.1, apollo: 3.1, farside: 4.6, buggy: 3.4, crater: 1.6, rover: 2.6, olympus: 2.2, glide: 2.4, icedrill: 3.6 }[theme] || 2.6);
     stops.push(obj);
     // safety net: every stop must be reachable, so the walking area always widens to include it with room to spare
     if (T.bounds) { const B = T.bounds; B[0] = Math.min(B[0], pos.x - 3); B[1] = Math.max(B[1], pos.x + 3); B[2] = Math.min(B[2], pos.z - 3); B[3] = Math.max(B[3], pos.z + 3); }
@@ -287,9 +401,9 @@ export function trailScene(p, theme, cb) {
       const a = i === 0 ? T.start : T.stopPos(i - 1);
       for (let k = 1; k < 10; k++) { const q = new THREE.Vector3().lerpVectors(a, pos, k / 10); const f = mesh(new THREE.CircleGeometry(0.16, 8), M('#6e717d'), q.x + (k % 2 ? 0.22 : -0.22), 0.03, q.z); f.rotation.x = -Math.PI / 2; f.scale.y = 1.9; scene.add(f); }
     }
-    if (theme === 'outback' || theme === 'buggy') { // tyre tracks
+    if (theme === 'outback' || theme === 'buggy' || theme === 'rover') { // tyre tracks
       const a = i === 0 ? T.start : T.stopPos(i - 1);
-      for (let k = 0; k < 8; k++) { const u = k / 8; const q = segPoint(a, pos, u); const d = mesh(new THREE.CircleGeometry(0.9, 12), M(theme === 'buggy' ? '#8b8e9a' : '#b85f2e'), q.x, 0.03, q.z); d.rotation.x = -Math.PI / 2; d.scale.y = 1.6; scene.add(d); }
+      for (let k = 0; k < 8; k++) { const u = k / 8; const q = segPoint(a, pos, u); const d = mesh(new THREE.CircleGeometry(0.9, 12), M(theme === 'buggy' ? '#8b8e9a' : theme === 'rover' ? '#a8502e' : '#b85f2e'), q.x, 0.03, q.z); d.rotation.x = -Math.PI / 2; d.scale.y = 1.6; scene.add(d); }
     }
     return obj;
   };
@@ -298,15 +412,17 @@ export function trailScene(p, theme, cb) {
     const v = new THREE.Vector3().lerpVectors(a, b, u);
     if (theme === 'outback') v.x += Math.sin(Math.PI * u) * 1.5;
     if (ZIP) v.y -= Math.sin(Math.PI * u) * 0.9;
-    if (HOP) v.y += Math.sin(Math.PI * u) * 4;   // big low-gravity hop
-    if (theme === 'buggy') v.x += Math.sin(Math.PI * u) * 1.2;
+    if (HOP) v.y += Math.sin(Math.PI * u) * (theme === 'olympus' ? 2.5 : 4);   // big low-gravity hop
+    if (FLY) v.y += Math.sin(Math.PI * u) * 1.5;
+    if (theme === 'buggy' || theme === 'rover') v.x += Math.sin(Math.PI * u) * 1.2;
     return v;
   }
   if (theme === 'rainforest') { const st = new THREE.Group(); st.position.copy(T.start); st.add(platform()); scene.add(st); const tr = bigTree(T.start.y + 6); tr.position.set(T.start.x + 2.2, 0, T.start.z - 0.6); scene.add(tr); }
   const n = cb.count || 10; for (let i = 0; i < n; i++) placeStop(i);
 
   const av = buildAvatar(p.look); av.position.copy(T.start); scene.add(av);
-  const sh = blobShadow(0.8); scene.add(sh); sh.visible = !ZIP;
+  const sh = blobShadow(0.8); scene.add(sh); sh.visible = !ZIP && !FLY;
+  if (theme === 'glide') { const st = rockTower(T.start.y - 0.55); st.position.set(T.start.x, 0, T.start.z); scene.add(st); }
   const trolley = new THREE.Group(); trolley.add(mesh(new THREE.BoxGeometry(0.35, 0.25, 0.5), M('#ffc22e'))); trolley.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.9, 6), M('#20243a'), 0, -0.5, 0));
   const handle = mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.9, 8), M('#20243a'), 0, -0.95, 0); handle.rotation.z = Math.PI / 2; trolley.add(handle);
   trolley.visible = false; scene.add(trolley);
@@ -352,20 +468,23 @@ export function trailScene(p, theme, cb) {
         av.position.copy(pos);
         if (ZIP) { state = 'hang'; av.position.y -= 0.2 + Math.sin(Math.PI * e) * 0.15; }
         else if (HOP) state = 'cheer';
+        else if (FLY) state = 'ride';
         else if (WALK) state = 'walk';
         if (vehicle) vehicle.userData.wheels.forEach(w => { w.rotation.x += dt * 12; });
         if (travel.u >= 1) { av.position.copy(travel.b); const f = travel.done; travel = null; f && f(); }
       }
+      if (FLY && state === 'idle') state = 'ride';
       animate(av, t, dt, locked && av.userData.cheer ? 'cheer' : state);
+      if (heli) { const hov = travel ? 0.5 * Math.sin(Math.PI * travel.u) : 0; av.position.y += hov; heli.position.set(av.position.x, av.position.y - 0.55, av.position.z); heli.rotation.y = av.rotation.y; heli.userData.rotor.rotation.y += dt * 30; heli.userData.rotor2.rotation.y -= dt * 30; }
       if (vehicle) { base.copy(av.position); base.y = 0; vehicle.position.set(base.x, Math.abs(Math.sin(t * 13)) * (travel ? 0.05 : 0), base.z); vehicle.rotation.y = av.rotation.y; tmp.set(0, 0, -0.25).applyAxisAngle(new THREE.Vector3(0, 1, 0), av.rotation.y); av.position.set(base.x + tmp.x, vehicle.position.y + 0.55, base.z + tmp.z); }
       trolley.visible = ZIP && !!travel; if (trolley.visible) { trolley.position.copy(av.position).add(tmp.set(0, 2.3, 0)); trolley.rotation.y = av.rotation.y + Math.PI / 2; }
-      sh.position.set(av.position.x, 0.04, av.position.z);
+      sh.position.set(av.position.x, T.followY && !travel ? av.position.y + 0.04 : 0.04, av.position.z);
       tmp.set(av.position.x - 1.6, av.position.y + 2.3 + Math.sin(t * 2.2) * 0.2, av.position.z + 0.5); bot.position.lerp(tmp, Math.min(1, dt * 2.5));
-      tmp.copy(av.position).add(CAM); if (RAIL) tmp.y = T.start.y + T.camOff.y; camera.position.lerp(tmp, Math.min(1, dt * 2.5));
-      tmp.copy(av.position).add(T.look); if (RAIL) tmp.y = T.start.y + T.look.y; camera.lookAt(tmp);
+      tmp.copy(av.position).add(CAM); if (RAIL && !T.followY) tmp.y = T.start.y + T.camOff.y; camera.position.lerp(tmp, Math.min(1, dt * 2.5));
+      tmp.copy(av.position).add(T.look); if (RAIL && !T.followY) tmp.y = T.start.y + T.look.y; camera.lookAt(tmp);
       stops.forEach((s, i) => { const u = s.userData, on = i === current && !u.done; u.ring.visible = on; u.glow.visible = on; u.ring.scale.setScalar(1 + Math.sin(t * 4) * 0.08);
         if (u.flag) u.flag.rotation.y = Math.sin(t * 3 + i) * 0.2; if (s.userData.screen) s.userData.screen.material.emissiveIntensity = u.done ? 0.3 : 1 + (on ? Math.sin(t * 6) * 0.5 : 0); });
-      const g0 = stops[current]; if (g0 && !locked && !travel) arrow.userData.point(ZIP ? av.position : tmp.set(av.position.x, 0, av.position.z), g0.userData.pos, t, 2.2, theme === 'rainforest' ? 0.3 : 0.35, 3.3); else arrow.visible = false;
+      const g0 = stops[current]; if (g0 && !locked && !travel) arrow.userData.point(ZIP || T.followY ? av.position : tmp.set(av.position.x, 0, av.position.z), g0.userData.pos, t, 2.2, theme === 'rainforest' ? 0.3 : 0.35, 3.3); else arrow.visible = false;
       anim.forEach(f => f(t, dt));
     },
     onTap(x, y) {
@@ -378,7 +497,7 @@ export function trailScene(p, theme, cb) {
     },
     goTo(i, instant = false) {
       if (!stops[i] || stops[i].userData.done || locked) return;
-      const b = stops[i].userData.pos.clone(); const a = RAIL && i > 0 ? stops[i - 1].userData.pos.clone() : av.position.clone().setY(b.y);
+      const b = stops[i].userData.pos.clone(); const a = RAIL && i > 0 ? stops[i - 1].userData.pos.clone() : T.followY ? av.position.clone() : av.position.clone().setY(b.y);
       if (instant) { av.position.copy(b); ctl.openStop(i); return; }
       locked = false; sfx.whoosh && RAIL && sfx.whoosh();
       travel = { a, b, u: 0, len: Math.max(2, av.position.distanceTo(b)), done: () => ctl.openStop(i) };

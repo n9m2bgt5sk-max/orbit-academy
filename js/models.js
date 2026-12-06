@@ -218,3 +218,11 @@ export function cosyFern(s = 1) {
   }
   return g;
 }
+export function buildMars(r = 0.6) {
+  seed = 13; const m = new THREE.Group(); m.add(mesh(new THREE.SphereGeometry(r, 40, 28), M('#d9643a', { r: 0.85 })));
+  bumps(m, r * 0.95, 10, '#a8452a', [r * 0.14, r * 0.14], 0.4);
+  bumps(m, r * 0.97, 8, '#e88a5a', [r * 0.1, r * 0.1], 0.35);
+  const cap = mesh(new THREE.SphereGeometry(r * 0.32, 20, 12), M('#ffffff'), 0, r * 0.9, 0); cap.scale.y = 0.35; m.add(cap);
+  const atm = glowSprite(0xffb08a, r * 2.8); atm.material.opacity = 0.25; m.add(atm);
+  return m;
+}

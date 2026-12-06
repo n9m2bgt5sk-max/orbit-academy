@@ -11,7 +11,7 @@ Golden rule: anything the author is not 100% sure of is listed here. Maths quest
 - Question (language, all years): "How do you say "thank you" in Mandarin?" Answer: **谢谢 (xièxie)**
 - Question (language, all years): "What does 再见 (zàijiàn) mean?" Answer: **goodbye**
 - Question (language, all years): "How do you say "three" in Mandarin?" Answer: **三 (sān)**
-- …and 17 more language items with the same note (see QUESTIONS.md).
+- …and 22 more language items with the same note (see QUESTIONS.md).
 
 ## 3. Japanese: kana and romaji checked by the author, but not by a native speaker. 4 can also be "し (shi)".
 
@@ -20,23 +20,43 @@ Golden rule: anything the author is not 100% sure of is listed here. Maths quest
 - Question (language, all years): "How do you say "three" in Japanese?" Answer: **さん (san)**
 - …and 17 more language items with the same note (see QUESTIONS.md).
 
-## 4. "many heads" meaning and ~25 km distance are commonly given; please confirm.
+## 4. Spanish: "caliente" is hot to touch; for hot weather Spanish says "hace calor". Check this is acceptable.
+
+- Question (language, all years): "What does caliente mean?" Answer: **hot**
+- Question (language, all years): "How do you say "snow" in Spanish?" Answer: **la nieve**
+- Question (language, all years): "What does el viento mean?" Answer: **wind**
+- Question (language, all years): "How do you say "cloud" in Spanish?" Answer: **la nube**
+- Lesson "Spanish: weather words": "(whole lesson)" Answer: ****
+
+## 5. Japanese: kana and romaji checked by the author, but not by a native speaker. 4 can also be "し (shi)". Japanese: "さむい (samui)" is cold weather; cold to touch is "つめたい (tsumetai)". Kana and romaji not checked by a native speaker.
+
+- Question (language, all years): "What does あつい (atsui) mean?" Answer: **hot**
+- Question (language, all years): "How do you say "snow" in Japanese?" Answer: **ゆき (yuki)**
+- Question (language, all years): "What does かぜ (kaze) mean?" Answer: **wind**
+- Question (language, all years): "How do you say "cloud" in Japanese?" Answer: **くも (kumo)**
+- Lesson "Japanese: weather words": "(whole lesson)" Answer: ****
+
+## 6. Assumes Australian style with no comma before "and" (no Oxford comma). Some style guides would use 3.
+
+- Question (english, Year 6): "How many commas does this list need? "We need ropes torches tape and food."" Answer: **2**
+
+## 7. "many heads" meaning and ~25 km distance are commonly given; please confirm.
 
 - Question (hass, Year 4): "Which famous rock formation is near Uluru?" Answer: **Kata Tjuta**
 
-## 5. Passage claim: "more than half of the world's kinds of plants and animals" live in rainforests (commonly quoted estimate). Please confirm wording.
+## 8. Passage claim: "more than half of the world's kinds of plants and animals" live in rainforests (commonly quoted estimate). Please confirm wording.
 
 - Question (english, Year 4): "What is the main idea of this text?" Answer: **Rainforests are important to the whole planet.**
 
-## 6. Many eucalypt adult leaves hang vertically; generally accepted water-saving adaptation. Please confirm wording.
+## 9. Many eucalypt adult leaves hang vertically; generally accepted water-saving adaptation. Please confirm wording.
 
 - Question (science, Year 5): "A gum tree's leaves often hang down edge-on to the Sun. How does this help?" Answer: **Less leaf faces the hot sun, so it loses less water.**
 
-## 7. Most Australian schools teach 7 continents and 5 oceans, but some models count differently (for example, 6 continents, or "Oceania" instead of "Australia").
+## 10. Most Australian schools teach 7 continents and 5 oceans, but some models count differently (for example, 6 continents, or "Oceania" instead of "Australia").
 
 - Practice question in lesson "Continents and oceans": "How many continents are there?" Answer: **7**
 
-## 8. Curriculum year placement
+## 11. Curriculum year placement
 
 Each lesson names the Australian Curriculum v9 strand it teaches, but the exact year placement of each topic was written from the author's knowledge, not checked line by line against the official v9 content descriptions. Please glance down the table below and flag any topic that looks like it belongs in a different year.
 
@@ -119,6 +139,46 @@ Each lesson names the Australian Curriculum v9 strand it teaches, but the exact 
 | 5 | How light travels (Science); Networks and the internet (Digital Tech); Measuring angles in degrees (Maths) |
 | 6 | Bending light: refraction and lenses (Science); How data travels: packets (Digital Tech); Angles on a line and around a point (Maths) |
 | 7 | Light we can't see: the electromagnetic spectrum (Science); Encryption: keeping messages secret (Digital Tech); Angles in a triangle (Maths) |
+
+### 🚙 Rover Drive
+
+| Year | Lessons |
+|---|---|
+| 3 | Reading instructions (English); Giving a robot directions (Digital Tech); Picture graphs (Maths) |
+| 4 | Working out new words from context (English); Sorting data (Digital Tech); Reading column graphs (Maths) |
+| 5 | Characters and setting (English); Sensors and robots (Digital Tech); Most common value and range (Maths) |
+| 6 | Persuasive texts (English); Bits and bytes (Digital Tech); The average (mean) (Maths) |
+| 7 | Tone and word choice (English); Searching: linear and binary search (Digital Tech); Mean, median, mode and range (Maths) |
+
+### 🌋 Olympus Climb
+
+| Year | Lessons |
+|---|---|
+| 3 | Mars: our red neighbour (Science); Days we celebrate and remember (HASS); Number patterns: skip counting (Maths) |
+| 4 | Rocks: how they form (Science); The First Fleet arrives (HASS); Finding the rule (Maths) |
+| 5 | Planet sizes and distances (Science); The gold rushes (HASS); Patterns that multiply (Maths) |
+| 6 | Days and years on other planets (Science); Three levels of government (HASS); Growing patterns and rules (Maths) |
+| 7 | Evidence: was there water on Mars? (Science); Ancient Egypt (HASS); Substituting into formulas (Maths) |
+
+### 🚁 Dust Storm Glide
+
+| Year | Lessons |
+|---|---|
+| 3 | Plurals: -s, -es and -ies (English); Chance words (Maths) |
+| 4 | Verb tenses: past, present and future (English); Comparing chances (Maths) |
+| 5 | Synonyms and antonyms (English); Chance as a fraction (Maths) |
+| 6 | Using commas (English); Chance as a decimal and a percentage (Maths) |
+| 7 | Main and subordinate clauses (English); Sample spaces and outcomes (Maths) |
+
+### 🧊 Polar Ice Drill
+
+| Year | Lessons |
+|---|---|
+| 3 | Melting and freezing (Science); Reading a thermometer scale (Maths) |
+| 4 | Materials and their properties (Science); Temperature changes (Maths) |
+| 5 | Solids, liquids and gases (Science); Below zero: negative numbers (Maths) |
+| 6 | Reversible and irreversible changes (Science); Comparing and ordering integers (Maths) |
+| 7 | Mixtures and separating them (Science); Volume of rectangular prisms (Maths) |
 
 
 ## How to report a problem while playing

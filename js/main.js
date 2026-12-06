@@ -10,12 +10,12 @@ import { reefScene } from './scenes/reef.js';
 import { trailScene } from './scenes/trail.js';
 import { freePlayScene, FREE } from './scenes/freeplay.js';
 import { ZONES, WORLD_ZONES } from './content/index.js';
-import { flightScene } from './scenes/flight.js';
+import { flightScene, routeKm } from './scenes/flight.js';
 import { dealZone, similar, renderQuestion, trainingBay, fieldGuide, openLesson, LESSONS } from './quiz.js';
 import { skySVG, moon as moonNow, moonPhase, planets, distanceKm } from './sky.js';
 import { PAINTS, TRAILS } from './models.js';
 
-const VERSION = 'Build 3.3 More questions (6 Dec)';
+const VERSION = 'Build 4 Mars (6 Dec)';
 const fmt = n => n.toLocaleString('en-AU');
 const P = () => store.profile();
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -30,7 +30,7 @@ function title() {
     <div class="title">Orbit Academy</div><div class="sub">Explore the solar system. Learn on every world.</div>
     <div class="row"><button class="btn red" id="play" style="font-size:30px;padding:18px 46px">▶ Play</button></div>
     ${isIOS && !standalone() ? '<div class="row" style="margin-top:18px"><button class="btn small ghost" id="install">📲 Install on this iPad</button></div>' : ''}
-    <div style="color:#aeb6dc;margin-top:24px;font-size:14px">${VERSION} · All of Earth and a flight to the Moon</div></div></div>`);
+    <div style="color:#aeb6dc;margin-top:24px;font-size:14px">${VERSION} · Earth, the Moon and Mars</div></div></div>`);
   $('#play').onclick = () => profilesScreen();
   const ins = $('#install'); if (ins) ins.onclick = installHelp;
 }
@@ -161,7 +161,7 @@ function updateCoins() { const c = $('#coins'); if (c) c.textContent = fmt(P().c
 let hubStart = null;
 function hubScreen(first) {
   const p = P(); modal(null); ui('');
-  const world = p.at === 'moon' ? 'moon' : 'earth';
+  const world = p.at || 'earth';
   const scene = hubScene(p, {
     world,
     start: hubStart,
@@ -175,7 +175,8 @@ function hubScreen(first) {
   });
   hubStart = null; window.__hub = scene;
   topHud(); scene.wave();
-  if (first === 'moon') tip('Welcome to Moon Base! Everything is a bit bouncy here. Follow the yellow arrow to your first Moon beacon. You can fly home to Earth from the launch pad any time.', 8000);
+  if (first === 'mars') tip('Welcome to Mars! It is cold, dusty and red. Follow the yellow arrow to your first Mars beacon. You can fly back to the Moon or Earth from the launch pad any time.', 8000);
+  else if (first === 'moon') tip('Welcome to Moon Base! Everything is a bit bouncy here. Follow the yellow arrow to your first Moon beacon. You can fly home to Earth from the launch pad any time.', 8000);
   else if (first) tip('Use the joystick to walk. Follow the yellow arrow to your next beacon, then tap the green button to go in. Light all 4 beacons to power up your rocket!', 8000);
 }
 let tipT;
@@ -195,11 +196,17 @@ const ZONE_UI = {
   apollo: { thing: 'marker', icon: '👣', leave: 'Leave the Apollo Trail?', keep: 'Keep exploring', start: 'Use the joystick to walk. Follow the yellow arrow to the glowing trail marker. Each marker holds a question!', wrong: n => `Walk to marker number ${n} first. Follow the yellow arrow!`, extra: 'A similar question is waiting at a new marker further along the trail.' },
   buggy: { thing: 'gate', icon: '🏁', leave: 'Leave the Rally?', keep: 'Keep driving', start: 'Use the joystick to drive your Moon buggy. Follow the yellow arrow to the glowing rally gate. Each gate holds a question!', wrong: n => `Drive to gate number ${n} first. Follow the yellow arrow!`, extra: 'A similar question is waiting at a new gate further down the track.' },
   farside: { thing: 'dish', icon: '📡', leave: 'Leave the Far Side?', keep: 'Keep going', start: 'Use the joystick to walk. Follow the yellow arrow to the glowing radio dish. Each dish holds a question!', wrong: n => `Go to dish number ${n} first. Follow the yellow arrow!`, extra: 'A similar question is waiting at a new dish.' },
+  rover: { thing: 'rock sample', icon: '🪨', leave: 'Leave Rover Drive?', keep: 'Keep driving', start: 'Use the joystick to drive the rover. Follow the yellow arrow to the glowing rock sample. Each sample holds a question!', wrong: n => `Drive to sample number ${n} first. Follow the yellow arrow!`, extra: 'A similar question is waiting at a new rock sample further on.' },
+  olympus: { thing: 'ledge', icon: '🌋', leave: 'Leave Olympus Climb?', keep: 'Keep climbing', start: 'Push the joystick or tap anywhere to jump up to the next glowing ledge of the giant volcano. Each ledge holds a question!', wrong: n => `Jump to ledge number ${n} first. Push the joystick!`, extra: 'A similar question is waiting on a new ledge. Climb on!' },
+  glide: { thing: 'landing pad', icon: '🚁', leave: 'Leave the Dust Storm Glide?', keep: 'Keep flying', start: 'Push the joystick or tap anywhere to fly your helicopter to the next glowing landing pad. Each pad holds a question!', wrong: n => `Fly to landing pad number ${n} first. Push the joystick!`, extra: 'A similar question is waiting on a new landing pad. Fly on!' },
+  icedrill: { thing: 'drill site', icon: '🧊', leave: 'Leave the Ice Drill?', keep: 'Keep drilling', start: 'Use the joystick to walk across the ice cap. Follow the yellow arrow to the glowing drill site. Each drill holds a question!', wrong: n => `Go to drill site number ${n} first. Follow the yellow arrow!`, extra: 'A similar question is waiting at a new drill site.' },
   mission: { thing: 'console', icon: '🖥️', leave: 'Leave Mission Control?', keep: 'Keep going', start: 'Use the joystick to walk. Follow the yellow arrow to the glowing console. Each console holds a question!', wrong: n => `Go to console number ${n} first. Follow the yellow arrow!`, extra: 'A similar question is waiting at a new console.' },
 };
 const HUB_SPOT = { reef: [0, 0, -11], outback: [-10.5, 0, 3.8], rainforest: [11.5, 0, -0.8], mission: [-2.2, 0, 9.8] };
 Object.assign(HUB_SPOT, { crater: HUB_SPOT.reef, apollo: HUB_SPOT.outback, buggy: HUB_SPOT.rainforest, farside: HUB_SPOT.mission });   // same layout on Moon Base
-const WORLD_NAME = { earth: 'Earth', moon: 'Moon' };
+Object.assign(HUB_SPOT, { rover: HUB_SPOT.reef, olympus: HUB_SPOT.outback, glide: HUB_SPOT.rainforest, icedrill: HUB_SPOT.mission });   // and on Mars Base
+const WORLD_NAME = { earth: 'Earth', moon: 'Moon', mars: 'Mars' };
+const BASE_NAME = { earth: 'the Hangar', moon: 'Moon Base', mars: 'Mars Base' };
 function zoneScreen(id) {
   const p = P(); ui(''); hud();
   trainingBay(p, id, play => { if (play) startZone(id); else { hubStart = HUB_SPOT[id]; hubScreen(); } });
@@ -243,8 +250,8 @@ function startZone(id) {
         <p style="font-size:20px">You answered all ${queue.length} questions. <b>${firstTries}</b> were right on the first try.</p>
         <p style="font-size:24px" class="f">+${earned} <span class="coin"></span> Star Coins</p>
         <div class="box" style="text-align:left">${btnSprocket(48)}<b>Today you practised:</b> ${learned.slice(0, 4).map(esc).join(', ')}.</div>
-        <p class="f" style="font-size:20px">${lit} of 4 ${WORLD_NAME[W]} beacons lit. ${lit >= 4 ? (W === 'moon' ? 'Moon Base is fully powered. The next world opens in a coming update!' : 'The ship is fully powered. Head to the 🚀 launch pad!') : firstClear ? 'Light all 4 to power up the ship.' : ''}</p>
-        <div class="row" style="margin-top:10px"><button class="btn green" id="home">Back to ${W === 'moon' ? 'Moon Base' : 'the Hangar'} ▶</button></div></div>`);
+        <p class="f" style="font-size:20px">${lit} of 4 ${WORLD_NAME[W]} beacons lit. ${lit >= 4 ? (W === 'mars' ? 'Mars Base is fully powered. The next world opens in a coming update!' : W === 'moon' ? 'Moon Base is fully powered. You can fly to Mars from the 🚀 launch pad!' : 'The ship is fully powered. Head to the 🚀 launch pad!') : firstClear ? 'Light all 4 to power up the ship.' : ''}</p>
+        <div class="row" style="margin-top:10px"><button class="btn green" id="home">Back to ${BASE_NAME[W]} ▶</button></div></div>`);
       $('#home').onclick = home;
     }, 1600);
   }
@@ -269,7 +276,7 @@ function launchChecklist(done) {
 
 /* ================= Free play (no questions, just fun) ================= */
 function freePlay() {
-  const p = P(); modal(null); ui(''); const world = p.at === 'moon' ? 'moon' : 'earth'; const F = FREE[world];
+  const p = P(); modal(null); ui(''); const world = p.at || 'earth'; const F = FREE[world];
   const scene = freePlayScene(p, world, {
     onStar: n => { store.addCoins(1); store.save(); updateCoins(); const c = $('#starct'); if (c) c.textContent = n; },
     onAllStars: () => { store.addCoins(10); store.save(); updateCoins(); toast('🌟 You found every star! +10 bonus coins. New stars have appeared!'); },
@@ -278,13 +285,14 @@ function freePlay() {
   topHud(`<div class="chip">⭐ <span id="starct">0</span></div>`);
   $('#hud .hudbar').insertAdjacentHTML('afterbegin', '<button class="iconbtn" id="exit"><span class="e">◀</span>Leave</button>');
   $('#exit').onclick = () => { hubStart = [9.5, 0, 8.5]; hubScreen(); };
-  tip(world === 'moon' ? `${F.name}! Drive with the joystick and tap Jump. Moon gravity is only one sixth of Earth's, so you float for ages. Collect the stars!` : `${F.name}! Drive with the joystick, launch off the dunes and tap Jump. Collect the stars!`, 6000);
+  tip(world === 'mars' ? `${F.name}! Steer the little helicopter with the joystick and tap Lift to climb. Let go of Lift to float gently down. Collect the stars, even the ones on top of the rock towers!` : world === 'moon' ? `${F.name}! Drive with the joystick and tap Jump. Moon gravity is only one sixth of Earth's, so you float for ages. Collect the stars!` : `${F.name}! Drive with the joystick, launch off the dunes and tap Jump. Collect the stars!`, 6000);
 }
 
 /* ================= Launch pad, flight and the Moon ================= */
 function launchPad() {
   const p = P();
   if (p.at === 'moon') return moonPad();
+  if (p.at === 'mars') return marsPad();
   const lit = earthLit(p), ready = lit >= 4;
   const m = moonNow(); const ph = moonPhase();
   modal(`<div class="big-panel"><div class="ph"><span style="font-size:32px">🚀</span><h2>Launch pad</h2><button class="btn small ghost" id="x">✕</button></div>
@@ -302,18 +310,33 @@ function launchPad() {
   const stop = () => { if (n > 0) { clearInterval(timer); h.textContent = 'Hold to launch'; } };
   h.addEventListener('pointerdown', start); h.addEventListener('pointerup', stop); h.addEventListener('pointercancel', stop);
 }
-// Moon Base launch pad: fly home any time; Mars comes in a later update.
+// Moon Base launch pad: fly home any time; Mars opens once all 4 Moon beacons are lit.
 function moonPad() {
-  const p = P(); const lit = worldLit(p, 'moon'); const m = moonNow();
+  const p = P(); const lit = worldLit(p, 'moon'); const m = moonNow(); const ready = lit >= 4;
   modal(`<div class="big-panel"><div class="ph"><span style="font-size:32px">🚀</span><h2>Moon Base launch pad</h2><button class="btn small ghost" id="x">✕</button></div>
     <div class="pb"><div class="grid2"><div>${skySVG(new Date(), 460, 460)}</div><div>
       <h3 class="f" style="font-size:22px">Where to?</h3>
       <div class="box"><b>🌏 Earth:</b> ${fmt(Math.round(m.km))} km away today. You can fly home any time. Your Moon beacons stay lit.</div>
-      <div class="box" style="margin-top:10px"><b>🔴 Mars:</b> ${lit >= 4 ? '✅ Moon Base is fully powered! Mars opens in a coming update.' : `🔒 ${lit} of 4 Moon beacons lit. Light them all to get ready for Mars (coming in a later update).`}</div>
-      <div class="row" style="margin-top:16px"><button class="btn red" id="hold" style="font-size:24px;min-width:240px;touch-action:none;user-select:none;-webkit-user-select:none">Hold to fly home</button></div>
+      <div class="box" style="margin-top:10px"><b>🔴 Mars:</b> ${ready ? `✅ Moon Base is fully powered! Mars is ${fmt(Math.round(routeKm('moon', 'mars') / 1e6))} million km away today.` : `🔒 ${lit} of 4 Moon beacons lit. Light them all to power up for Mars. Still to light: ${WORLD_ZONES.moon.filter(z => !p.beacons[`y${p.year}:moon:${z}`]).map(z => `${ZONES[z].emoji} ${ZONES[z].name}`).join(', ')}.`}</div>
+      <div class="row" style="margin-top:16px">${ready ? '<button class="btn red" id="mars" style="font-size:22px;min-width:220px;touch-action:none;user-select:none;-webkit-user-select:none">Hold to fly to Mars</button>' : ''}<button class="btn ${ready ? 'ghost' : 'red'}" id="hold" style="font-size:22px;min-width:220px;touch-action:none;user-select:none;-webkit-user-select:none">Hold to fly home</button></div>
     </div></div></div></div>`);
   $('#x').onclick = () => modal(null);
-  holdToLaunch($('#hold'), 'Hold to fly home', () => flight('earth'));
+  holdToLaunch($('#hold'), 'Hold to fly home', () => flight('earth', 'moon'));
+  if (ready) holdToLaunch($('#mars'), 'Hold to fly to Mars', () => flight('mars', 'moon'));
+}
+// Mars Base launch pad: fly back to the Moon or straight home to Earth any time.
+function marsPad() {
+  const p = P(); const lit = worldLit(p, 'mars');
+  modal(`<div class="big-panel"><div class="ph"><span style="font-size:32px">🚀</span><h2>Mars Base launch pad</h2><button class="btn small ghost" id="x">✕</button></div>
+    <div class="pb"><div class="grid2"><div>${skySVG(new Date(), 460, 460)}</div><div>
+      <h3 class="f" style="font-size:22px">Where to?</h3>
+      <div class="box"><b>🌏 Earth:</b> ${fmt(Math.round(routeKm('mars', 'earth') / 1e6))} million km away today. <b>🌕 Moon:</b> about the same. Your Mars beacons stay lit.</div>
+      <div class="box" style="margin-top:10px"><b>🪐 Next world:</b> ${lit >= 4 ? '✅ Mars Base is fully powered! The next world opens in a coming update.' : `🔒 ${lit} of 4 Mars beacons lit.`}</div>
+      <div class="row" style="margin-top:16px"><button class="btn red" id="hold" style="font-size:22px;min-width:220px;touch-action:none;user-select:none;-webkit-user-select:none">Hold to fly home</button><button class="btn ghost" id="moon" style="font-size:22px;min-width:220px;touch-action:none;user-select:none;-webkit-user-select:none">Hold to fly to the Moon</button></div>
+    </div></div></div></div>`);
+  $('#x').onclick = () => modal(null);
+  holdToLaunch($('#hold'), 'Hold to fly home', () => flight('earth', 'mars'));
+  holdToLaunch($('#moon'), 'Hold to fly to the Moon', () => flight('moon', 'mars'));
 }
 function holdToLaunch(h, label, go) {
   let timer = null, n = 3;
@@ -345,19 +368,31 @@ const HOME_FACTS = [
   { at: 0.65, t: 'Apollo astronauts took about 3 days to travel between Earth and the Moon.' },
   { at: 0.85, t: 'Earth\'s air protects us from small space rocks. Most burn up as shooting stars.' },
 ];
-function flight(to = 'moon') {
-  const p = P(); ui(''); hud(); const home = to === 'earth';
+const MARS_FACTS = [
+  { at: 0.12, t: 'Real spacecraft usually take between about 6 and 9 months to fly from Earth to Mars. Yours is a lot faster!' },
+  { at: 0.35, t: 'Earth and Mars come closest to each other about every 26 months, so space agencies launch Mars missions about every two years.' },
+  { at: 0.6, t: 'Radio messages take between about 3 and 22 minutes to travel between Earth and Mars, depending on where the planets are.' },
+  { at: 0.82, t: 'Mars looks red because iron in its dust has rusted.' },
+];
+const FROM_MARS_FACTS = [
+  { at: 0.15, t: 'From Mars, Earth looks like a bright star in the morning or evening sky.' },
+  { at: 0.45, t: 'Earth is the only planet we know of with liquid water oceans on its surface.' },
+  { at: 0.75, t: 'Mars is about half as wide as Earth, so Earth would look bigger and brighter than Mars does from here.' },
+];
+function flight(to = 'moon', from) {
+  const p = P(); ui(''); hud(); const home = to === 'earth'; from = from || (to === 'moon' ? 'earth' : p.at || 'moon');
+  const DEST = { earth: 'Earth', moon: 'the Moon', mars: 'Mars' }, LABEL = { earth: 'Home to Earth', moon: 'To the Moon', mars: 'To Mars' };
   const scene = flightScene(p, {
-    to,
-    facts: home ? HOME_FACTS : SUN_FACTS,
+    to, from,
+    facts: to === 'mars' ? MARS_FACTS : from === 'mars' ? FROM_MARS_FACTS : home ? HOME_FACTS : SUN_FACTS,
     onCoin: c => { const el = $('#fcoins'); if (el) el.textContent = c; },
     onProgress: (prog, km) => { const b = $('#bar'), k = $('#km'); if (b) b.style.width = (prog * 100).toFixed(1) + '%'; if (k) k.textContent = fmt(km); },
-    onFact: f => tickerSay(home ? `🌏 ${esc(f.t)}` : `☀️ ${esc(f.t)} <span class="muted">(The Sun is ${scene.sunDirFromRoute()}.)</span>`),
-    onArrive: coins => { store.addCoins(coins); store.save(); home ? arriveHome(coins) : arrive(coins); },
+    onFact: f => tickerSay(to === 'mars' || from === 'mars' ? `🔴 ${esc(f.t)}` : home ? `🌏 ${esc(f.t)}` : `☀️ ${esc(f.t)} <span class="muted">(The Sun is ${scene.sunDirFromRoute()}.)</span>`),
+    onArrive: coins => { store.addCoins(coins); store.save(); to === 'mars' ? arriveMars(coins) : home ? arriveHome(coins) : arrive(coins); },
   });
   window.__flight = scene;
-  hud(`<div class="ticker" id="ticker"></div><div class="hudbar"><div class="chip">🚀 ${home ? 'Home to Earth' : 'To the Moon'}</div><div class="chip">☄️ <span id="fcoins">0</span> <span class="coin"></span></div><span class="spacer"></span></div>
-    <div class="progress">Real distance to ${home ? 'Earth' : 'the Moon'}: <b id="km">${fmt(Math.round(scene.moonKm))}</b> km<div class="tr"><i id="bar" style="width:0"></i></div></div>
+  hud(`<div class="ticker" id="ticker"></div><div class="hudbar"><div class="chip">🚀 ${LABEL[to]}</div><div class="chip">☄️ <span id="fcoins">0</span> <span class="coin"></span></div><span class="spacer"></span></div>
+    <div class="progress">Real distance to ${DEST[to]}: <b id="km">${fmt(Math.round(scene.moonKm))}</b> km<div class="tr"><i id="bar" style="width:0"></i></div></div>
     <div class="stick" id="stick"><i></i></div><button class="fire" id="fire">FIRE</button>`);
   const st = $('#stick'), knob = st.querySelector('i'); let sid = null;
   const move = e => { const r = st.getBoundingClientRect(); let x = (e.clientX - r.left - r.width / 2) / (r.width / 2), y = (e.clientY - r.top - r.height / 2) / (r.height / 2); const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } knob.style.transform = `translate(${x * 45}px,${y * 45}px)`; scene.setJoy(x, y); };
@@ -395,6 +430,26 @@ function arrive(coins) {
   $('#modal').querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say));
   $('#home').onclick = () => { modal(null); hubStart = [8, 0, -2]; hubScreen(firstVisit ? 'moon' : false); };
 }
+const MARS_INFO = [
+  'Mars is the fourth planet from the Sun. It is about half as wide as Earth.',
+  'Olympus Mons on Mars is the tallest volcano in the solar system. It is about two and a half times as tall as Mount Everest.',
+  'A day on Mars (called a sol) is about 24 hours and 40 minutes. A Mars year is about 687 Earth days.',
+  'Gravity on Mars is a bit more than one third of Earth\'s, so you could jump about two and a half times as high.',
+  'Mars has two small, lumpy moons: Phobos and Deimos.',
+  'Valles Marineris is a giant canyon on Mars about 4,000 km long, roughly as long as Australia is wide.',
+];
+function arriveMars(coins) {
+  flight.cleanup && flight.cleanup();
+  const p = P(); const firstVisit = !p.badges.marsVisit; p.badges.marsVisit = true; p.at = 'mars'; store.save();
+  hud(); ui('');
+  modal(`<div class="big-panel"><div class="ph"><span style="font-size:34px">🔴</span><h2>You reached Mars!</h2></div><div class="pb">
+    <p style="font-size:20px">You blasted <b>${coins}</b> asteroids and earned <b>${coins}</b> <span class="coin"></span>. Here's what Sprocket's scanners found:</p>
+    <div class="list">${MARS_INFO.map(f => `<div class="fact"><button class="spk" data-say="${esc(f)}">🔊</button><div>${esc(f)}</div></div>`).join('')}</div>
+    <div class="box" style="margin-top:14px">${btnSprocket(48)} Mars Base has 4 zones: Rover Drive, Olympus Climb, Dust Storm Glide and the Polar Ice Drill. There's also a Canyon Flyer helicopter for free play!</div>
+    <div class="row" style="margin-top:14px"><button class="btn green" id="home">🔴 Explore Mars Base</button></div></div></div>`);
+  $('#modal').querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say));
+  $('#home').onclick = () => { modal(null); hubStart = [8, 0, -2]; hubScreen(firstVisit ? 'mars' : false); };
+}
 function arriveHome(coins) {
   flight.cleanup && flight.cleanup();
   const p = P(); p.at = 'earth'; store.save();
@@ -405,6 +460,7 @@ function arriveHome(coins) {
 /* ================= Discovery Dome ================= */
 function dome() {
   const p = P(); if (p.at === 'moon') return moonDome();
+  if (p.at === 'mars') return marsDome();
   p.badges.earthDome = true; store.save();
   const facts = [
     ['🌍', 'Earth is the only place we know of with life. About 71% of its surface is covered by water.'],
@@ -443,6 +499,24 @@ function moonDome() {
   $('#modal').querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say));
 }
 
+function marsDome() {
+  const p = P(); p.badges.marsDome = true; store.save();
+  const card = ([e, t]) => `<div class="fact"><button class="spk" data-say="${esc(t)}">🔊</button><div><span style="font-size:26px">${e}</span> ${esc(t)}</div></div>`;
+  const facts = [...MARS_INFO.map(t => ['🔴', t]),
+    ['🚙', 'Robot rovers have explored Mars, including Sojourner (1997), Spirit and Opportunity (2004), Curiosity (2012) and Perseverance (2021).'],
+    ['🚁', 'In April 2021 a small helicopter called Ingenuity made the first powered flight on another planet, on Mars.'],
+    ['🌅', 'Sunsets on Mars look bluish, because fine dust in the air scatters the light.']];
+  const beliefs = [
+    ['⚔️', 'The ancient Romans named the planet after Mars, their god of war, because of its blood-red colour.'],
+    ['〰️', 'In 1877, astronomer Giovanni Schiaparelli drew lines on Mars and called them "canali" (channels). Some people translated it as "canals" and believed Martians had built them. Better telescopes and spacecraft showed there are no canals.'],
+  ];
+  modal(`<div class="big-panel"><div class="ph"><span style="font-size:32px">🔭</span><h2>Discovery Dome: Mars</h2><button class="btn small ghost" id="x">✕</button></div><div class="pb">
+    <div class="list">${facts.map(card).join('')}</div><h3 class="f" style="margin:16px 0 8px;font-size:22px">What people believed</h3><div class="list">${beliefs.map(card).join('')}</div>
+    <p class="muted">🏅 You earned the Mars Explorer badge for visiting the Discovery Dome.</p></div></div>`);
+  $('#x').onclick = () => modal(null);
+  $('#modal').querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say));
+}
+
 /* ================= Results board ================= */
 function results() {
   const p = P();
@@ -456,6 +530,8 @@ function results() {
   if (unlit('earth').length) recs.push(`Light the ${unlit('earth').map(z => ZONES[z].name).join(', ')} beacon${unlit('earth').length > 1 ? 's' : ''} on Earth to power up the ship.`);
   else if (!p.badges.moonVisit) recs.push('Fly to the Moon from the launch pad.');
   else if (unlit('moon').length) recs.push(`Light the ${unlit('moon').map(z => ZONES[z].name).join(', ')} beacon${unlit('moon').length > 1 ? 's' : ''} on the Moon.`);
+  else if (!p.badges.marsVisit) recs.push('Fly to Mars from the Moon Base launch pad.');
+  else if (unlit('mars').length) recs.push(`Light the ${unlit('mars').map(z => ZONES[z].name).join(', ')} beacon${unlit('mars').length > 1 ? 's' : ''} on Mars.`);
   if (!recs.length) recs.push('Keep exploring! Every zone deals new questions each time.');
   const total = rows.reduce((a, r) => a + r.seen, 0);
   modal(`<div class="big-panel"><div class="ph"><span style="font-size:32px">📊</span><h2>${esc(p.name)} · Year ${p.year}</h2><button class="btn small ghost" id="x">✕</button></div><div class="pb">
@@ -552,5 +628,5 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     b.onclick = () => { reloading = true; location.reload(); }; document.body.appendChild(b);
   });
 }
-window.__flight = null; window.__oa = { store, title, hubScreen, freePlay, arrive, arriveHome, moonDome, startReef, reefScreen, zoneScreen, startZone, launchChecklist, dome, shop, settings, flight, results, launchPad, profilesScreen, creatorScreen };
+window.__flight = null; window.__oa = { store, title, hubScreen, freePlay, arrive, arriveHome, arriveMars, moonDome, marsDome, moonPad, marsPad, startReef, reefScreen, zoneScreen, startZone, launchChecklist, dome, shop, settings, flight, results, launchPad, profilesScreen, creatorScreen };
 document.fonts?.ready.then(boot, boot) ?? boot();
