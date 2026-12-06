@@ -11,14 +11,14 @@ Golden rule: anything the author is not 100% sure of is listed here. Maths quest
 - Question (language, all years): "How do you say "thank you" in Mandarin?" Answer: **谢谢 (xièxie)**
 - Question (language, all years): "What does 再见 (zàijiàn) mean?" Answer: **goodbye**
 - Question (language, all years): "How do you say "three" in Mandarin?" Answer: **三 (sān)**
-- …and 12 more language items with the same note (see QUESTIONS.md).
+- …and 17 more language items with the same note (see QUESTIONS.md).
 
 ## 3. Japanese: kana and romaji checked by the author, but not by a native speaker. 4 can also be "し (shi)".
 
 - Question (language, all years): "How do you say "thank you" in Japanese?" Answer: **ありがとう (arigatō)**
 - Question (language, all years): "What does さようなら (sayōnara) mean?" Answer: **goodbye**
 - Question (language, all years): "How do you say "three" in Japanese?" Answer: **さん (san)**
-- …and 12 more language items with the same note (see QUESTIONS.md).
+- …and 17 more language items with the same note (see QUESTIONS.md).
 
 ## 4. Most Australian schools teach 7 continents and 5 oceans, but some models count differently (for example, 6 continents, or "Oceania" instead of "Australia").
 
@@ -67,6 +67,46 @@ Each lesson names the Australian Curriculum v9 strand it teaches, but the exact 
 | 5 | 24-hour time (Maths); Pixels and digital images (Digital Tech) |
 | 6 | Working with timetables (Maths); Staying safe online (Digital Tech) |
 | 7 | Speed, distance and time (Maths); Flowcharts (Digital Tech) |
+
+### 🕳️ Crater Hop
+
+| Year | Lessons |
+|---|---|
+| 3 | Heat: hot and cold (Science); Halves, quarters and thirds of a group (Maths) |
+| 4 | Pushes, pulls and forces (Science); Fractions of a collection (Maths) |
+| 5 | Gravity on Earth and the Moon (Science); Fractions of an amount (Maths) |
+| 6 | Electric circuits (Science); Easy percentages: 10%, 25% and 50% (Maths) |
+| 7 | Balanced and unbalanced forces (Science); Percentages of quantities (Maths) |
+
+### 👣 Apollo Trail
+
+| Year | Lessons |
+|---|---|
+| 3 | Timelines, decades and centuries (HASS); Reading in order: first, next, last (English); Place value to 10,000 (Maths) |
+| 4 | Exploring and mapping Australia (HASS); Finding facts fast: scanning (English); Timelines: years between events (Maths) |
+| 5 | The space race (HASS); Inference: reading between the lines (English); Rounding big numbers (Maths) |
+| 6 | Australia becomes a nation (HASS); Cause and effect (English); Millions and beyond (Maths) |
+| 7 | Reading the sky in ancient times (HASS); Viewpoint and evidence (English); Powers of ten and index notation (Maths) |
+
+### 🏁 Moon Buggy Rally
+
+| Year | Lessons |
+|---|---|
+| 3 | Compound words (English); Centimetres and metres (Maths) |
+| 4 | Prefixes: un-, re-, dis- and pre- (English); Metres and kilometres (Maths) |
+| 5 | Suffixes: -ful, -less, -ness and -ly (English); Converting lengths with decimals (Maths) |
+| 6 | Homophones (English); Perimeter of rectangles (Maths) |
+| 7 | Greek and Latin word roots (English); Area of rectangles, triangles and parallelograms (Maths) |
+
+### 📡 Far Side Telescope
+
+| Year | Lessons |
+|---|---|
+| 3 | Making light and reflecting light (Science); Collecting data with tallies and tables (Digital Tech); Quarter, half and full turns (Maths) |
+| 4 | Phases of the Moon (Science); Codes: representing data with symbols (Digital Tech); Right angles (Maths) |
+| 5 | How light travels (Science); Networks and the internet (Digital Tech); Measuring angles in degrees (Maths) |
+| 6 | Bending light: refraction and lenses (Science); How data travels: packets (Digital Tech); Angles on a line and around a point (Maths) |
+| 7 | Light we can't see: the electromagnetic spectrum (Science); Encryption: keeping messages secret (Digital Tech); Angles in a triangle (Maths) |
 
 
 ## How to report a problem while playing

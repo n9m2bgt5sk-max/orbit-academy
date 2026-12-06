@@ -3,6 +3,8 @@ import { MATHS_LESSONS } from './maths.js';
 import './maths2.js';
 import { POOL, LESSONS, REEF } from './reef.js';
 import './earth2.js';
+import './maths3.js';
+import './moon.js';
 for (const [id, L] of Object.entries(MATHS_LESSONS)) if (!LESSONS[id]) LESSONS[id] = L;
 
 // Earth's four zones. Each zone deals 10: 3 Maths, 2 English, 2 Science, 1 HASS, 1 Digital Tech, 1 language.
@@ -11,8 +13,12 @@ export const ZONES = {
   outback: { id: 'outback', world: 'earth', name: 'Outback Ranger', emoji: '🏜️', verb: 'Start the ranger run', where: 'checkpoint' },
   rainforest: { id: 'rainforest', world: 'earth', name: 'Rainforest Zipline', emoji: '🌿', verb: 'Start zipping', where: 'platform' },
   mission: { id: 'mission', world: 'earth', name: 'Mission Control', emoji: '🛰️', verb: 'Start the mission', where: 'console' },
+  crater: { id: 'crater', world: 'moon', name: 'Crater Hop', emoji: '🕳️', verb: 'Start hopping', where: 'crater' },
+  apollo: { id: 'apollo', world: 'moon', name: 'Apollo Trail', emoji: '👣', verb: 'Follow the trail', where: 'marker' },
+  buggy: { id: 'buggy', world: 'moon', name: 'Moon Buggy Rally', emoji: '🏁', verb: 'Start the rally', where: 'checkpoint' },
+  farside: { id: 'farside', world: 'moon', name: 'Far Side Telescope', emoji: '📡', verb: 'Start listening', where: 'dish' },
 };
-export const WORLD_ZONES = { earth: ['reef', 'outback', 'rainforest', 'mission'] };
+export const WORLD_ZONES = { earth: ['reef', 'outback', 'rainforest', 'mission'], moon: ['crater', 'apollo', 'buggy', 'farside'] };
 const zoneOf = L => L.zone || (L.subj === 'language' ? null : 'reef');
 /** Lessons the Training Bay offers for a zone, for one year level and language. */
 export function zoneLessons(zone, year, lang) {

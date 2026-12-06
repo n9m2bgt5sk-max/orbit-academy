@@ -14,7 +14,7 @@ import { dealZone, similar, renderQuestion, trainingBay, fieldGuide, openLesson,
 import { skySVG, moon as moonNow, moonPhase, planets, distanceKm } from './sky.js';
 import { PAINTS, TRAILS } from './models.js';
 
-const VERSION = 'Build 2: Earth complete';
+const VERSION = 'Build 2.2 (6 Dec)';
 const fmt = n => n.toLocaleString('en-AU');
 const P = () => store.profile();
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -29,7 +29,7 @@ function title() {
     <div class="title">Orbit Academy</div><div class="sub">Explore the solar system. Learn on every world.</div>
     <div class="row"><button class="btn red" id="play" style="font-size:30px;padding:18px 46px">▶ Play</button></div>
     ${isIOS && !standalone() ? '<div class="row" style="margin-top:18px"><button class="btn small ghost" id="install">📲 Install on this iPad</button></div>' : ''}
-    <div style="color:#aeb6dc;margin-top:24px;font-size:14px">${VERSION} · Earth, Reef Dive and a flight to the Moon</div></div></div>`);
+    <div style="color:#aeb6dc;margin-top:24px;font-size:14px">${VERSION} · All of Earth and a flight to the Moon</div></div></div>`);
   $('#play').onclick = () => profilesScreen();
   const ins = $('#install'); if (ins) ins.onclick = installHelp;
 }
@@ -169,7 +169,7 @@ function hubScreen(first) {
     onResults: () => results(),
     onLaunch: () => launchPad(),
   });
-  hubStart = null;
+  hubStart = null; window.__hub = scene;
   topHud(); scene.wave();
   if (first) tip('Use the joystick to walk. Follow the yellow arrow to your next beacon, then tap the green button to go in. Light all 4 beacons to power up your rocket!', 8000);
 }
@@ -320,7 +320,7 @@ function flight() {
   addEventListener('keydown', kd); addEventListener('keyup', kd);
   document.body.classList.add('hud-tick');
   flight.cleanup = () => { document.body.classList.remove('hud-tick'); tickQ.length = 0; removeEventListener('keydown', kd); removeEventListener('keyup', kd); clearInterval(fi); };
-  tip('Steer with the stick. Tap FIRE to blast asteroids for Star Coins. Bumping one is harmless!', 5000);
+  tickerSay('🕹️ Steer with the stick. Tap FIRE to blast asteroids for Star Coins. Bumping one is harmless!');
 }
 const MOON_FACTS = [
   'The Moon is about 384,400 km from Earth on average. Its distance changes a little every day, because its orbit is not a perfect circle.',
@@ -451,6 +451,24 @@ function boot() {
   if (P()) applySettings(P());
   title();
 }
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+// Updates: always check for a new version when the game opens or comes back to the front.
+// When one has downloaded, restart straight away if nobody is mid-game, otherwise offer a big "Update now" button.
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+    reg.update().catch(() => {});
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+  }).catch(() => {});
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloading) return;
+    const idle = !!document.querySelector('.title, .profiles') && !document.querySelector('#modal.show, .qwrap');
+    if (idle) { reloading = true; location.reload(); return; }
+    if (document.getElementById('updbtn')) return;
+    const b = document.createElement('button'); b.id = 'updbtn'; b.className = 'btn green'; b.textContent = '✨ New version ready. Tap to update';
+    b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40';
+    b.onclick = () => { reloading = true; location.reload(); }; document.body.appendChild(b);
+  });
+}
 window.__flight = null; window.__oa = { store, title, hubScreen, startReef, reefScreen, zoneScreen, startZone, launchChecklist, dome, shop, settings, flight, results, launchPad, profilesScreen, creatorScreen };
 document.fonts?.ready.then(boot, boot) ?? boot();

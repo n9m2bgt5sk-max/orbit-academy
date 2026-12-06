@@ -24,8 +24,10 @@ export function dealZone(p, zone = 'reef') {
   const y = p.year, ids = zoneLessons(zone, y, p.lang), mine = new Set(ids);
   const mathsL = ids.find(id => LESSONS[id].subj === 'maths');
   const out = []; const used = new Set();
-  const take = test => { const all = POOL.filter(q => !used.has(q.id) && test(q)); const own = all.filter(q => mine.has(q.lesson));
-    const q = pickFrom(own.length ? own : all, used); if (q) { used.add(q.id); out.push(q); } };
+  const world = ZONES[zone].world, worldOf = q => { const L = LESSONS[q.lesson]; return L && L.zone ? ZONES[L.zone]?.world : 'earth'; };
+  // this zone's own lessons first, then other zones on the same world, then anything for the year
+  const take = test => { const all = POOL.filter(q => !used.has(q.id) && test(q)); const own = all.filter(q => mine.has(q.lesson)); const same = all.filter(q => worldOf(q) === world);
+    const q = pickFrom(own.length ? own : same.length ? same : all, used); if (q) { used.add(q.id); out.push(q); } };
   const k0 = Math.floor(Math.random() * 3); for (let i = 0; i < 3; i++) out.push(genFor(mathsL, k0 + i));
   const yr = q => q.year === y;
   take(q => yr(q) && q.subj === 'english' && !isReading(q));

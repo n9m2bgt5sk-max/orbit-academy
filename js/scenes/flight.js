@@ -44,7 +44,7 @@ export function flightScene(p, cb) {
   }
   const facts = cb.facts || []; let factI = 0;
   const ctl = {
-    scene, camera,
+    scene, camera, ship,
     update(dt, t) {
       if (!done) s += (D - START) / SECS * dt;
       const prog = Math.min(1, (s - START) / (D - START));

@@ -1,24 +1,40 @@
 // Earth Hangar hub: tap to walk. Zone portals with beacons, Hangar shop, launch pad, Discovery Dome, Results board.
-import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, pick, gradientSky, glowSprite, walkStick, actionButton, guideArrow } from '../engine.js';
+import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, pick, gradientSky, glowSprite, walkStick, actionButton, guideArrow, starField } from '../engine.js';
 import { buildAvatar, animate, wave } from '../avatar.js';
-import { buildRocket, buildSprocket, beacon, tree, rock } from '../models.js';
+import { buildRocket, buildSprocket, beacon, tree, rock, buildEarth } from '../models.js';
 
 export function hubScene(p, cb) {
-  const scene = new THREE.Scene();
-  scene.add(gradientSky('#5fb6ff', '#d8f0ff')); scene.fog = new THREE.Fog('#bfe3ff', 40, 120);
-  lights(scene, { sky: 0xdff1ff, ground: 0x4c7a3a, hemi: 1.0, key: 1.6, rim: 0.6 });
-  // ocean and island
-  const sea = mesh(new THREE.CircleGeometry(200, 64), M('#2a9df4', { r: 0.25 }), 0, -0.35, 0); sea.rotation.x = -Math.PI / 2; scene.add(sea);
-  const sand = mesh(new THREE.CylinderGeometry(25, 26.5, 0.6, 72), M('#f3d9a0'), 0, -0.3, 0); scene.add(sand);
-  const grass = mesh(new THREE.CylinderGeometry(21.5, 22.5, 0.5, 72), M('#5cc062'), 0, -0.12, 0); scene.add(grass);
-  const ground = [grass, sand];
-  for (const [x, z, r] of [[-15, -8, 4], [15, -9, 3.5], [-6, 14, 3], [16, 10, 2.6]]) { const h = mesh(new THREE.SphereGeometry(r, 24, 12), M('#4fb257'), x, -r * 0.7, z); scene.add(h); }
+  const scene = new THREE.Scene(); const moon = cb.world === 'moon'; const W = moon ? 'moon' : 'earth';
+  let sea = null, earth = null; const ground = [];
+  if (!moon) {
+    scene.add(gradientSky('#5fb6ff', '#d8f0ff')); scene.fog = new THREE.Fog('#bfe3ff', 40, 120);
+    lights(scene, { sky: 0xdff1ff, ground: 0x4c7a3a, hemi: 1.0, key: 1.6, rim: 0.6 });
+    // ocean and island
+    sea = mesh(new THREE.CircleGeometry(200, 64), M('#2a9df4', { r: 0.25 }), 0, -0.35, 0); sea.rotation.x = -Math.PI / 2; scene.add(sea);
+    const sand = mesh(new THREE.CylinderGeometry(25, 26.5, 0.6, 72), M('#f3d9a0'), 0, -0.3, 0); scene.add(sand);
+    const grass = mesh(new THREE.CylinderGeometry(21.5, 22.5, 0.5, 72), M('#5cc062'), 0, -0.12, 0); scene.add(grass);
+    ground.push(grass, sand);
+    for (const [x, z, r] of [[-15, -8, 4], [15, -9, 3.5], [-6, 14, 3], [16, 10, 2.6]]) { const h = mesh(new THREE.SphereGeometry(r, 24, 12), M('#4fb257'), x, -r * 0.7, z); scene.add(h); }
+  } else {
+    // Moon base: grey regolith under a black sky, with Earth hanging overhead
+    scene.background = new THREE.Color('#05060f'); scene.add(starField(1800, 300, 1.6));
+    lights(scene, { sky: 0xe8ecff, ground: 0x2a2d3a, hemi: 0.75, key: 2.0, keyColor: 0xffffff, rim: 0.9, rimColor: 0x9fb2ff });
+    const far = mesh(new THREE.CircleGeometry(220, 64), M('#7d808c', { r: 1 }), 0, -0.36, 0); far.rotation.x = -Math.PI / 2; scene.add(far);
+    const plain = mesh(new THREE.CylinderGeometry(24, 25, 0.5, 72), M('#a9acb8', { r: 1 }), 0, -0.12, 0); scene.add(plain);
+    ground.push(plain, far);
+    for (const [x, z, r] of [[-16, -8, 3.6], [15, -10, 3], [-7, 15, 2.6], [17, 9, 2.4], [5, 17, 1.8], [-18, 4, 1.6], [-10, -14, 2]]) {
+      const rim = mesh(new THREE.TorusGeometry(r, r * 0.22, 10, 32), M('#8e919e', { r: 1 }), x, 0.05, z); rim.rotation.x = Math.PI / 2; rim.scale.z = 0.6; scene.add(rim);
+      const floor = mesh(new THREE.CircleGeometry(r, 28), M('#7a7d89', { r: 1 }), x, 0.02, z); floor.rotation.x = -Math.PI / 2; scene.add(floor);
+    }
+    earth = buildEarth(9); earth.position.set(-45, 42, -110); scene.add(earth);
+  }
   // path stones
-  for (let i = 0; i < 9; i++) { const s = mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.08, 16), M('#e7dcc4'), Math.sin(i * 0.5) * 0.6, 0.14, 3 - i * 2); scene.add(s); }
-  // trees and rocks
-  const trees = [[-17, 0], [-14, 12], [-9, 16], [10, 15], [17, -2], [-18, -4], [4, 18], [-3, -17], [12, -15], [19, 5]];
-  trees.forEach(([x, z], i) => { const t = tree(Math.hypot(x, z) > 17 ? 'palm' : 'gum'); t.position.set(x, 0.1, z); t.rotation.y = i; t.scale.setScalar(1.3); scene.add(t); });
-  [[-5, 8], [8, -1], [-12, -1], [3, 10]].forEach(([x, z]) => { const r = rock(0.6); r.position.set(x, 0.2, z); scene.add(r); });
+  for (let i = 0; i < 9; i++) { const s = mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.08, 16), M(moon ? '#d4d7e2' : '#e7dcc4'), Math.sin(i * 0.5) * 0.6, 0.14, 3 - i * 2); scene.add(s); }
+  if (!moon) {
+    const trees = [[-17, 0], [-14, 12], [-9, 16], [10, 15], [17, -2], [-18, -4], [4, 18], [-3, -17], [12, -15], [19, 5]];
+    trees.forEach(([x, z], i) => { const t = tree(Math.hypot(x, z) > 17 ? 'palm' : 'gum'); t.position.set(x, 0.1, z); t.rotation.y = i; t.scale.setScalar(1.3); scene.add(t); });
+  }
+  [[-5, 8], [8, -1], [-12, -1], [3, 10], ...(moon ? [[12, 4], [-4, -11], [19, -4], [-14, 10]] : [])].forEach(([x, z]) => { const r = rock(0.6, moon ? '#8e919e' : undefined); r.position.set(x, 0.2, z); scene.add(r); });
 
   const interact = [];   // {obj, at:Vector3, fn}
   const pickables = [];
@@ -27,7 +43,7 @@ export function hubScene(p, cb) {
   // Hangar shop
   const hangar = new THREE.Group(); hangar.position.set(-8, 0, -4); scene.add(hangar);
   hangar.add(mesh(new THREE.BoxGeometry(6, 3.6, 4.5), M('#e8ecff'), 0, 1.8, 0));
-  const roof = mesh(new THREE.CylinderGeometry(3.4, 3.4, 4.7, 3, 1), M('#ff5a36'), 0, 4.2, 0); roof.rotation.z = Math.PI / 2; roof.rotation.y = Math.PI / 2; roof.scale.set(0.6, 1, 1.05); hangar.add(roof);
+  const roof = mesh(new THREE.CylinderGeometry(3.4, 3.4, 4.7, 3, 1), M(moon ? '#c9cfe8' : '#ff5a36'), 0, 4.2, 0); roof.rotation.z = Math.PI / 2; roof.rotation.y = Math.PI / 2; roof.scale.set(0.6, 1, 1.05); hangar.add(roof);
   hangar.add(mesh(new THREE.BoxGeometry(3, 2.6, 0.1), M('#20243a'), 0, 1.3, 2.26));
   hangar.add(mesh(new THREE.BoxGeometry(2.2, 0.5, 0.15), M('#ffc22e'), 0, 3.0, 2.3));
   addI(hangar, [-8, 0, -0.8], () => cb.onShop(), 'Hangar shop', '🛠️'); addLabel(hangar, '🛠️ Hangar shop', 5.4);
@@ -55,7 +71,12 @@ export function hubScene(p, cb) {
   addI(dome, [8, 0, 3.6], () => cb.onDome(), 'Discovery Dome', '🔭'); addLabel(dome, '🔭 Discovery Dome', 3.8);
 
   // Zone portals
-  const zones = [
+  const zones = moon ? [
+    { id: 'crater', name: 'Crater Hop', e: '🕳️', pos: [0, 0, -15], col: '#ffc22e', open: true },
+    { id: 'apollo', name: 'Apollo Trail', e: '👣', pos: [-14, 0, 5], col: '#ff5a36', open: true },
+    { id: 'buggy', name: 'Moon Buggy Rally', e: '🏁', pos: [15, 0, -1], col: '#2b5cff', open: true },
+    { id: 'farside', name: 'Far Side Telescope', e: '📡', pos: [-3, 0, 13], col: '#8a4dff', open: true },
+  ] : [
     { id: 'reef', name: 'Reef Dive', e: '🤿', pos: [0, 0, -15], col: '#1fb5d6', open: true },
     { id: 'outback', name: 'Outback Ranger', e: '🏜️', pos: [-14, 0, 5], col: '#e0623a', open: true },
     { id: 'rainforest', name: 'Rainforest Zipline', e: '🌿', pos: [15, 0, -1], col: '#18a35d', open: true },
@@ -66,16 +87,16 @@ export function hubScene(p, cb) {
     const g = new THREE.Group(); g.position.set(...z.pos); g.lookAt(0, 0, 0); scene.add(g);
     const arch = mesh(new THREE.TorusGeometry(1.8, 0.35, 14, 32, Math.PI), M(z.col), 0, 0.2, 0); g.add(arch);
     const fill = mesh(new THREE.CircleGeometry(1.5, 32, 0, Math.PI), M(z.open ? '#7fe8ff' : '#20243a', { op: z.open ? 0.6 : 0.8, unique: true, e: z.open ? 0x1a7a99 : 0, side: THREE.DoubleSide }), 0, 0.2, 0); g.add(fill);
-    const b = beacon(!!p.beacons[`y${p.year}:earth:${z.id}`]); b.position.set(2.8, 0, 0); g.add(b); beacons[z.id] = b;
+    const b = beacon(!!p.beacons[`y${p.year}:${W}:${z.id}`]); b.position.set(2.8, 0, 0); g.add(b); beacons[z.id] = b;
     const at = new THREE.Vector3(...z.pos).multiplyScalar(0.8);
     addI(g, [at.x, 0, at.z], () => z.open ? cb.onZone(z.id) : cb.onLocked(z.name), z.name, z.e); z.at = at;
-    addLabel(g, z.open ? `${z.e} ${z.name}${p.beacons[`y${p.year}:earth:${z.id}`] ? ' ✨' : ''}` : `🔒 ${z.name}`, 2.6, z.open ? '' : 'lock');
+    addLabel(g, z.open ? `${z.e} ${z.name}${p.beacons[`y${p.year}:${W}:${z.id}`] ? ' ✨' : ''}` : `🔒 ${z.name}`, 2.6, z.open ? '' : 'lock');
   });
-  const lit = zones.filter(z => p.beacons[`y${p.year}:earth:${z.id}`]).length;
-  padLabel.el.innerHTML = `🚀 Launch pad · ${lit} of 4 beacons`;
+  const lit = zones.filter(z => p.beacons[`y${p.year}:${W}:${z.id}`]).length;
+  padLabel.el.innerHTML = moon ? `🚀 Launch pad · ${lit} of 4 Moon beacons` : `🚀 Launch pad · ${lit} of 4 beacons`;
 
   // next goal: the first unlit beacon, then the launch pad
-  const nextZone = zones.find(z => z.open && !p.beacons[`y${p.year}:earth:${z.id}`]);
+  const nextZone = zones.find(z => z.open && !p.beacons[`y${p.year}:${W}:${z.id}`]);
   const goal = nextZone ? nextZone.at.clone() : new THREE.Vector3(8, 0, -2.4);
   const arrow = guideArrow(); scene.add(arrow);
   // explorer and Sprocket
@@ -103,6 +124,7 @@ export function hubScene(p, cb) {
       // keep on the island
       const r = Math.hypot(av.position.x, av.position.z); if (r > 23) av.position.multiplyScalar(23 / r);
       animate(av, t, dt, state);
+      av.position.y = moon && state === 'walk' ? 0.1 + Math.abs(Math.sin(t * 4.5)) * 0.45 : 0.1;   // low-gravity bounce on the Moon
       sh.position.set(av.position.x, 0.16, av.position.z);
       // Sprocket floats beside the explorer
       tmp.set(av.position.x + 1.4, 2.1 + Math.sin(t * 2) * 0.15, av.position.z + 0.6); bot.position.lerp(tmp, Math.min(1, dt * 3)); bot.rotation.y = av.rotation.y * 0.5;
@@ -112,7 +134,7 @@ export function hubScene(p, cb) {
       let near = null, nd = 2.4; for (const o of pickables) { const d = o.userData.ia.at.distanceTo(tmp.set(av.position.x, 0, av.position.z)); if (d < nd) { nd = d; near = o.userData.ia; } }
       if (near !== nearIa) { nearIa = near; actionButton(near ? `${near.e} ${near.name} ▶` : null, () => { if (nearIa) nearIa.fn(); }); }
       rocket.position.y = 2.6 + Math.sin(t * 1.5) * 0.04; globe.rotation.y += dt * 0.4; marker.rotation.z += dt * 2;
-      sea.material.color.setHSL(0.57, 0.85, 0.53 + Math.sin(t * 0.7) * 0.015);
+      if (sea) sea.material.color.setHSL(0.57, 0.85, 0.53 + Math.sin(t * 0.7) * 0.015); if (earth) { earth.rotation.y += dt * 0.05; }
     },
     onTap(x, y) {
       const hit = pick(x, y, camera, [...pickables, ...ground]); if (!hit) return;
