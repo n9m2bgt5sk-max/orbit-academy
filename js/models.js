@@ -228,3 +228,22 @@ export function buildMars(r = 0.6) {
   const atm = glowSprite(0xffb08a, r * 2.8); atm.material.opacity = 0.25; m.add(atm);
   return m;
 }
+
+/** Every other world, for flights, skies and the Album. Banded giants, ringed Saturn and Uranus, cratered small worlds. */
+export function buildPlanet(name, r = 0.6) {
+  const g = new THREE.Group(); seed = name.length * 7 + 3;
+  const banded = (cols) => { const c = document.createElement('canvas'); c.width = 8; c.height = 128; const x = c.getContext('2d');
+    cols.forEach((col, i) => { x.fillStyle = col; x.fillRect(0, i * 128 / cols.length, 8, 128 / cols.length + 1); });
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshLambertMaterial({ map: t }); };
+  const ring = (inner, outer, col, op) => { const m = new THREE.Mesh(new THREE.RingGeometry(r * inner, r * outer, 64), new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide, transparent: true, opacity: op })); m.rotation.x = Math.PI / 2 - 0.45; g.add(m); return m; };
+  if (name === 'mercury') { g.add(mesh(new THREE.SphereGeometry(r, 36, 24), M('#9b948a', { r: 0.95 }))); bumps(g, r * 0.97, 14, '#7c766d', [r * 0.08, r * 0.12], 0.3); }
+  else if (name === 'venus') { g.add(mesh(new THREE.SphereGeometry(r, 36, 24), M('#f0c878', { r: 0.7 }))); bumps(g, r * 1.0, 10, '#f7dca0', [r * 0.15, r * 0.15], 0.25); const a = glowSprite(0xffe2a0, r * 2.9); a.material.opacity = 0.35; g.add(a); }
+  else if (name === 'jupiter') { g.add(new THREE.Mesh(new THREE.SphereGeometry(r, 48, 32), banded(['#e9d8b4', '#c48a5a', '#f2e6c8', '#b9774a', '#ead9b8', '#cf9a6a', '#f4ead2', '#b07450', '#e8d6b0']))); const spot = mesh(new THREE.SphereGeometry(r * 0.16, 16, 10), M('#c2563a'), 0, -r * 0.3, r * 0.92); spot.scale.set(1.5, 0.8, 0.4); g.add(spot); }
+  else if (name === 'saturn') { g.add(new THREE.Mesh(new THREE.SphereGeometry(r, 48, 32), banded(['#f1deb0', '#e2c58c', '#f4e4bc', '#d9b97e', '#efdcab', '#e5c995']))); ring(1.3, 1.7, 0xe8d2a0, 0.85); ring(1.75, 2.25, 0xd9c08c, 0.7); }
+  else if (name === 'uranus') { g.add(mesh(new THREE.SphereGeometry(r, 40, 28), M('#a9e4ea', { r: 0.6 }))); const rg = ring(1.5, 1.6, 0xc8d8e0, 0.4); rg.rotation.x = 0.1; g.rotation.z = 1.7; }
+  else if (name === 'neptune') { g.add(new THREE.Mesh(new THREE.SphereGeometry(r, 40, 28), banded(['#4a74e8', '#3f66d8', '#5a84f0', '#3a5ccc', '#4f7ae8']))); const spot = mesh(new THREE.SphereGeometry(r * 0.12, 14, 10), M('#2a3f9a'), r * 0.2, r * 0.2, r * 0.93); spot.scale.set(1.5, 0.8, 0.4); g.add(spot); }
+  else if (name === 'pluto') { g.add(mesh(new THREE.SphereGeometry(r, 36, 24), M('#d9c0a4', { r: 0.9 }))); const heart = mesh(new THREE.SphereGeometry(r * 0.35, 18, 12), M('#f6efe6'), 0, -r * 0.1, r * 0.82); heart.scale.z = 0.4; g.add(heart); bumps(g, r * 0.98, 6, '#8a4a36', [r * 0.12, r * 0.12], 0.3); }
+  else if (name === 'charon') { g.add(mesh(new THREE.SphereGeometry(r, 30, 20), M('#a9a8a6', { r: 0.95 }))); const cap = mesh(new THREE.SphereGeometry(r * 0.4, 16, 10), M('#7a4a3a'), 0, r * 0.85, 0); cap.scale.y = 0.35; g.add(cap); }
+  else { g.add(mesh(new THREE.SphereGeometry(r, 30, 20), M('#cccccc'))); }
+  return g;
+}

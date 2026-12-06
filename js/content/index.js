@@ -5,8 +5,13 @@ import { POOL, LESSONS, REEF } from './reef.js';
 import './earth2.js';
 import './maths3.js';
 import './maths4.js';
+import './maths5.js';
+import './maths6.js';
 import './moon.js';
 import './mars.js';
+import './venus.js';
+import './mercury.js';
+import { WORLDS } from '../worlddata.js';
 import './grow3.js';
 import './grow4.js';
 import './grow5.js';
@@ -30,6 +35,8 @@ export const ZONES = {
   icedrill: { id: 'icedrill', world: 'mars', name: 'Polar Ice Drill', emoji: '🧊', verb: 'Start drilling', where: 'drill site' },
 };
 export const WORLD_ZONES = { earth: ['reef', 'outback', 'rainforest', 'mission'], moon: ['crater', 'apollo', 'buggy', 'farside'], mars: ['rover', 'olympus', 'glide', 'icedrill'] };
+// the worlds beyond Mars describe their own zones
+for (const [w, WC] of Object.entries(WORLDS)) { WORLD_ZONES[w] = WC.zones.map(z => z.id); for (const z of WC.zones) ZONES[z.id] = { id: z.id, world: w, name: z.name, emoji: z.e, verb: z.verb, where: z.where }; }
 const zoneOf = L => L.zone || (L.subj === 'language' ? null : 'reef');
 /** Lessons the Training Bay offers for a zone, for one year level and language. */
 export function zoneLessons(zone, year, lang) {

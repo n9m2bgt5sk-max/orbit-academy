@@ -1,11 +1,12 @@
 // Earth Hangar hub: tap to walk. Zone portals with beacons, Hangar shop, launch pad, Discovery Dome, Results board.
 import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, pick, gradientSky, glowSprite, walkStick, actionButton, guideArrow, starField, COSY } from '../engine.js';
 import { buildAvatar, animate, wave } from '../avatar.js';
+import { WORLDS, worldSky, worldExtras } from '../worlds.js';
 import { buildRocket, buildSprocket, beacon, tree, rock, buildEarth, spikyBush, grassBlades, dirtPatch, cosyPalm, driftwood, rockPool, shell, crab, speckles } from '../models.js';
 
 export function hubScene(p, cb) {
-  const scene = new THREE.Scene(); const W = cb.world || 'earth'; const moon = W !== 'earth'; const mars = W === 'mars';   // "moon" here means any off-Earth base
-  let sea = null, earth = null; const ground = [];
+  const scene = new THREE.Scene(); const W = cb.world || 'earth'; const moon = W !== 'earth'; const mars = W === 'mars'; const WC = WORLDS[W], E = WC && (WC.hubEnv || WC.env);   // "moon" here means any off-Earth base
+  let sea = null, earth = null; const ground = []; const anim0 = [];
   if (!moon) {
     scene.add(gradientSky('#5fb6ff', '#d8f0ff')); scene.fog = new THREE.Fog('#bfe3ff', 40, 120);
     lights(scene, { sky: 0xdff1ff, ground: 0x4c7a3a, hemi: 1.0, key: 1.6, rim: 0.6 });
@@ -17,14 +18,21 @@ export function hubScene(p, cb) {
     for (const [x, z, r] of [[-15, -8, 4], [15, -9, 3.5], [-6, 14, 3], [16, 10, 2.6]]) { const h = mesh(new THREE.SphereGeometry(r, 24, 12), M('#4fb257'), x, -r * 0.7, z); scene.add(h); }
   } else {
     // Moon base: grey regolith under a black sky, with Earth hanging overhead. Mars base: red dust under a butterscotch sky.
-    const G = mars ? { far: '#b5583a', plain: '#c96f44', rim: '#a9512f', floor: '#b25c37', speck: '#a8502e', speck2: '#e09a6c', peb: ['#8f3f25', '#a9512f', '#7a3520'] }
+    const G = E ? E.G : mars ? { far: '#b5583a', plain: '#c96f44', rim: '#a9512f', floor: '#b25c37', speck: '#a8502e', speck2: '#e09a6c', peb: ['#8f3f25', '#a9512f', '#7a3520'] }
       : { far: '#7d808c', plain: '#a9acb8', rim: '#8e919e', floor: '#7a7d89', speck: '#8d909c', speck2: '#c3c6d0', peb: ['#8e919e', '#7d808c', '#b4b7c2'] };
-    if (mars) { scene.add(gradientSky('#d89a6e', '#f4d2a8')); scene.fog = new THREE.Fog('#f0c49a', 50, 150); lights(scene, { sky: 0xffe0c0, ground: 0x8a3a1a, hemi: 1.0, key: 1.6, keyColor: 0xffe8d0, rim: 0.5 }); }
+    if (E) { anim0.push(...worldSky(scene, E)); anim0.push(...worldExtras(scene, E, E.extras, { hub: true })); }
+    else if (mars) { scene.add(gradientSky('#d89a6e', '#f4d2a8')); scene.fog = new THREE.Fog('#f0c49a', 50, 150); lights(scene, { sky: 0xffe0c0, ground: 0x8a3a1a, hemi: 1.0, key: 1.6, keyColor: 0xffe8d0, rim: 0.5 }); }
     else { scene.background = new THREE.Color('#05060f'); scene.add(starField(1800, 300, 1.6)); lights(scene, { sky: 0xe8ecff, ground: 0x2a2d3a, hemi: 0.75, key: 2.0, keyColor: 0xffffff, rim: 0.9, rimColor: 0x9fb2ff }); }
-    const far = mesh(new THREE.CircleGeometry(220, 64), M(G.far, { r: 1 }), 0, -0.36, 0); far.rotation.x = -Math.PI / 2; scene.add(far);
+    const far = mesh(new THREE.CircleGeometry(220, 64), M(G.far, { r: 1 }), 0, E && E.deck ? -6 : -0.36, 0); far.rotation.x = -Math.PI / 2; scene.add(far);
     const plain = mesh(new THREE.CylinderGeometry(24, 25, 0.5, 72), M(G.plain, { r: 1 }), 0, -0.12, 0); scene.add(plain);
     ground.push(plain, far);
-    for (const [x, z, r] of [[-16, -8, 3.6], [15, -10, 3], [-7, 15, 2.6], [17, 9, 2.4], [5, 17, 1.8], [-18, 4, 1.6], [-10, -14, 2]]) {
+    if (E && E.deck) {   // a floating deck: railings round the edge and big lift balloons
+      for (let k = 0; k < 48; k++) { const a = k / 48 * Math.PI * 2; scene.add(mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.1, 6), M('#8a90a8'), Math.cos(a) * 24.3, 0.55, Math.sin(a) * 24.3)); }
+      const rail = mesh(new THREE.TorusGeometry(24.3, 0.08, 6, 96), M('#ffc22e'), 0, 1.1, 0); rail.rotation.x = Math.PI / 2; scene.add(rail);
+      const under = mesh(new THREE.CylinderGeometry(25, 14, 5, 48), M('#aab0c4'), 0, -2.8, 0); scene.add(under);
+      [[-18, -18], [18, -16], [-20, 16], [20, 18]].forEach(([x, z]) => { const b = mesh(new THREE.SphereGeometry(4, 20, 14), M('#fff4e0'), x * 1.25, 16, z * 1.25); b.scale.y = 1.15; scene.add(b); });
+    }
+    if (!(E && !E.craters)) for (const [x, z, r] of [[-16, -8, 3.6], [15, -10, 3], [-7, 15, 2.6], [17, 9, 2.4], [5, 17, 1.8], [-18, 4, 1.6], [-10, -14, 2]]) {
       const rim = mesh(new THREE.TorusGeometry(r, r * 0.22, 10, 32), M(G.rim, { r: 1 }), x, 0.05, z); rim.rotation.x = Math.PI / 2; rim.scale.z = 0.6; scene.add(rim);
       const floor = mesh(new THREE.CircleGeometry(r, 28), M(G.floor, { r: 1 }), x, 0.02, z); floor.rotation.x = -Math.PI / 2; scene.add(floor);
     }
@@ -33,10 +41,11 @@ export function hubScene(p, cb) {
       scene.add(speckles(400, () => { const a = Math.random() * 6.28, r = Math.sqrt(Math.random()) * 24; return [Math.cos(a) * r, Math.sin(a) * r]; }, G.speck2, 0.11));
       for (let i = 0; i < 60; i++) { const a = Math.random() * 6.28, r = 3 + Math.random() * 20; const pb = rock(0.08 + Math.random() * 0.14, G.peb[i % 3]); pb.position.set(Math.cos(a) * r, 0.18, Math.sin(a) * r); scene.add(pb); }
     }
-    if (mars) { const ph = rock(1.6, '#8a7a6e'); ph.position.set(-40, 40, -120); scene.add(ph); const de = rock(0.9, '#9a8a7e'); de.position.set(30, 50, -140); scene.add(de); }   // Phobos and Deimos
+    if (E) { /* sky objects come from the world config */ }
+    else if (mars) { const ph = rock(1.6, '#8a7a6e'); ph.position.set(-40, 40, -120); scene.add(ph); const de = rock(0.9, '#9a8a7e'); de.position.set(30, 50, -140); scene.add(de); }   // Phobos and Deimos
     else { earth = buildEarth(9); earth.position.set(-45, 42, -110); scene.add(earth); }
   }
-  const anim = [];
+  const anim = [...anim0];
   const FP = [11.5, 11]; const clearOfFree = ([x, z]) => Math.hypot(x - FP[0], z - FP[1]) > 4.5;   // keep the free play pad clear
   if (COSY && !moon) {
     // cosy island: a sandy clearing in the middle, grass blades, palms and coastal bushes, and a beach with driftwood, shells, rock pools and crabs
@@ -59,7 +68,7 @@ export function hubScene(p, cb) {
     const trees = [[-17, 0], [-14, 12], [-9, 16], [10, 15], [17, -2], [-18, -4], [4, 18], [-3, -17], [12, -15], [19, 5]];
     trees.forEach(([x, z], i) => { const t = tree(Math.hypot(x, z) > 17 ? 'palm' : 'gum'); t.position.set(x, 0.1, z); t.rotation.y = i; t.scale.setScalar(1.3); scene.add(t); });
   }
-  [[-5, 8], [8, -1], [-12, -1], [3, 10], ...(moon ? [[12, 4], [-4, -11], [19, -4], [-14, 10]] : [])].forEach(([x, z]) => { const r = rock(0.6, mars ? '#8f3f25' : moon ? '#8e919e' : undefined); r.position.set(x, 0.2, z); scene.add(r); });
+  [[-5, 8], [8, -1], [-12, -1], [3, 10], ...(moon ? [[12, 4], [-4, -11], [19, -4], [-14, 10]] : [])].forEach(([x, z]) => { const r = rock(0.6, E ? E.G.peb[0] : mars ? '#8f3f25' : moon ? '#8e919e' : undefined); r.position.set(x, 0.2, z); scene.add(r); });
 
   const interact = [];   // {obj, at:Vector3, fn}
   const pickables = [];
@@ -110,7 +119,8 @@ export function hubScene(p, cb) {
   addI(fp, [FP[0] - 2.8, 0, FP[1] - 1.5], () => cb.onFree && cb.onFree(), `Free Play: ${FR.name}`, FR.locked ? '🔒' : FR.emoji); addLabel(fp, `${FR.locked ? '🔒' : FR.emoji} Free Play: ${FR.name}`, 3.4);
 
   // Zone portals
-  const zones = mars ? [
+  const POS = [[0, 0, -15], [-14, 0, 5], [15, 0, -1], [-3, 0, 13]];
+  const zones = WC ? WC.zones.map((z, i) => ({ id: z.id, name: z.name, e: z.e, pos: POS[i], col: z.col, open: true })) : mars ? [
     { id: 'rover', name: 'Rover Drive', e: '🚙', pos: [0, 0, -15], col: '#ffc22e', open: true },
     { id: 'olympus', name: 'Olympus Climb', e: '🌋', pos: [-14, 0, 5], col: '#ff5a36', open: true },
     { id: 'glide', name: 'Dust Storm Glide', e: '🚁', pos: [15, 0, -1], col: '#2b5cff', open: true },
@@ -137,7 +147,7 @@ export function hubScene(p, cb) {
     addLabel(g, z.open ? `${z.e} ${z.name}${p.beacons[`y${p.year}:${W}:${z.id}`] ? ' ✨' : ''}` : `🔒 ${z.name}`, 2.6, z.open ? '' : 'lock');
   });
   const lit = zones.filter(z => p.beacons[`y${p.year}:${W}:${z.id}`]).length;
-  padLabel.el.innerHTML = moon ? `🚀 Launch pad · ${lit} of 4 ${mars ? 'Mars' : 'Moon'} beacons` : `🚀 Launch pad · ${lit} of 4 beacons`;
+  padLabel.el.innerHTML = moon ? `🚀 Launch pad · ${lit} of 4 ${WC ? WC.name : mars ? 'Mars' : 'Moon'} beacons` : `🚀 Launch pad · ${lit} of 4 beacons`;
 
   // next goal: the first unlit beacon, then the launch pad
   const nextZone = zones.find(z => z.open && !p.beacons[`y${p.year}:${W}:${z.id}`]);
@@ -158,7 +168,7 @@ export function hubScene(p, cb) {
     targets: () => pickables.map(o => ({ name: o.userData.ia.name, x: o.userData.ia.at.x, z: o.userData.ia.at.z })),   // for the reachability check
     scene, camera,
     update(dt, t) {
-      anim.forEach(f => f(t));
+      anim.forEach(f => f(t, dt));
       let state = 'idle';
       const j = ctl.joy || { x: 0, y: 0 }, jl = Math.hypot(j.x, j.y);
       if (jl > 0.15) { target = null; pending = null; marker.visible = false; tmp.set(j.x, 0, j.y); av.position.addScaledVector(tmp.normalize(), 6.5 * dt * Math.min(1, jl)); av.rotation.y = Math.atan2(j.x, j.y); state = 'walk'; }
@@ -170,7 +180,7 @@ export function hubScene(p, cb) {
       // keep on the island
       const r = Math.hypot(av.position.x, av.position.z); const RMAX = COSY && !moon ? 27.5 : 23; if (r > RMAX) av.position.multiplyScalar(RMAX / r);
       animate(av, t, dt, state);
-      av.position.y = moon && !mars && state === 'walk' ? 0.1 + Math.abs(Math.sin(t * 4.5)) * 0.45 : 0.1;   // low-gravity bounce on the Moon
+      av.position.y = moon && !mars && !WC && state === 'walk' ? 0.1 + Math.abs(Math.sin(t * 4.5)) * 0.45 : 0.1;   // low-gravity bounce on the Moon
       sh.position.set(av.position.x, 0.16, av.position.z);
       // Sprocket floats beside the explorer
       tmp.set(av.position.x + 1.4, 2.1 + Math.sin(t * 2) * 0.15, av.position.z + 0.6); bot.position.lerp(tmp, Math.min(1, dt * 3)); bot.rotation.y = av.rotation.y * 0.5;

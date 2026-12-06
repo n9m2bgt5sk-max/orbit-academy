@@ -6,8 +6,9 @@
 import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, gradientSky, glowSprite, walkStick, actionButton, guideArrow, angDiff, starField, COSY } from '../engine.js';
 import { buildAvatar, animate } from '../avatar.js';
 import { buildEarth, rock, cosyPalm, spikyBush, grassBlades, speckles, shell, crab } from '../models.js';
-import { quadBike, moonBuggy, helicopter } from './trail.js';
+import { quadBike, moonBuggy, helicopter, marsRover } from './trail.js';
 import { sfx } from '../ui.js';
+import { WORLDS, worldSky, worldExtras, worldRock } from '../worlds.js';
 
 let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647; const R = (a, b) => a + rnd() * (b - a);
 
@@ -17,8 +18,11 @@ export const FREE = {
   mars: { name: 'Canyon Target Patrol', mode: 'targets', goal: 'Fly the helicopter and tag all 12 moving practice drones with FIRE!', emoji: '🚁', g: 4, ground: '#c96f44', speck: '#a8502e', jump: 4.2, speed: 9, fly: true, top: 11 },
 };
 
+// the worlds beyond Mars bring their own free play game and colours
+for (const [w, WC] of Object.entries(WORLDS)) FREE[w] = { ...WC.free, ground: WC.env.G.plain, speck: WC.env.G.speck, cfg: WC };
+
 export function freePlayScene(p, world, cb) {
-  const W = FREE[world]; const moon = world === 'moon', mars = world === 'mars', FLY = !!W.fly; seed = moon ? 21 : mars ? 31 : 11;
+  const W = FREE[world]; const moon = world === 'moon', mars = world === 'mars', FLY = !!W.fly; seed = moon ? 21 : mars ? 31 : 11 + world.length * 13; const WC = W.cfg, E = WC && WC.env;
   const scene = new THREE.Scene(); const anim = [];
   const SIZE = 46;   // the park is a circle this big; you cannot drive out of it
   // bumps and ramps: smooth mounds the buggy can launch off
@@ -28,7 +32,9 @@ export function freePlayScene(p, world, cb) {
   for (let i = 0; i < 4; i++) bumps.push({ x: -6 + i * 4, z: -22, h: 1.6 + i * 0.6, w: 2.2 });
   const hAt = (x, z) => { let h = 0; for (const b of bumps) { const d2 = ((x - b.x) ** 2 + (z - b.z) ** 2) / (b.w * b.w); if (d2 < 9) h += b.h * Math.exp(-d2); } const r = Math.hypot(x, z); if (r > SIZE - 3) h += (r - (SIZE - 3)) * 1.2; return h; };
 
-  if (mars) {
+  if (E) {
+    anim.push(...worldSky(scene, E)); anim.push(...worldExtras(scene, E, (E.extras || []).filter(x => x === 'volcano'), { farOnly: true }));
+  } else if (mars) {
     scene.add(gradientSky('#d89a6e', '#f4d2a8')); scene.fog = new THREE.Fog('#f0c49a', 60, 170);
     lights(scene, { sky: 0xffe0c0, ground: 0x8a3a1a, hemi: 1.0, key: 1.6, keyColor: 0xffe8d0, rim: 0.5 });
     const ph = rock(2.2, '#8a7a6e'); ph.position.set(-40, 45, -130); scene.add(ph);   // Phobos
@@ -56,7 +62,12 @@ export function freePlayScene(p, world, cb) {
   // scenery that suits each world
   const edge = (n, f) => { for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + R(0, 0.2), r = SIZE + R(-1, 2); f(Math.cos(a) * r, Math.sin(a) * r, i); } };
   const towers = [];
-  if (mars) {   // canyon: tall rock towers to fly around, high canyon walls at the edge, and small rocks
+  if (E) {   // pebbles in the world's colours, and big boulders round the edge
+    for (let i = 0; i < 70; i++) { const a = rnd() * 6.28, r = R(4, SIZE - 4); const x = Math.cos(a) * r, z = Math.sin(a) * r; const s = worldRock(E, R(0.1, 0.3), i); s.position.set(x, hAt(x, z) + 0.05, z); scene.add(s); }
+    edge(26, (x, z, i) => { const s = worldRock(E, R(1.2, 2.6), i); s.position.set(x, 0.5, z); scene.add(s); });
+    if (E.craters) for (let i = 0; i < 12; i++) { const a = i * 2.1, r = 14 + (i % 3) * 10; const x = Math.cos(a) * r, z = Math.sin(a) * r, cr = R(1, 2.2);
+      const rim = mesh(new THREE.TorusGeometry(cr, cr * 0.2, 8, 24), M(E.G.rim), x, hAt(x, z) + 0.06, z); rim.rotation.x = Math.PI / 2; rim.scale.z = 0.5; scene.add(rim); }
+  } else if (mars) {   // canyon: tall rock towers to fly around, high canyon walls at the edge, and small rocks
     for (let i = 0; i < 9; i++) { const a = i * 0.7 + 0.4, r = 12 + (i % 3) * 9; const x = Math.cos(a * 2.3) * r, z = Math.sin(a * 2.3) * r, h = R(4, 8);
       const t = mesh(new THREE.CylinderGeometry(R(1.4, 2), R(2.4, 3.2), h, 7), M(['#b5583a', '#a9512f', '#c96f44'][i % 3], { flat: true }), x, h / 2 + hAt(x, z) - 0.3, z); scene.add(t); towers.push({ x, z, r: 3.0, h: h + hAt(x, z) - 0.3 }); }
     edge(30, (x, z, i) => { const h = R(9, 16); const t = mesh(new THREE.CylinderGeometry(R(3, 5), R(5, 7), h, 7), M(['#b5583a', '#a9512f', '#8f3f25'][i % 3], { flat: true }), x * 1.08, h / 2 - 1, z * 1.08); scene.add(t); });
@@ -85,7 +96,7 @@ export function freePlayScene(p, world, cb) {
     g.userData.ban = ban; return g;
   }
   if (MODE === 'race') {
-    const NG = 16; for (let k = 0; k < NG; k++) { const [lx, lz, th] = loop(k, NG, 22, base0z - 22); const x0 = lx * 1.5, z0 = lz; const wob = k === NG - 1 ? 0 : Math.sin(k * 2.1) * 4;   /* an oval course that fits inside the beach */ const x = x0 + Math.sin(th) * wob, z = z0 + Math.cos(th) * wob; const g = gateAt(x, z, th, k === NG - 1 ? '#ff5a36' : '#ffc22e', k === NG - 1 ? '🏁 Finish' : `${k + 1}`); g.userData.pos = new THREE.Vector3(x, hAt(x, z) + 1, z); goals.push(g); }
+    const NG = W.gates || 16; for (let k = 0; k < NG; k++) { const [lx, lz, th] = loop(k, NG, 22, base0z - 22); const x0 = lx * 1.5, z0 = lz; const wob = k === NG - 1 ? 0 : Math.sin(k * 2.1) * 4;   /* an oval course that fits inside the beach */ const x = x0 + Math.sin(th) * wob, z = z0 + Math.cos(th) * wob; const g = gateAt(x, z, th, k === NG - 1 ? '#ff5a36' : '#ffc22e', k === NG - 1 ? '🏁 Finish' : `${k + 1}`); g.userData.pos = new THREE.Vector3(x, hAt(x, z) + 1, z); goals.push(g); }
   } else if (MODE === 'rings') {
     for (let k = 0; k < 10; k++) { const [x, z, th] = loop(k, 11, 20, base0z - 20); const cy = hAt(x, z) + 3; const r = mesh(new THREE.TorusGeometry(1.8, 0.16, 10, 36), glowMat('#5ec8ff'), x, cy, z); r.rotation.y = th + Math.PI / 2; scene.add(r); r.userData.pos = new THREE.Vector3(x, cy, z); addLabel(r, `${k + 1}`, 2.4); goals.push(r); }
     const [x, z, th] = loop(10, 11, 20, base0z - 20); const g = gateAt(x, z, th, '#ff5a36', '🏁 Finish'); g.userData.pos = new THREE.Vector3(x, hAt(x, z) + 1, z); goals.push(g);
@@ -108,7 +119,8 @@ export function freePlayScene(p, world, cb) {
   const fire = () => { if (cool > 0 || finished) return; cool = 0.22; const b = mesh(new THREE.SphereGeometry(0.22, 8, 6), glowMat('#5ef0c0'), base.x, y + 0.9, base.z); scene.add(b); bolts.push({ m: b, v: new THREE.Vector3(Math.sin(heading), 0, Math.cos(heading)).multiplyScalar(38), life: 1.1 }); sfx.tap(); };
 
   // the buggy and driver
-  const vehicle = mars ? helicopter() : moon ? moonBuggy() : quadBike(); scene.add(vehicle);
+  const VEH = { rover: marsRover, buggy: moonBuggy, quad: quadBike, heli: helicopter };
+  const vehicle = W.vehicle ? VEH[W.vehicle]() : mars ? helicopter() : moon ? moonBuggy() : quadBike(); scene.add(vehicle);
   const av = buildAvatar(p.look); scene.add(av);
   const sh = blobShadow(1.1); scene.add(sh);
   let heading = Math.PI, vy = 0, y = 0, air = false, fwd = 0, airTime = 0;

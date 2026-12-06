@@ -11,14 +11,14 @@ Golden rule: anything the author is not 100% sure of is listed here. Maths quest
 - Question (language, all years): "How do you say "thank you" in Mandarin?" Answer: **谢谢 (xièxie)**
 - Question (language, all years): "What does 再见 (zàijiàn) mean?" Answer: **goodbye**
 - Question (language, all years): "How do you say "three" in Mandarin?" Answer: **三 (sān)**
-- …and 22 more language items with the same note (see QUESTIONS.md).
+- …and 27 more language items with the same note (see QUESTIONS.md).
 
 ## 3. Japanese: kana and romaji checked by the author, but not by a native speaker. 4 can also be "し (shi)".
 
 - Question (language, all years): "How do you say "thank you" in Japanese?" Answer: **ありがとう (arigatō)**
 - Question (language, all years): "What does さようなら (sayōnara) mean?" Answer: **goodbye**
 - Question (language, all years): "How do you say "three" in Japanese?" Answer: **さん (san)**
-- …and 17 more language items with the same note (see QUESTIONS.md).
+- …and 22 more language items with the same note (see QUESTIONS.md).
 
 ## 4. Spanish: "caliente" is hot to touch; for hot weather Spanish says "hace calor". Check this is acceptable.
 
@@ -40,23 +40,111 @@ Golden rule: anything the author is not 100% sure of is listed here. Maths quest
 
 - Question (english, Year 6): "How many commas does this list need? "We need ropes torches tape and food."" Answer: **2**
 
-## 7. "many heads" meaning and ~25 km distance are commonly given; please confirm.
+## 7. Uses NASA average temperatures, rounded.
+
+- Question (science, Year 7): "According to the table, which planet has the lowest average temperature?" Answer: **Mars**
+
+## 8. Common AIATSIS wording; counts vary by source.
+
+- Question (hass, Year 4): "About how many First Nations languages were spoken in Australia before 1788?" Answer: **more than 250**
+
+## 9. Uses the Venera surface times above.
+
+- Question (digital, Year 5): "In the table, how long did Venera 13 last?" Answer: **127 min**
+
+## 10. Spanish: "el agua" uses "el" even though agua is a feminine noun (it starts with a stressed a). This is correct, but may surprise learners.
+
+- Question (language, all years): "What does el pan mean?" Answer: **bread**
+- Question (language, all years): "How do you say "milk" in Spanish?" Answer: **la leche**
+- Question (language, all years): "What does el arroz mean?" Answer: **rice**
+- Question (language, all years): "How do you say "apple" in Spanish?" Answer: **la manzana**
+- Lesson "Spanish: food and drink": "(whole lesson)" Answer: ****
+
+## 11. Mandarin: characters and tones checked by the author, but not by a native speaker. Mandarin: 米饭 (mǐfàn) is cooked rice; uncooked rice is 米 (mǐ).
+
+- Question (language, all years): "What does 面包 (miànbāo) mean?" Answer: **bread**
+- Question (language, all years): "How do you say "milk" in Mandarin?" Answer: **牛奶 (niúnǎi)**
+- Question (language, all years): "What does 米饭 (mǐfàn) mean?" Answer: **rice**
+- Question (language, all years): "How do you say "apple" in Mandarin?" Answer: **苹果 (píngguǒ)**
+- Lesson "Mandarin: food and drink": "(whole lesson)" Answer: ****
+
+## 12. Japanese: kana and romaji checked by the author, but not by a native speaker. 4 can also be "し (shi)". Japanese: ごはん (gohan) means cooked rice and also "a meal". Kana and romaji not checked by a native speaker.
+
+- Question (language, all years): "What does パン (pan) mean?" Answer: **bread**
+- Question (language, all years): "How do you say "milk" in Japanese?" Answer: **ぎゅうにゅう (gyūnyū)**
+- Question (language, all years): "What does ごはん (gohan) mean?" Answer: **rice**
+- Question (language, all years): "How do you say "apple" in Japanese?" Answer: **りんご (ringo)**
+- Lesson "Japanese: food and drink": "(whole lesson)" Answer: ****
+
+## 13. DFAT figures; can change over time.
+
+- Question (hass, Year 6): "Which country is Australia's biggest trading partner?" Answer: **China**
+
+## 14. "many heads" meaning and ~25 km distance are commonly given; please confirm.
 
 - Question (hass, Year 4): "Which famous rock formation is near Uluru?" Answer: **Kata Tjuta**
 
-## 8. Passage claim: "more than half of the world's kinds of plants and animals" live in rainforests (commonly quoted estimate). Please confirm wording.
+## 15. Passage claim: "more than half of the world's kinds of plants and animals" live in rainforests (commonly quoted estimate). Please confirm wording.
 
 - Question (english, Year 4): "What is the main idea of this text?" Answer: **Rainforests are important to the whole planet.**
 
-## 9. Many eucalypt adult leaves hang vertically; generally accepted water-saving adaptation. Please confirm wording.
+## 16. Many eucalypt adult leaves hang vertically; generally accepted water-saving adaptation. Please confirm wording.
 
 - Question (science, Year 5): "A gum tree's leaves often hang down edge-on to the Sun. How does this help?" Answer: **Less leaf faces the hot sun, so it loses less water.**
 
-## 10. Most Australian schools teach 7 continents and 5 oceans, but some models count differently (for example, 6 continents, or "Oceania" instead of "Australia").
+## 17. Most Australian schools teach 7 continents and 5 oceans, but some models count differently (for example, 6 continents, or "Oceania" instead of "Australia").
 
 - Practice question in lesson "Continents and oceans": "How many continents are there?" Answer: **7**
 
-## 11. Curriculum year placement
+## 18. Average temperatures are NASA fact-sheet values (Mercury 167, Venus 464, Earth 15, Mars −65 °C), rounded. Check they match the source you prefer.
+
+- Lesson "Using data: is closer always hotter?": "(whole lesson)" Answer: ****
+
+## 19. The "can't walk backwards" reason for the Coat of Arms animals is a popular explanation, not an official one. Worded as "people say".
+
+- Lesson "Australia's national symbols": "(whole lesson)" Answer: ****
+
+## 20. "More than 60,000 years" and "more than 250 languages" follow common Australian government and AIATSIS wording; some sources say 65,000 years. Check you are happy with this wording.
+
+- Lesson "First Nations Australians and Country": "(whole lesson)" Answer: ****
+
+## 21. 1902: the Commonwealth Franchise Act gave most women the federal vote but excluded most Aboriginal people. Worded "most women". Check you are happy with this simplification.
+
+- Lesson "Voting and democracy in Australia": "(whole lesson)" Answer: ****
+
+## 22. 753 BC is the traditional (legendary) founding date of Rome; the Colosseum was finished around AD 80. Both worded with "legend" and "around".
+
+- Lesson "Ancient Rome": "(whole lesson)" Answer: ****
+
+## 23. Venera 13 (1982) is recorded as lasting about 127 minutes on the surface; Venera 7 (1970) sent data for about 23 minutes. Check the figures if you use them elsewhere.
+
+- Lesson "Organising data in tables": "(whole lesson)" Answer: ****
+
+## 24. "Millions of Australian homes have solar panels" follows Clean Energy Regulator / Australian Energy Council figures (over 3 million rooftop systems by the mid-2020s). Check you are happy with "millions".
+
+- Lesson "Energy from the Sun": "(whole lesson)" Answer: ****
+
+## 25. Platypus length: Australian Museum gives roughly 40 to 50 cm including the tail (males larger). Check you are happy with this range.
+
+- Lesson "Reading a fact file": "(whole lesson)" Answer: ****
+
+## 26. "About 18 of the original crew made it back" follows the usual count of survivors on the Victoria in 1522; sources differ slightly. Worded "about".
+
+- Lesson "Sailing around the world": "(whole lesson)" Answer: ****
+
+## 27. "More than a quarter of Australians were born overseas" follows ABS figures (about 30% in recent years). Check the latest ABS release.
+
+- Lesson "Coming to Australia": "(whole lesson)" Answer: ****
+
+## 28. Trading partners and main exports follow DFAT trade statistics (China is the largest two-way partner). These can change; check the latest DFAT "Trade and investment at a glance".
+
+- Lesson "Australia trades with the world": "(whole lesson)" Answer: ****
+
+## 29. The Terracotta Army was found in 1974 near Xi'an; "thousands" follows common estimates (about 8,000 figures). Check you are happy with the wording.
+
+- Lesson "Ancient China": "(whole lesson)" Answer: ****
+
+## 30. Curriculum year placement
 
 Each lesson names the Australian Curriculum v9 strand it teaches, but the exact year placement of each topic was written from the author's knowledge, not checked line by line against the official v9 content descriptions. Please glance down the table below and flag any topic that looks like it belongs in a different year.
 
@@ -179,6 +267,86 @@ Each lesson names the Australian Curriculum v9 strand it teaches, but the exact 
 | 5 | Solids, liquids and gases (Science); Below zero: negative numbers (Maths) |
 | 6 | Reversible and irreversible changes (Science); Comparing and ordering integers (Maths) |
 | 7 | Mixtures and separating them (Science); Volume of rectangular prisms (Maths) |
+
+### ☁️ Cloud Hopper
+
+| Year | Lessons |
+|---|---|
+| 3 | Venus: the hottest planet (Science); Doubling and halving (Maths) |
+| 4 | Clouds and the water cycle (Science); Division with remainders (Maths) |
+| 5 | Why is Venus so hot? (Science); Estimating to check (Maths) |
+| 6 | Galileo and the phases of Venus (Science); Dividing bigger numbers (Maths) |
+| 7 | Using data: is closer always hotter? (Science); Highest common factor and lowest common multiple (Maths) |
+
+### 🔥 Lava Plains Rover
+
+| Year | Lessons |
+|---|---|
+| 3 | Prepositions: where and when (English); Reading a recount (English); Unit fractions (Maths) |
+| 4 | Noun groups (English); Reading poems: rhyme and imagery (English); Equivalent fractions (Maths) |
+| 5 | Modal verbs: how sure are we? (English); Comparing two texts (English); Comparing and ordering fractions (Maths) |
+| 6 | Text connectives (English); Reading explanations (English); Fractions, decimals and percentages (Maths) |
+| 7 | Nominalisation (English); Spotting bias (English); Multiplying and dividing fractions (Maths) |
+
+### 🌋 Maat Mons Climb
+
+| Year | Lessons |
+|---|---|
+| 3 | Life cycles (Science); Adding and subtracting with trading (Maths) |
+| 4 | Friction: the force that slows things (Science); Area on a grid (Maths) |
+| 5 | Sound: making vibrations (Science); Area of rectangles (Maths) |
+| 6 | How heat moves (Science); Area of composite shapes (Maths) |
+| 7 | Food webs and human impact (Science); Big areas: square metres and hectares (Maths) |
+
+### 🛰️ Lander Trail
+
+| Year | Lessons |
+|---|---|
+| 3 | Australia's national symbols (HASS); Files and folders (Digital Tech); Counting money (Maths) |
+| 4 | First Nations Australians and Country (HASS); Strong passwords (Digital Tech); Working out change (Maths) |
+| 5 | The Australian colonies (HASS); Organising data in tables (Digital Tech); Budgets and best buys (Maths) |
+| 6 | Voting and democracy in Australia (HASS); Events: when something happens (Digital Tech); Discounts and sales (Maths) |
+| 7 | Ancient Rome (HASS); Checking input: validation (Digital Tech); GST and profit (Maths) |
+
+### ☀️ Solar Farm
+
+| Year | Lessons |
+|---|---|
+| 3 | Shadows and the Sun (Science); Hardware and software (Digital Tech); Odd and even numbers (Maths) |
+| 4 | What plants need (Science); Your digital footprint (Digital Tech); Multiples (Maths) |
+| 5 | Energy from the Sun (Science); Decisions with AND, OR and NOT (Digital Tech); Factors (Maths) |
+| 6 | Conductors and insulators (Science); Spreadsheet formulas (Digital Tech); Prime and composite numbers (Maths) |
+| 7 | Renewable and non-renewable resources (Science); Functions: reusable code (Digital Tech); Square numbers and square roots (Maths) |
+
+### 🏎️ Crater Rim Rover
+
+| Year | Lessons |
+|---|---|
+| 3 | Reading a fact file (English); 2D shapes: sides and corners (Maths) |
+| 4 | Making predictions (English); Lines of symmetry (Maths) |
+| 5 | Reading diagrams and numbers in texts (English); 3D objects: faces, edges and vertices (Maths) |
+| 6 | Theme: the big message (English); Prisms and pyramids (Maths) |
+| 7 | Point of view: who tells the story? (English); Angles in quadrilaterals (Maths) |
+
+### 🧗 Great Cliff Climb
+
+| Year | Lessons |
+|---|---|
+| 3 | Mercury: the smallest, fastest planet (Science); Comparing and ordering numbers (Maths) |
+| 4 | Craters: scars from space rocks (Science); Tenths and hundredths (Maths) |
+| 5 | Sunlight and distance (Science); Comparing and rounding decimals (Maths) |
+| 6 | Ice in the shadows (Science); Adding and subtracting decimals (Maths) |
+| 7 | Mass and weight on other worlds (Science); Multiplying and dividing decimals (Maths) |
+
+### 🧊 Ice Crater Zipline
+
+| Year | Lessons |
+|---|---|
+| 3 | Making verbs agree (English); Hot and cold places on Earth (HASS); Grams and kilograms (Maths) |
+| 4 | Paragraphs and topic sentences (English); Sailing around the world (HASS); Litres and millilitres (Maths) |
+| 5 | Adverbial phrases (English); Coming to Australia (HASS); Converting mass and capacity (Maths) |
+| 6 | Formal and informal language (English); Australia trades with the world (HASS); Problems with mass and capacity (Maths) |
+| 7 | Commonly confused words (English); Ancient China (HASS); Ratios (Maths) |
 
 
 ## How to report a problem while playing

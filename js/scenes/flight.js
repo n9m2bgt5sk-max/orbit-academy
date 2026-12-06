@@ -1,11 +1,13 @@
 // Flight between worlds (Earth, Moon, Mars…). Every body is placed in its real direction for today.
 // Distances are squeezed so the trip takes about a minute and a half; the real distance shows on screen.
 import { THREE, setScene, lights, mesh, M, starField, glowSprite } from '../engine.js';
-import { buildEarth, buildMoon, buildSun, buildRocket, asteroid, buildMars } from '../models.js';
+import { buildEarth, buildMoon, buildSun, buildRocket, asteroid, buildMars, buildPlanet } from '../models.js';
 import { moon as moonPos, sun as sunPos, planets, AU_KM } from '../sky.js';
 
 // size of each world as the ship leaves or arrives (squeezed, not to scale)
 const BODY = { earth: [buildEarth, 70], moon: [buildMoon, 45], mars: [buildMars, 55] };
+const bp = name => r => buildPlanet(name, r);
+Object.assign(BODY, { venus: [bp('venus'), 62], mercury: [bp('mercury'), 40], jupiter: [bp('jupiter'), 130], saturn: [bp('saturn'), 95], uranus: [bp('uranus'), 75], neptune: [bp('neptune'), 75], pluto: [bp('pluto'), 32] });
 /** where a world is today: ecliptic x, y, z in km, from the Sun (the Moon is Earth plus its real offset) */
 export function worldPos(name, date = new Date()) {
   const P = planets(date); const E = P.find(p => p.name === 'Earth');
