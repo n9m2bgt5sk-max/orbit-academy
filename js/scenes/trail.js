@@ -2,9 +2,9 @@
 //  outback    = Outback Ranger: ride a quad bike along a red-dirt track between ranger flags
 //  rainforest = Rainforest Zipline: zip between treetop platforms high above the forest floor
 //  mission    = Mission Control: walk between glowing consoles in the control room
-import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, pick, glowSprite, gradientSky, walkStick, guideArrow, angDiff, starField } from '../engine.js';
+import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, pick, glowSprite, gradientSky, walkStick, guideArrow, angDiff, starField, COSY } from '../engine.js';
 import { buildAvatar, animate, wave } from '../avatar.js';
-import { buildSprocket, buildRocket, buildEarth, tree, rock } from '../models.js';
+import { buildSprocket, buildRocket, buildEarth, tree, rock, spikyBush, cosyTree, grassBlades, speckles } from '../models.js';
 import { sfx } from '../ui.js';
 
 const R = (a, b) => a + Math.random() * (b - a);
@@ -182,7 +182,15 @@ export function trailScene(p, theme, cb) {
     g.computeVertexNormals(); const dirt = mesh(g, M('#d9773f', { r: 1 })); dirt.rotation.x = -Math.PI / 2; dirt.position.z = -60; scene.add(dirt); ground.push(dirt);
     for (let i = 0; i < 160; i++) { const s = spinifex(); s.position.set(R(-40, 40), 0, R(-140, 20)); if (Math.abs(s.position.x) < 2.5) s.position.x += 6; scene.add(s); }
     for (let i = 0; i < 30; i++) { const t = termiteMound(); t.position.set((Math.random() < 0.5 ? -1 : 1) * R(10, 38), 0, R(-140, 15)); scene.add(t); }
-    for (let i = 0; i < 26; i++) { const t = tree('gum'); t.position.set((Math.random() < 0.5 ? -1 : 1) * R(11, 40), 0, R(-140, 15)); t.scale.setScalar(R(1.2, 1.9)); scene.add(t); }
+    if (COSY) {   // cosy outback: speckled red dirt, golden grass tufts, grey-green saltbush and white-trunk ghost gums
+      scene.add(speckles(1400, () => [R(-30, 30), R(-140, 18)], '#c4622f', 0.14));
+      scene.add(grassBlades(3200, 70, (x, z) => Math.abs(x) > 3 && Math.abs(x) < 14 && z < 18 && z > -140, ['#d9b84a', '#c9a63e', '#e3c766']).translateZ(-60));
+      const offTrack = (min, max) => { for (;;) { const z = R(-130, 10), x = (Math.random() < 0.5 ? -1 : 1) * R(min, max), px = Math.sin((6 - z) / 8 * 0.85) * 7; if (Math.abs(x - px) > 5) return [x, z]; } };   // keep clear of the track
+      for (let i = 0; i < 14; i++) { const t = termiteMound(); const [x, z] = offTrack(4, 13); t.position.set(x, 0, z); scene.add(t); }
+      for (let i = 0; i < 12; i++) { const t = cosyTree(R(3.2, 4.4), '#efe8dc', ['#7d9c4c', '#8aa858', '#6f8f43']); const [x, z] = offTrack(5, 14); t.position.set(x, 0, z); scene.add(t); }
+      for (let i = 0; i < 40; i++) { const b = spikyBush(R(0.5, 0.9), false, ['#8fa07a', '#7f9370', '#9bab84']); b.position.set((Math.random() < 0.5 ? -1 : 1) * R(4, 30), 0, R(-140, 16)); scene.add(b); }
+    }
+    for (let i = 0; i < 26; i++) { const t = COSY ? cosyTree(R(3.4, 4.6), '#efe8dc', ['#7d9c4c', '#8aa858', '#6f8f43']) : tree('gum'); t.position.set((Math.random() < 0.5 ? -1 : 1) * R(11, 40), 0, R(-140, 15)); t.scale.setScalar(R(1.2, 1.9)); scene.add(t); }
     for (let i = 0; i < 40; i++) { const r = rock(R(0.3, 0.9), '#b5562a'); r.position.set(R(-35, 35), 0.1, R(-140, 18)); if (Math.abs(r.position.x) < 3) r.position.x += 5; scene.add(r); }
     [[-60, -150, 18, 9, 1.6], [50, -170, 24, 12, 1.3], [-10, -190, 30, 8, 2.2], [90, -120, 14, 10, 1.2]].forEach(([x, z, w, h, d]) => { const m = mesa(w, h, d); m.position.set(x, 0, z); scene.add(m); });
     // hopping kangaroos
@@ -293,7 +301,8 @@ export function trailScene(p, theme, cb) {
   trolley.visible = false; scene.add(trolley);
   const bot = buildSprocket(); bot.position.copy(T.start).add(new THREE.Vector3(1.5, 2, 0)); scene.add(bot);
   const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 400);
-  camera.position.copy(av.position).add(T.camOff);
+  const CAM = COSY && !RAIL ? T.camOff.clone().add(new THREE.Vector3(0, 1.8, -0.8)) : T.camOff;
+  camera.position.copy(av.position).add(CAM);
   let current = 0, locked = false, travel = null; const tmp = new THREE.Vector3(); const base = T.start.clone();
 
   const arrow = guideArrow(); scene.add(arrow);
@@ -341,7 +350,7 @@ export function trailScene(p, theme, cb) {
       trolley.visible = ZIP && !!travel; if (trolley.visible) { trolley.position.copy(av.position).add(tmp.set(0, 2.3, 0)); trolley.rotation.y = av.rotation.y + Math.PI / 2; }
       sh.position.set(av.position.x, 0.04, av.position.z);
       tmp.set(av.position.x - 1.6, av.position.y + 2.3 + Math.sin(t * 2.2) * 0.2, av.position.z + 0.5); bot.position.lerp(tmp, Math.min(1, dt * 2.5));
-      tmp.copy(av.position).add(T.camOff); if (RAIL) tmp.y = T.start.y + T.camOff.y; camera.position.lerp(tmp, Math.min(1, dt * 2.5));
+      tmp.copy(av.position).add(CAM); if (RAIL) tmp.y = T.start.y + T.camOff.y; camera.position.lerp(tmp, Math.min(1, dt * 2.5));
       tmp.copy(av.position).add(T.look); if (RAIL) tmp.y = T.start.y + T.look.y; camera.lookAt(tmp);
       stops.forEach((s, i) => { const u = s.userData, on = i === current && !u.done; u.ring.visible = on; u.glow.visible = on; u.ring.scale.setScalar(1 + Math.sin(t * 4) * 0.08);
         if (u.flag) u.flag.rotation.y = Math.sin(t * 3 + i) * 0.2; if (s.userData.screen) s.userData.screen.material.emissiveIntensity = u.done ? 0.3 : 1 + (on ? Math.sin(t * 6) * 0.5 : 0); });

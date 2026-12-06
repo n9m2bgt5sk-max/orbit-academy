@@ -1,7 +1,7 @@
 // Earth Hangar hub: tap to walk. Zone portals with beacons, Hangar shop, launch pad, Discovery Dome, Results board.
 import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, pick, gradientSky, glowSprite, walkStick, actionButton, guideArrow, starField, COSY } from '../engine.js';
 import { buildAvatar, animate, wave } from '../avatar.js';
-import { buildRocket, buildSprocket, beacon, tree, rock, buildEarth, spikyBush, cosyTree, mushroom, logPile, grassBlades, dirtPatch } from '../models.js';
+import { buildRocket, buildSprocket, beacon, tree, rock, buildEarth, spikyBush, grassBlades, dirtPatch, cosyPalm, driftwood, rockPool, shell, crab } from '../models.js';
 
 export function hubScene(p, cb) {
   const scene = new THREE.Scene(); const moon = cb.world === 'moon'; const W = moon ? 'moon' : 'earth';
@@ -11,7 +11,7 @@ export function hubScene(p, cb) {
     lights(scene, { sky: 0xdff1ff, ground: 0x4c7a3a, hemi: 1.0, key: 1.6, rim: 0.6 });
     // ocean and island
     sea = mesh(new THREE.CircleGeometry(200, 64), M('#2a9df4', { r: 0.25 }), 0, -0.35, 0); sea.rotation.x = -Math.PI / 2; scene.add(sea);
-    const sand = mesh(new THREE.CylinderGeometry(25, 26.5, 0.6, 72), M('#f3d9a0'), 0, -0.3, 0); scene.add(sand);
+    const sand = mesh(new THREE.CylinderGeometry(COSY ? 29 : 25, COSY ? 30.5 : 26.5, 0.6, 72), M(COSY ? '#ecd29a' : '#f3d9a0'), 0, -0.3, 0); scene.add(sand);
     const grass = mesh(new THREE.CylinderGeometry(21.5, 22.5, 0.5, 72), M(COSY ? '#4caf45' : '#5cc062'), 0, -0.12, 0); scene.add(grass);
     ground.push(grass, sand);
     for (const [x, z, r] of [[-15, -8, 4], [15, -9, 3.5], [-6, 14, 3], [16, 10, 2.6]]) { const h = mesh(new THREE.SphereGeometry(r, 24, 12), M('#4fb257'), x, -r * 0.7, z); scene.add(h); }
@@ -28,14 +28,21 @@ export function hubScene(p, cb) {
     }
     earth = buildEarth(9); earth.position.set(-45, 42, -110); scene.add(earth);
   }
+  const anim = [];
   if (COSY && !moon) {
-    // cosy look: a speckled dirt clearing in the middle, grass blades, jagged berry bushes, mushrooms and a log pile
-    const dirt = dirtPatch(10.5); dirt.position.set(0, 0.135, -1.5); scene.add(dirt);
+    // cosy island: a sandy clearing in the middle, grass blades, palms and coastal bushes, and a beach with driftwood, shells, rock pools and crabs
+    const clear = dirtPatch(10.5, '#e6c98f', '#d4b47a'); clear.position.set(0, 0.135, -1.5); scene.add(clear);
     scene.add(grassBlades(2600, 21, (x, z) => Math.hypot(x, z + 1.5) > 11.2 && Math.hypot(x, z) < 21));
-    [[-13, 9, 1.3], [12, 12, 1.1], [-16, -6, 1.4], [15, -6, 1.0], [-6, 17, 1.2], [5, -17, 1.1], [18, 4, 1.0], [-19, 2, 1.0]].forEach(([x, z, r]) => { const b = spikyBush(r); b.position.set(x, 0.1, z); scene.add(b); });
-    [[-11, -13], [-17, 7.5], [6, 17.5], [17, -9], [-3, -18.5], [13, 15]].forEach(([x, z], i) => { const t = cosyTree(3.6 + (i % 3) * 0.5); t.position.set(x, 0.1, z); scene.add(t); });
-    [[-11.5, 6.5], [-11, 7.2], [-12.2, 7], [10.5, 11.5], [11.2, 11], [-4.5, 15.5]].forEach(([x, z], i) => { const m = mushroom(1.6 + (i % 2) * 0.5); m.position.set(x, 0.1, z); scene.add(m); });
-    const logs = logPile(); logs.position.set(-12.5, 0.1, -1.5); logs.rotation.y = 0.5; scene.add(logs);
+    [[-13, 9, 1.1], [12, 12, 0.9], [-16, -6, 1.2], [15, -6, 0.9], [-6, 17, 1.0], [18, 4, 0.9]].forEach(([x, z, r]) => { const b = spikyBush(r, false); b.position.set(x, 0.1, z); scene.add(b); });
+    [[-11, -13], [-17, 7.5], [6, 17.5], [17, -9], [-3, -18.5], [13, 15], [-19.5, -2], [19.5, 7]].forEach(([x, z], i) => { const t = cosyPalm(3.6 + (i % 3) * 0.6); t.position.set(x, 0.1, z); t.rotation.y = Math.atan2(x, z) + Math.PI / 2; scene.add(t); });
+    const beach = (a, r = 25.5) => [Math.cos(a) * r, Math.sin(a) * r];
+    [0.4, 1.9, 2.8, 4.1, 5.3].forEach((a, i) => { const d = driftwood(1.6 + (i % 3) * 0.5); d.scale.setScalar(1.5); const [x, z] = beach(a, 26.5); d.position.set(x, 0.0, z); d.rotation.y = a + 1.2; scene.add(d); });
+    [1.2, 3.5, 5.9].forEach((a, i) => { const pl = rockPool(1.5 + (i % 2) * 0.4); const [x, z] = beach(a, 26.6); pl.position.set(x, 0.0, z); scene.add(pl); });
+    for (let i = 0; i < 26; i++) { const sh = shell(i); const [x, z] = beach(i * 0.241 + 0.1, 22.6 + (i * 37 % 10) / 2); sh.position.set(x, 0.02, z); sh.scale.setScalar(2); sh.rotation.y = i; scene.add(sh); }
+    for (let i = 0; i < 5; i++) {   // crabs scuttle sideways back and forth along the beach
+      const c = crab(); c.scale.setScalar(2.2); scene.add(c); const a0 = i * 1.25 + 0.3, ph = i * 1.7;
+      anim.push(t => { const a = a0 + Math.sin(t * 0.35 + ph) * 0.22, r = 25 + Math.sin(t * 0.8 + ph) * 1.2; c.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); c.rotation.y = -a; c.position.y = Math.abs(Math.sin(t * 14 + ph)) * 0.03; });
+    }
   }
   // path stones
   if (!(COSY && !moon)) for (let i = 0; i < 9; i++) { const s = mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.08, 16), M(moon ? '#d4d7e2' : '#e7dcc4'), Math.sin(i * 0.5) * 0.6, 0.14, 3 - i * 2); scene.add(s); }
@@ -123,6 +130,7 @@ export function hubScene(p, cb) {
     targets: () => pickables.map(o => ({ name: o.userData.ia.name, x: o.userData.ia.at.x, z: o.userData.ia.at.z })),   // for the reachability check
     scene, camera,
     update(dt, t) {
+      anim.forEach(f => f(t));
       let state = 'idle';
       const j = ctl.joy || { x: 0, y: 0 }, jl = Math.hypot(j.x, j.y);
       if (jl > 0.15) { target = null; pending = null; marker.visible = false; tmp.set(j.x, 0, j.y); av.position.addScaledVector(tmp.normalize(), 6.5 * dt * Math.min(1, jl)); av.rotation.y = Math.atan2(j.x, j.y); state = 'walk'; }
@@ -132,7 +140,7 @@ export function hubScene(p, cb) {
         else { state = 'walk'; tmp.normalize(); const step = Math.min(d, 6 * dt); av.position.addScaledVector(tmp, step); av.rotation.y = Math.atan2(tmp.x, tmp.z); }
       }
       // keep on the island
-      const r = Math.hypot(av.position.x, av.position.z); if (r > 23) av.position.multiplyScalar(23 / r);
+      const r = Math.hypot(av.position.x, av.position.z); const RMAX = COSY && !moon ? 27.5 : 23; if (r > RMAX) av.position.multiplyScalar(RMAX / r);
       animate(av, t, dt, state);
       av.position.y = moon && state === 'walk' ? 0.1 + Math.abs(Math.sin(t * 4.5)) * 0.45 : 0.1;   // low-gravity bounce on the Moon
       sh.position.set(av.position.x, 0.16, av.position.z);

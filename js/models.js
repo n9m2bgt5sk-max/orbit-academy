@@ -94,8 +94,8 @@ function spikyBlob(r, col) {
   for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = key(v.x) + ',' + key(v.y) + ',' + key(v.z); if (!push.has(k)) push.set(k, rnd() < 0.4 ? 1.22 + rnd() * 0.12 : 0.94); v.multiplyScalar(push.get(k)); v.y *= 0.82; p.setXYZ(i, v.x, v.y, v.z); }
   geo.computeVertexNormals(); return mesh(geo, M(col));
 }
-export function spikyBush(r = 1.2, berries = true) {
-  const g = new THREE.Group(); const greens = ['#3f8f3a', '#4a9e3f', '#367f33'];
+export function spikyBush(r = 1.2, berries = true, greens = ['#3f8f3a', '#4a9e3f', '#367f33']) {
+  const g = new THREE.Group();
   const parts = [[0, r * 0.75, 0, r], [r * 0.7, r * 0.55, r * 0.2, r * 0.7], [-r * 0.65, r * 0.6, -r * 0.1, r * 0.75], [r * 0.1, r * 1.25, -r * 0.2, r * 0.6]];
   parts.forEach(([x, y, z, rr], i) => {
     const b = spikyBlob(rr, greens[i % 3]); b.position.set(x, y, z); b.rotation.y = rnd() * 6; g.add(b);
@@ -103,10 +103,10 @@ export function spikyBush(r = 1.2, berries = true) {
   });
   return g;
 }
-export function cosyTree(h = 3) {
+export function cosyTree(h = 3, trunk = '#7a5032', leaves = ['#3f8f3a', '#4a9e3f', '#367f33', '#4fa944']) {
   const g = new THREE.Group();
-  g.add(mesh(new THREE.CylinderGeometry(0.18, 0.28, h * 0.55, 7), M('#7a5032'), 0, h * 0.27, 0));
-  [[0, h * 0.62, 0, h * 0.34], [h * 0.2, h * 0.5, h * 0.05, h * 0.24], [-h * 0.2, h * 0.52, -h * 0.05, h * 0.25], [0, h * 0.85, 0, h * 0.22]].forEach(([x, y, z, r], i) => { const b = spikyBlob(r, ['#3f8f3a', '#4a9e3f', '#367f33', '#4fa944'][i]); b.position.set(x, y, z); g.add(b); });
+  g.add(mesh(new THREE.CylinderGeometry(0.18, 0.28, h * 0.55, 7), M(trunk), 0, h * 0.27, 0));
+  [[0, h * 0.62, 0, h * 0.34], [h * 0.2, h * 0.5, h * 0.05, h * 0.24], [-h * 0.2, h * 0.52, -h * 0.05, h * 0.25], [0, h * 0.85, 0, h * 0.22]].forEach(([x, y, z, r], i) => { const b = spikyBlob(r, leaves[i % leaves.length]); b.position.set(x, y, z); g.add(b); });
   return g;
 }
 export function mushroom(s = 1, col = '#e8513f') {
@@ -139,6 +139,11 @@ export function grassBlades(n, R, inside, cols = ['#3d9a37', '#4caf45', '#2f8a33
   return g;
 }
 // A flat dirt clearing with a wobbly edge and darker speckles.
+export function speckles(n, place, col, size = 0.12) {
+  const im = new THREE.InstancedMesh(new THREE.CircleGeometry(size, 7), M(col), n); const o = new THREE.Object3D();
+  for (let i = 0; i < n; i++) { const [x, z] = place(); o.position.set(x, 0.02, z); o.rotation.set(-Math.PI / 2, 0, rnd() * 3); o.scale.set(0.8 + rnd() * 0.7, 0.45 + rnd() * 0.25, 1); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }
+  return im;
+}
 export function dirtPatch(R, col = '#ad7a44', speck = '#9c6b3b') {
   const g = new THREE.Group(); const sh = new THREE.Shape();
   for (let i = 0; i <= 48; i++) { const a = i / 48 * Math.PI * 2, r = R * (1 + Math.sin(a * 3) * 0.06 + Math.sin(a * 7 + 1) * 0.03); i ? sh.lineTo(Math.cos(a) * r, Math.sin(a) * r) : sh.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
@@ -146,4 +151,48 @@ export function dirtPatch(R, col = '#ad7a44', speck = '#9c6b3b') {
   const sg = new THREE.CircleGeometry(0.12, 7); const im = new THREE.InstancedMesh(sg, M(speck), Math.round(R * R * 1.6)); const o = new THREE.Object3D();
   for (let i = 0; i < im.count; i++) { const a = rnd() * 6.283, r = Math.sqrt(rnd()) * R * 0.95; o.position.set(Math.cos(a) * r, 0.01, Math.sin(a) * r); o.rotation.set(-Math.PI / 2, 0, rnd() * 3); o.scale.set(0.8 + rnd() * 0.7, 0.45 + rnd() * 0.25, 1); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }
   g.add(im); return g;
+}
+
+/* ---------- island extras (cosy style) ---------- */
+export function cosyPalm(h = 4) {
+  const g = new THREE.Group(); const lean = 0.18 + rnd() * 0.12; let x = 0, y = 0;
+  for (let i = 0; i < 7; i++) { const s = mesh(new THREE.CylinderGeometry(0.16 - i * 0.008, 0.2 - i * 0.008, h / 7 + 0.05, 7), M(i % 2 ? '#9a6b3f' : '#8a5e37'), x, y + h / 14, 0); s.rotation.z = -lean * (i / 7); g.add(s); x += Math.sin(lean * i / 7) * h / 7; y += h / 7; }
+  for (let i = 0; i < 7; i++) {
+    const a = i / 7 * Math.PI * 2 + rnd() * 0.3; const sh = new THREE.Shape(); const L = 1.9 + rnd() * 0.4;
+    sh.moveTo(0, 0); for (let k = 1; k <= 6; k++) { const u = k / 6; sh.lineTo(u * L, 0.32 * Math.sin(Math.PI * u) + (k % 2 ? 0.12 : 0)); } for (let k = 5; k >= 1; k--) { const u = k / 6; sh.lineTo(u * L, -0.32 * Math.sin(Math.PI * u) - (k % 2 ? 0.12 : 0)); }
+    const f = mesh(new THREE.ShapeGeometry(sh), M(i % 2 ? '#3f9a3a' : '#4caf45', { side: THREE.DoubleSide })); f.position.set(x, y, 0); f.rotation.set(-Math.PI / 2, 0, 0);
+    const piv = new THREE.Group(); piv.position.set(x, y, 0); piv.rotation.y = a; f.position.set(0, 0, 0); const tilt = new THREE.Group(); tilt.rotation.z = -0.45; tilt.add(f); piv.add(tilt); g.add(piv);
+  }
+  for (let i = 0; i < 3; i++) g.add(mesh(new THREE.SphereGeometry(0.15, 8, 6), M('#7a5a2e'), x + Math.cos(i * 2) * 0.18, y - 0.15, Math.sin(i * 2) * 0.18));
+  return g;
+}
+export function driftwood(L = 2) {
+  const g = new THREE.Group(); const l = mesh(new THREE.CylinderGeometry(0.12, 0.17, L, 7), M('#c9b49a'), 0, 0.12, 0); l.rotation.z = Math.PI / 2; g.add(l);
+  const b = mesh(new THREE.CylinderGeometry(0.05, 0.08, L * 0.35, 6), M('#bfa98d'), L * 0.15, 0.25, 0.15); b.rotation.set(0.6, 0, Math.PI / 2 - 0.5); g.add(b);
+  return g;
+}
+export function rockPool(r = 1.2) {
+  const g = new THREE.Group();
+  const w = mesh(new THREE.CircleGeometry(r, 18), M('#3fb3c9'), 0, 0.04, 0); w.rotation.x = -Math.PI / 2; g.add(w);
+  const w2 = mesh(new THREE.CircleGeometry(r * 0.55, 14), M('#5fd0e0'), 0.15, 0.05, -0.1); w2.rotation.x = -Math.PI / 2; g.add(w2);
+  const n = 9; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; const s = rock(0.28 + rnd() * 0.22, ['#9b9aa6', '#8a8996', '#b1b0bb'][i % 3]); s.position.set(Math.cos(a) * r * 1.05, 0.12, Math.sin(a) * r * 1.05); g.add(s); }
+  const star = mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.04, 5), M('#ff7a4d'), -0.3, 0.07, 0.2); g.add(star);
+  return g;
+}
+export function shell(kind = 0) {
+  const g = new THREE.Group(); const col = ['#ffd9c2', '#fff1d6', '#ffc2cf'][kind % 3];
+  if (kind % 2) { const s = mesh(new THREE.ConeGeometry(0.1, 0.28, 7), M(col), 0, 0.06, 0); s.rotation.z = Math.PI / 2; g.add(s); }
+  else { const s = mesh(new THREE.SphereGeometry(0.16, 10, 6, 0, Math.PI), M(col), 0, 0.02, 0); s.rotation.x = -Math.PI / 2; s.scale.set(1, 1, 0.45); g.add(s); }
+  return g;
+}
+// A little crab that scuttles sideways. Returns the group; call g.userData.step(t, dt) every frame.
+export function crab() {
+  const g = new THREE.Group(); const red = M('#e8573c');
+  const body = mesh(new THREE.SphereGeometry(0.22, 12, 8), red, 0, 0.18, 0); body.scale.set(1.3, 0.6, 1); g.add(body);
+  [-1, 1].forEach(s => {
+    g.add(mesh(new THREE.SphereGeometry(0.04, 6, 4), M('#20243a'), 0.08 * s, 0.32, 0.17));
+    const claw = mesh(new THREE.SphereGeometry(0.09, 8, 6), red, 0.33 * s, 0.2, 0.16); claw.scale.set(1, 0.7, 1.2); g.add(claw);
+    for (let k = 0; k < 3; k++) { const l = mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.22, 4), red, 0.28 * s, 0.1, -0.12 + k * 0.1); l.rotation.z = 0.9 * s; g.add(l); }
+  });
+  return g;
 }
