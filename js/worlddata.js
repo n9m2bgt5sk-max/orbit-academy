@@ -261,6 +261,48 @@ export const WORLDS = {
       ['🔱', 'Neptune is named after the Roman god of the sea, a good match for its deep-blue colour.'],
     ],
   },
+  pluto: {
+    name: 'Pluto', the: 'Pluto', emoji: '🤍', base: 'Tombaugh Base', gravity: 0.06,
+    hubTip: 'Welcome to Tombaugh Base on Pluto, the last stop of your journey! Pluto is a dwarf planet, smaller than our Moon, and the big grey moon in the sky is Charon. Follow the yellow arrow to your first beacon.',
+    // Pluto: a very thin atmosphere, so a black sky; tan and reddish-brown ground, a pale heart of nitrogen ice, Charon hanging in the sky
+    env: { space: true, light: { sky: 0xfff0e0, ground: 0x5a4636, hemi: 1.05, key: 1.5, keyColor: 0xfff2e4, rim: 0.9, rimColor: 0x9ab8ff },
+      G: { far: '#d9c3a6', plain: '#e6d4bc', rim: '#b8987a', floor: '#d6bea0', speck: '#8a5a40', speck2: '#fff6ea', peb: ['#a88466', '#c9b090', '#7a4e38'] },
+      craters: true, sky3d: [{ kind: 'planet', name: 'charon', at: [-30, 24, -150], size: 9 }, { kind: 'sun', at: [80, 55, -190], size: 1 }] },
+    zones: [
+      { id: 'sputnik', name: 'Heart Plains Trek', e: '🤍', col: '#ff7ab6', mode: 'walk', prop: 'flag', thing: 'trail flag', verb: 'Start exploring', where: 'trail flag', extras: ['heartplain'] },
+      { id: 'tenzing', name: 'Ice Mountain Climb', e: '⛰️', col: '#5ec8ff', mode: 'hop', prop: 'ledge', thing: 'ledge', verb: 'Start climbing', where: 'ice ledge' },
+      { id: 'bladed', name: 'Bladed Ice Drive', e: '❄️', col: '#2b5cff', mode: 'ride', prop: 'flag', vehicle: 'buggy', thing: 'trail flag', verb: 'Start driving', where: 'trail flag', extras: ['blades'] },
+      { id: 'charon', name: 'Charon Jet Run', e: '🌑', col: '#9a6bff', mode: 'fly', prop: 'tower', craft: 'jet', thing: 'ice tower', verb: 'Start flying', where: 'tower top' },
+    ],
+    free: { name: 'Pluto Heart Ring Jump', mode: 'rings', goal: 'Jump the buggy through all 10 floating rings in order, then drive through the finish arch! Pluto\'s gravity is tiny, so you will fly high.', emoji: '🤍', g: 1.6, jump: 3.4, speed: 10, vehicle: 'buggy' },
+    skin: ['pluto', 'Pluto Heart', '#f3e3d0', 'Finish the Pluto Heart Ring Jump'],
+    card: 'A dwarf planet in the Kuiper Belt, with a giant heart of nitrogen ice and a big moon called Charon.',
+    flightTo: [
+      { at: 0.12, t: 'Pluto is on average about 40 times further from the Sun than Earth is. Sunlight takes about five and a half hours to get there.' },
+      { at: 0.35, t: 'Pluto was found in 1930 by Clyde Tombaugh, a 24-year-old astronomer, who compared photos of the night sky taken days apart.' },
+      { at: 0.6, t: 'NASA\'s New Horizons spacecraft flew past Pluto in July 2015, after a journey of more than nine years.' },
+      { at: 0.82, t: 'Your base is on Pluto itself. Look for Charon, Pluto\'s biggest moon. It is about half as wide as Pluto.' },
+    ],
+    info: [
+      'Pluto is a dwarf planet in the Kuiper Belt, beyond Neptune. It was called the ninth planet from 1930 until 2006.',
+      'Pluto is smaller than our Moon, about 2,380 km across.',
+      'A year on Pluto is about 248 Earth years. A day on Pluto is about 6.4 Earth days.',
+      'Pluto has five known moons. The biggest, Charon, is about half as wide as Pluto.',
+      'Pluto\'s surface is about −230 °C. The left half of its famous heart is a huge plain of frozen nitrogen.',
+      'Pluto has a very thin atmosphere with layers of blue haze.',
+    ],
+    dome: [
+      ['🤍', 'Pluto\'s "heart" is called Tombaugh Regio. Its left half, Sputnik Planitia, is a plain of frozen nitrogen about 1,000 km wide, split into giant slowly churning cells.'],
+      ['⛰️', 'Pluto has mountains of water ice several kilometres high. Some are named after Tenzing Norgay and Edmund Hillary, the first people to climb Mount Everest.'],
+      ['❄️', 'Parts of Pluto are covered in giant blades of ice hundreds of metres tall, lined up in rows like the scales of a snake.'],
+      ['🌑', 'Pluto and Charon always face each other. From one side of Pluto, Charon hangs in the same spot in the sky all the time. From the other side, you never see it.'],
+    ],
+    beliefs: [
+      ['🔭', 'In the early 1900s Percival Lowell was sure an unseen "Planet X" lay beyond Neptune. His observatory kept searching, and Clyde Tombaugh found Pluto there in 1930.'],
+      ['👧', 'Pluto was named by Venetia Burney, an 11-year-old girl from Oxford in England. She suggested the Roman god of the underworld.'],
+      ['🗳️', 'In 2006 astronomers voted to call Pluto a dwarf planet, because it has not cleared its path around the Sun of other icy objects. People still argue about it!'],
+    ],
+  },
 };
 /** worlds that are built and can be flown to */
 export const READY = Object.keys(WORLDS);

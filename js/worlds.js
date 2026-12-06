@@ -52,6 +52,14 @@ export function worldExtras(scene, E, list, { z0 = -150, z1 = 18, keepX = 10, hu
     if (x === 'cantaloupe') {   // Triton's dimpled "cantaloupe" ground: rows of low round bumps, away from the track
       for (let i = 0; i < 90; i++) { const sx = Math.random() < 0.5 ? -1 : 1; const d = mesh(new THREE.SphereGeometry(R(1.5, 3), 10, 6), M(i % 2 ? E.G.rim : E.G.far, { flat: true }), hub ? R(-80, 80) : sx * R(keepX + 6, 60), -0.6, hub ? R(-80, 80) : R(z0, z1)); d.scale.y = 0.35; if (hub && Math.hypot(d.position.x, d.position.z) < 26) continue; scene.add(d); }
     }
+    if (x === 'heartplain') {   // Sputnik Planitia: pale nitrogen-ice plain split into big cells by darker troughs, kept beside the track
+      const pl = mesh(new THREE.CircleGeometry(90, 48), M('#f6efe6', { r: 1 }), 0, 0.02, hub ? 0 : -60); pl.rotation.x = -Math.PI / 2; scene.add(pl);
+      for (let i = 0; i < (hub ? 30 : 60); i++) { const sx = Math.random() < 0.5 ? -1 : 1; const cx = hub ? R(-80, 80) : sx * R(keepX + 8, 70), cz = hub ? R(-80, 80) : R(z0, z1); if (hub && Math.hypot(cx, cz) < 26) continue;
+        const ring = mesh(new THREE.RingGeometry(R(5, 9), R(5.4, 9.6), 6), M('#bfa88e'), cx, 0.04, cz); ring.rotation.x = -Math.PI / 2; ring.rotation.z = R(0, 1); scene.add(ring); }
+    }
+    if (x === 'blades') {   // Pluto's bladed terrain: rows of tall, sharp ice blades, well away from the track
+      for (let i = 0; i < 110; i++) { const sx = Math.random() < 0.5 ? -1 : 1; const h = R(4, 14); const b = mesh(new THREE.ConeGeometry(R(0.8, 1.8), h, 4), M(['#ece4dc', '#d9c7b4', '#c4a88e'][i % 3], { flat: true }), hub ? R(-90, 90) : sx * R(keepX + 5, 40), h / 2 - 0.3, hub ? R(-90, 90) : R(z0 - 20, z1)); b.scale.z = 0.35; b.rotation.y = R(-0.2, 0.2); if (hub && Math.hypot(b.position.x, b.position.z) < 30) continue; scene.add(b); }
+    }
     if (x === 'shadowice') {   // a dark, sunless crater floor with frosty ice patches
       const fl = mesh(new THREE.CircleGeometry(70, 48), M('#3c3a40', { r: 1 }), 0, 0.03, -60); fl.rotation.x = -Math.PI / 2; scene.add(fl);
       for (let i = 0; i < 40; i++) { const ic = mesh(new THREE.CircleGeometry(R(0.8, 2.6), 10), M(['#e8f6ff', '#cfeaff', '#ffffff'][i % 3]), R(-40, 40), 0.05, R(z0, z1)); ic.rotation.x = -Math.PI / 2; scene.add(ic); }

@@ -16,7 +16,7 @@ import { skySVG, moon as moonNow, moonPhase, planets, distanceKm } from './sky.j
 import { PAINTS, TRAILS, RARE_PAINTS } from './models.js';
 import { ORDER, WORLDS } from './worlddata.js';
 
-const VERSION = 'Build 7 Uranus and Neptune (7 Dec)';
+const VERSION = 'Build 8 Pluto, all worlds (7 Dec)';
 const fmt = n => n.toLocaleString('en-AU');
 const P = () => store.profile();
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);

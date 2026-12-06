@@ -11,14 +11,14 @@ Golden rule: anything the author is not 100% sure of is listed here. Maths quest
 - Question (language, all years): "How do you say "thank you" in Mandarin?" Answer: **谢谢 (xièxie)**
 - Question (language, all years): "What does 再见 (zàijiàn) mean?" Answer: **goodbye**
 - Question (language, all years): "How do you say "three" in Mandarin?" Answer: **三 (sān)**
-- …and 47 more language items with the same note (see QUESTIONS.md).
+- …and 52 more language items with the same note (see QUESTIONS.md).
 
 ## 3. Japanese: kana and romaji checked by the author, but not by a native speaker. 4 can also be "し (shi)".
 
 - Question (language, all years): "How do you say "thank you" in Japanese?" Answer: **ありがとう (arigatō)**
 - Question (language, all years): "What does さようなら (sayōnara) mean?" Answer: **goodbye**
 - Question (language, all years): "How do you say "three" in Japanese?" Answer: **さん (san)**
-- …and 37 more language items with the same note (see QUESTIONS.md).
+- …and 42 more language items with the same note (see QUESTIONS.md).
 
 ## 4. Spanish: "caliente" is hot to touch; for hot weather Spanish says "hace calor". Check this is acceptable.
 
@@ -216,7 +216,31 @@ Golden rule: anything the author is not 100% sure of is listed here. Maths quest
 
 - Lesson "Reading an interview": "(whole lesson)" Answer: ****
 
-## 47. Curriculum year placement
+## 47. Average distances: Jupiter 5.2 AU, Saturn 9.5, Uranus 19.2, Neptune 30.1, Pluto 39.5 (rounded in the lesson).
+
+- Lesson "How far away are the planets?": "(whole lesson)" Answer: ****
+
+## 48. Pluto was closer to the Sun than Neptune from February 1979 to February 1999; 3:2 orbital resonance.
+
+- Lesson "Oval orbits": "(whole lesson)" Answer: ****
+
+## 49. Southern Cross visible from all of Australia (circumpolar from southern parts; seasonal low in the far north).
+
+- Lesson "Stars and the night sky": "(whole lesson)" Answer: ****
+
+## 50. Wi-Fi: CSIRO developed and patented a key part of the technology (often described as "inventing Wi-Fi").
+
+- Lesson "Australian inventions": "(whole lesson)" Answer: ****
+
+## 51. Australia's population about 27 million (2024 to 2025); about two thirds live in greater capital cities.
+
+- Lesson "Where Australians live": "(whole lesson)" Answer: ****
+
+## 52. New Horizons stored data and used compression to downlink images; full lossless versions were sent later.
+
+- Lesson "Making files smaller": "(whole lesson)" Answer: ****
+
+## 53. Curriculum year placement
 
 Each lesson names the Australian Curriculum v9 strand it teaches, but the exact year placement of each topic was written from the author's knowledge, not checked line by line against the official v9 content descriptions. Please glance down the table below and flag any topic that looks like it belongs in a different year.
 
@@ -579,6 +603,46 @@ Each lesson names the Australian Curriculum v9 strand it teaches, but the exact 
 | 5 | The Kuiper Belt (Science); Enlargement (Maths) |
 | 6 | Finding Neptune with maths (Science); Rotational symmetry (Maths) |
 | 7 | The Voyager missions (Science); Angles and parallel lines (Maths) |
+
+### 🤍 Heart Plains Trek
+
+| Year | Lessons |
+|---|---|
+| 3 | Pluto: the dwarf planet with a heart (Science); How places get their names (HASS); 10 more, 100 more (Maths) |
+| 4 | What makes a planet? (Science); Compass directions (HASS); Division as sharing (Maths) |
+| 5 | The New Horizons mission (Science); Australian inventions (HASS); Multiplying and dividing by 10, 100 and 1,000 (Maths) |
+| 6 | How far away are the planets? (Science); Where Australians live (HASS); Square and triangular numbers (Maths) |
+| 7 | Oval orbits (Science); Primary and secondary sources (HASS); Multiplying and dividing negative numbers (Maths) |
+
+### ⛰️ Ice Mountain Climb
+
+| Year | Lessons |
+|---|---|
+| 3 | Light and reflection (Science); Hours and minutes later (Maths) |
+| 4 | Soils (Science); Metres and centimetres (Maths) |
+| 5 | Stars and the night sky (Science); Millimetres and centimetres (Maths) |
+| 6 | Microorganisms (Science); Area of a triangle (Maths) |
+| 7 | The Great Barrier Reef ecosystem (Science); Converting area units (Maths) |
+
+### ❄️ Bladed Ice Drive
+
+| Year | Lessons |
+|---|---|
+| 3 | Question words (English); Useful keyboard keys (Digital Tech); Reading data: most, least and how many more (Maths) |
+| 4 | Contractions (English); Healthy screen habits (Digital Tech); Chance experiments and outcomes (Maths) |
+| 5 | Comparing adjectives (English); Making files smaller (Digital Tech); The range of a data set (Maths) |
+| 6 | Colons (English); The design process (Digital Tech); Reading pie charts (Maths) |
+| 7 | Keeping tense consistent (English); Databases: records and fields (Digital Tech); Using the mean to find a missing value (Maths) |
+
+### 🌑 Charon Jet Run
+
+| Year | Lessons |
+|---|---|
+| 3 | Acrostic poems (English); Missing numbers (Maths) |
+| 4 | Reading a review (English); Slides, flips and turns (Maths) |
+| 5 | Reading an argument (English); Naming polygons (Maths) |
+| 6 | Myths that explain nature (English); Translating points on a grid (Maths) |
+| 7 | Flashbacks in narratives (English); Points on a line (Maths) |
 
 
 ## How to report a problem while playing

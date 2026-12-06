@@ -19,6 +19,8 @@ import './maths9.js';
 import './maths10.js';
 import './uranus.js';
 import './neptune.js';
+import './maths11.js';
+import './pluto.js';
 import { WORLDS } from '../worlddata.js';
 import './grow3.js';
 import './grow4.js';
