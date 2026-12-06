@@ -7,10 +7,12 @@ function bumps(g, R, n, col, sz, flat) {
   for (let i = 0; i < n; i++) { const d = dir(); const m = mesh(new THREE.SphereGeometry(sz[0] + rnd() * sz[1], 18, 12), M(col)); m.position.copy(d.clone().multiplyScalar(R)); m.lookAt(d.clone().multiplyScalar(R * 3)); m.scale.set(1, 0.75 + rnd() * 0.4, flat); g.add(m); }
 }
 export const PAINTS = { red: '#ff5a36', blue: '#2b5cff', green: '#18a35d', violet: '#8a4dff', yellow: '#ffc22e', pink: '#ff7ab6', black: '#20243a' };
+// Rare skins: never sold in the shop; earned through achievements and shown in the Album.
+export const RARE_PAINTS = { gold: '#e8b923', galaxy: '#3b2a8a', redplanet: '#c1440e', moonglow: '#cfd6ff', ocean: '#1fb5d6' };
 export const TRAILS = { cyan: '#5ef0ff', gold: '#ffc22e', pink: '#ff7ab6', green: '#7dff8a', rainbow: '#ffffff' };
 
 export function buildRocket(ship = {}) {
-  const g = new THREE.Group(); const paint = PAINTS[ship.paint] || PAINTS.red;
+  const g = new THREE.Group(); const paint = PAINTS[ship.paint] || RARE_PAINTS[ship.paint] || PAINTS.red;
   const body = new THREE.LatheGeometry([[0, -1.1], [0.55, -1.0], [0.68, -0.4], [0.66, 0.4], [0.5, 1.0], [0.25, 1.45], [0, 1.65]].map(([x, y]) => new THREE.Vector2(x, y)), 32);
   g.add(mesh(body, M('#f4f6ff', { r: 0.4 })));
   const nose = mesh(new THREE.SphereGeometry(0.3, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), M(paint), 0, 1.36, 0); nose.scale.set(1, 1.1, 1); g.add(nose);

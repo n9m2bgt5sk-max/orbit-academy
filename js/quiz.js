@@ -36,7 +36,13 @@ export function dealZone(p, zone = 'reef') {
   take(q => yr(q) && q.subj === 'hass');
   take(q => yr(q) && q.subj === 'digital');
   take(q => q.subj === 'language' && q.lang === p.lang);
+  // spaced review: up to 2 questions missed a few days ago come back, swapped in for the same subject
+  dueReviews(p).slice(0, 2).forEach(rq => { const i = out.findIndex(q => q.subj === rq.subj && !q.review); out[i >= 0 ? i : out.length - 1] = rq; });
   return shuffle(out);
+}
+/** Questions due for spaced review for this explorer's year level and language. */
+export function dueReviews(p) {
+  return (p.review || []).filter(r => r.due <= Date.now() && (r.q.subj === 'language' ? r.q.lang === p.lang : r.q.year === p.year)).map(r => ({ ...r.q, review: true }));
 }
 export function similar(q) {
   if (q.gen) return genFor(q.lesson);
@@ -60,7 +66,7 @@ export function renderQuestion(host, q, opts = {}) {
   const speakLang = 'en-AU';
   host.innerHTML = `<div class="qwrap"><div class="qcard" role="dialog" aria-label="Question">
     <div class="qtop"><div style="flex:1">
-      <span class="qtag" style="background:${S.colour}">${esc(tagTxt)}${yearTxt}${L ? ' · ' + esc(L.title) : ''}${opts.practice ? ' · Practice' : ''}</span>
+      <span class="qtag" style="background:${S.colour}">${q.review ? '🔁 Review · ' : ''}${esc(tagTxt)}${yearTxt}${L ? ' · ' + esc(L.title) : ''}${opts.practice ? ' · Practice' : ''}</span>
       ${q.psg ? `<div class="psg">${esc(q.psg)}</div>` : ''}
       <div class="qq">${esc(plain(q.q))}</div>${q.vis ? `<div class="qvis">${q.vis}</div>` : ''}</div>
       <div><button class="spk" data-act="speak" ${canSpeak ? '' : 'disabled'} aria-label="${canSpeak ? 'Read aloud' : 'Read it yourself'}">${canSpeak ? '🔊' : '🔇'}</button>${canSpeak ? '' : '<div class="spkcap">Read it yourself</div>'}</div>
@@ -205,4 +211,16 @@ export function fieldGuide(p) {
   };
   m.addEventListener('click', onClick);
   draw();
+}
+
+/** Daily challenge: 5 mixed questions for today. Review questions that are due come first. */
+export function dailyDeal(p) {
+  const y = p.year, out = dueReviews(p).slice(0, 3); const used = new Set(out.map(q => q.id).filter(Boolean));
+  const pickQ = test => { const pool = POOL.filter(q => !used.has(q.id) && test(q)); if (!pool.length) return null; const q = pool[Math.floor(Math.random() * pool.length)]; used.add(q.id); return q; };
+  const maths = Object.keys(LESSONS).filter(id => LESSONS[id].subj === 'maths' && LESSONS[id].year === y && LESSONS[id].gens);
+  const wants = [() => maths.length ? genFor(maths[Math.floor(Math.random() * maths.length)]) : null,
+    () => pickQ(q => q.year === y && q.subj === 'english'), () => pickQ(q => q.year === y && q.subj === 'science'),
+    () => pickQ(q => q.year === y && (q.subj === 'hass' || q.subj === 'digital')), () => pickQ(q => q.subj === 'language' && q.lang === p.lang)];
+  for (const w of wants) { if (out.length >= 5) break; const q = w(); if (q) out.push(q); }
+  return out.slice(0, 5);
 }

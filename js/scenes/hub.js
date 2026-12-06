@@ -106,7 +106,8 @@ export function hubScene(p, cb) {
   mini.add(mesh(new THREE.BoxGeometry(1.1, 0.3, 1.7), M(moon ? '#c9cfe8' : '#ff5a36'), 0, 0.45, 0));
   [[-0.6, 0.55], [0.6, 0.55], [-0.6, -0.55], [0.6, -0.55]].forEach(([x, z]) => { const w = mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.25, 14), M('#262a3d'), x, 0.3, z); w.rotation.z = Math.PI / 2; mini.add(w); });
   anim.push(t => { mini.rotation.y = t * 0.6; });
-  addI(fp, [FP[0] - 2.8, 0, FP[1] - 1.5], () => cb.onFree && cb.onFree(), mars ? 'Free Play: Canyon Flyer' : moon ? 'Free Play: Buggy Park' : 'Free Play: Dune Buggies', mars ? '🚁' : moon ? '🌙' : '🏖️'); addLabel(fp, mars ? '🚁 Free Play: Canyon Flyer' : moon ? '🌙 Free Play: Buggy Park' : '🏖️ Free Play: Dune Buggies', 3.4);
+  const FR = cb.free || { name: 'Free Play', emoji: '🎮', locked: false };
+  addI(fp, [FP[0] - 2.8, 0, FP[1] - 1.5], () => cb.onFree && cb.onFree(), `Free Play: ${FR.name}`, FR.locked ? '🔒' : FR.emoji); addLabel(fp, `${FR.locked ? '🔒' : FR.emoji} Free Play: ${FR.name}`, 3.4);
 
   // Zone portals
   const zones = mars ? [

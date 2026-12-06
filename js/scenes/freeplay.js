@@ -1,6 +1,8 @@
-// Free play: no questions, just fun. Drive a buggy around a bumpy park, launch off ramps and collect floating stars.
-// Earth = Dune Buggy Beach (normal gravity). Moon = Low-Gravity Buggy Park (one sixth gravity, big floaty jumps).
-// Mars = Canyon Flyer: a little sit-on helicopter. Tap Lift to climb, float gently down, and fly among the canyon towers.
+// Free play: no questions, just fun, and every game has a goal to finish. Unlocked once a world's 4 beacons are lit.
+// Earth = Beach Buggy Race (drive through 10 gates round the course as fast as you can).
+// Moon  = Low-Gravity Ring Jump (one sixth gravity: jump through 10 floating rings in order to reach the finish arch).
+// Mars  = Canyon Target Patrol (sit-on helicopter: Lift to climb, FIRE to tag 12 moving practice drones).
+// Modes: race | rings | targets | collect (collect every coin). Other worlds reuse these with their own scenery.
 import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, gradientSky, glowSprite, walkStick, actionButton, guideArrow, angDiff, starField, COSY } from '../engine.js';
 import { buildAvatar, animate } from '../avatar.js';
 import { buildEarth, rock, cosyPalm, spikyBush, grassBlades, speckles, shell, crab } from '../models.js';
@@ -10,9 +12,9 @@ import { sfx } from '../ui.js';
 let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647; const R = (a, b) => a + rnd() * (b - a);
 
 export const FREE = {
-  earth: { name: 'Dune Buggy Beach', emoji: '🏖️', g: 16, ground: '#ecd29a', speck: '#d9bb80', jump: 7.5, speed: 11 },
-  moon: { name: 'Low-Gravity Buggy Park', emoji: '🌙', g: 16 / 6, ground: '#a9acb8', speck: '#8d909c', jump: 4.2, speed: 10 },
-  mars: { name: 'Canyon Flyer', emoji: '🚁', g: 4, ground: '#c96f44', speck: '#a8502e', jump: 4.2, speed: 9, fly: true, top: 11 },
+  earth: { name: 'Beach Buggy Race', mode: 'race', goal: 'Drive through all 16 gates, in order, as fast as you can!', emoji: '🏖️', g: 16, ground: '#ecd29a', speck: '#d9bb80', jump: 7.5, speed: 11 },
+  moon: { name: 'Low-Gravity Ring Jump', mode: 'rings', goal: 'Jump through all 10 floating rings in order, then drive through the finish arch!', emoji: '🌙', g: 16 / 6, ground: '#a9acb8', speck: '#8d909c', jump: 4.2, speed: 10 },
+  mars: { name: 'Canyon Target Patrol', mode: 'targets', goal: 'Fly the helicopter and tag all 12 moving practice drones with FIRE!', emoji: '🚁', g: 4, ground: '#c96f44', speck: '#a8502e', jump: 4.2, speed: 9, fly: true, top: 11 },
 };
 
 export function freePlayScene(p, world, cb) {
@@ -70,25 +72,46 @@ export function freePlayScene(p, world, cb) {
     for (let i = 0; i < 30; i++) { const a = rnd() * 6.28, r = R(6, SIZE - 4); const x = Math.cos(a) * r, z = Math.sin(a) * r; const s = shell(i); s.scale.setScalar(2); s.position.set(x, hAt(x, z) + 0.02, z); scene.add(s); }
     for (let i = 0; i < 4; i++) { const c = crab(); c.scale.setScalar(2.2); scene.add(c); const a0 = i * 1.6, ph = i * 1.3; anim.push(t => { const a = a0 + Math.sin(t * 0.3 + ph) * 0.15, r = SIZE - 5 + Math.sin(t * 0.7 + ph) * 1.2; const x = Math.cos(a) * r, z = Math.sin(a) * r; c.position.set(x, hAt(x, z), z); c.rotation.y = -a; }); }
   }
-  // stars to collect: some sit on the ground, some float high above the ramps so you have to jump for them
-  const stars = []; const starGeo = new THREE.OctahedronGeometry(0.45, 0); const starMat = M('#ffd23e', { e: 0x996600 });
-  function placeStars() {
-    stars.forEach(s => scene.remove(s)); stars.length = 0;
-    for (let i = 0; i < 20; i++) {
-      let x, z, y;
-      if (i < 10) { const b = bumps[i % bumps.length]; x = b.x + R(-1, 1); z = b.z + R(-1, 1); y = hAt(x, z) + (mars ? R(3, 8) : moon ? R(2, 3.4) : R(1.0, 1.9)); }
-      else if (mars && i < 15 && towers.length) { const tw = towers[i % towers.length]; x = tw.x; z = tw.z; y = tw.h + 1.6; }   // a star on top of a tower
-      else { const a = rnd() * 6.28, r = R(5, SIZE - 6); x = Math.cos(a) * r; z = Math.sin(a) * r; y = hAt(x, z) + 1; }
-      const s = mesh(starGeo, starMat, x, y, z); s.add(glowSprite(0xfff0a0, 1.6)); scene.add(s); stars.push(s);
-    }
+  const base0z = 6; const base = new THREE.Vector3(0, 0, base0z);
+  // ---------- the goal ----------
+  const MODE = W.mode || 'collect'; const goals = []; let gi = 0, finished = false, started = false, clock = 0, got = 0;
+  const glowMat = col => M(col, { e: new THREE.Color(col).multiplyScalar(0.5).getHex(), unique: true });
+  const loop = (k, n, R0, cz) => { const th = (k + 1) / n * Math.PI * 2; return [R0 * Math.sin(th), cz + R0 * Math.cos(th), th]; };   // points round a loop that starts and ends at the start line
+  function gateAt(x, z, th, col, label) {
+    const g = new THREE.Group(); g.position.set(x, hAt(x, z), z); g.rotation.y = th + Math.PI / 2; scene.add(g);
+    [-2.8, 2.8].forEach(px => g.add(mesh(new THREE.CylinderGeometry(0.15, 0.15, 3.2, 8), M('#ffffff'), px, 1.6, 0)));
+    const ban = mesh(new THREE.BoxGeometry(5.8, 0.7, 0.12), glowMat(col), 0, 3.1, 0); g.add(ban);
+    if (label) addLabel(g, label, 4.2);
+    g.userData.ban = ban; return g;
   }
-  placeStars(); let got = 0;
+  if (MODE === 'race') {
+    const NG = 16; for (let k = 0; k < NG; k++) { const [lx, lz, th] = loop(k, NG, 22, base0z - 22); const x0 = lx * 1.5, z0 = lz; const wob = k === NG - 1 ? 0 : Math.sin(k * 2.1) * 4;   /* an oval course that fits inside the beach */ const x = x0 + Math.sin(th) * wob, z = z0 + Math.cos(th) * wob; const g = gateAt(x, z, th, k === NG - 1 ? '#ff5a36' : '#ffc22e', k === NG - 1 ? '🏁 Finish' : `${k + 1}`); g.userData.pos = new THREE.Vector3(x, hAt(x, z) + 1, z); goals.push(g); }
+  } else if (MODE === 'rings') {
+    for (let k = 0; k < 10; k++) { const [x, z, th] = loop(k, 11, 20, base0z - 20); const cy = hAt(x, z) + 3; const r = mesh(new THREE.TorusGeometry(1.8, 0.16, 10, 36), glowMat('#5ec8ff'), x, cy, z); r.rotation.y = th + Math.PI / 2; scene.add(r); r.userData.pos = new THREE.Vector3(x, cy, z); addLabel(r, `${k + 1}`, 2.4); goals.push(r); }
+    const [x, z, th] = loop(10, 11, 20, base0z - 20); const g = gateAt(x, z, th, '#ff5a36', '🏁 Finish'); g.userData.pos = new THREE.Vector3(x, hAt(x, z) + 1, z); goals.push(g);
+  } else if (MODE === 'targets') {
+    for (let k = 0; k < 12; k++) { const d = new THREE.Group(); scene.add(d);
+      d.add(mesh(new THREE.SphereGeometry(0.55, 14, 10), glowMat('#ff5a36')));
+      const ring = mesh(new THREE.TorusGeometry(0.95, 0.08, 6, 24), M('#ffffff')); ring.rotation.x = Math.PI / 2; d.add(ring);
+      d.add(glowSprite(0xffb090, 2.2));
+      const a0 = k / 12 * Math.PI * 2, rr = 10 + (k % 3) * 9, cx = Math.cos(a0) * rr, cz = Math.sin(a0) * rr, orb = R(2.5, 5), sp = R(0.25, 0.5) * (k % 2 ? 1 : -1), hy = R(2.5, 7), ph = R(0, 6);
+      d.userData.move = t => { const x = cx + Math.cos(t * sp + ph) * orb, z = cz + Math.sin(t * sp + ph) * orb; d.position.set(x, hAt(x, z) + hy + Math.sin(t * 1.3 + ph) * 0.6, z); ring.rotation.z = t * 2; };
+      d.userData.move(0); d.userData.pos = d.position; goals.push(d); }
+  } else {   // collect: 20 coins, some on the ground, some high above the ramps
+    const coinGeo = new THREE.CylinderGeometry(0.55, 0.55, 0.12, 20), coinMat = M('#ffd23e', { e: 0x996600 });
+    for (let i = 0; i < 20; i++) { let x, z, y; if (i < 10) { const b = bumps[i % bumps.length]; x = b.x + R(-1, 1); z = b.z + R(-1, 1); y = hAt(x, z) + (FLY ? R(3, 7) : W.g < 8 ? R(2, 3.2) : R(1, 1.8)); } else { const a = rnd() * 6.28, r = R(5, SIZE - 6); x = Math.cos(a) * r; z = Math.sin(a) * r; y = hAt(x, z) + 1; }
+      const c = mesh(coinGeo, coinMat, x, y, z); c.rotation.x = Math.PI / 2; c.add(glowSprite(0xfff0a0, 1.6)); scene.add(c); c.userData.pos = c.position; goals.push(c); }
+  }
+  const total = goals.length;
+  // FIRE: little paint-ball bolts for the target game
+  const bolts = []; let cool = 0;
+  const fire = () => { if (cool > 0 || finished) return; cool = 0.22; const b = mesh(new THREE.SphereGeometry(0.22, 8, 6), glowMat('#5ef0c0'), base.x, y + 0.9, base.z); scene.add(b); bolts.push({ m: b, v: new THREE.Vector3(Math.sin(heading), 0, Math.cos(heading)).multiplyScalar(38), life: 1.1 }); sfx.tap(); };
 
   // the buggy and driver
   const vehicle = mars ? helicopter() : moon ? moonBuggy() : quadBike(); scene.add(vehicle);
   const av = buildAvatar(p.look); scene.add(av);
   const sh = blobShadow(1.1); scene.add(sh);
-  const base = new THREE.Vector3(0, 0, 6); let heading = Math.PI, vy = 0, y = 0, air = false, fwd = 0, airTime = 0;
+  let heading = Math.PI, vy = 0, y = 0, air = false, fwd = 0, airTime = 0;
   const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 500); const camOff = new THREE.Vector3(0, 6.5, 10.5);
   camera.position.copy(base).add(camOff);
   const arrow = guideArrow(); scene.add(arrow);
@@ -100,7 +123,8 @@ export function freePlayScene(p, world, cb) {
 
   const ctl = {
     scene, camera, avatar: av, world,
-    get stars() { return got; },
+    get stars() { return MODE === 'race' || MODE === 'rings' ? gi : got; },
+    get done() { return finished; }, get time() { return clock; }, mode: MODE, total, fire,
     update(dt, t) {
       anim.forEach(f => f(t, dt));
       const j = ctl.joy || { x: 0, y: 0 }, jl = Math.hypot(j.x, j.y);
@@ -131,21 +155,44 @@ export function freePlayScene(p, world, cb) {
       tmp.set(0, 0, -0.25).applyAxisAngle(new THREE.Vector3(0, 1, 0), heading);
       av.position.set(base.x + tmp.x, y + 0.55, base.z + tmp.z); av.rotation.y = heading; animate(av, t, dt, 'ride');
       sh.position.set(base.x, gy + 0.05, base.z); camOff.y = FLY ? 6.5 + Math.max(0, y - gy) * 0.3 : camOff.y; sh.scale.setScalar(Math.max(0.4, 1 - (y - gy) * 0.08));
-      // collect stars
-      for (let i = stars.length - 1; i >= 0; i--) { const s = stars[i]; s.rotation.y += dt * 2; if (tmp.set(s.position.x - base.x, s.position.y - (y + 0.9), s.position.z - base.z).length() < 1.8) { scene.remove(s); stars.splice(i, 1); got++; sfx.coin(); cb.onStar && cb.onStar(got, stars.length); } }
-      if (!stars.length) { placeStars(); cb.onAllStars && cb.onAllStars(); }
-      // point to the nearest star
-      let near = null, nd = 1e9; for (const s of stars) { const dd = (s.position.x - base.x) ** 2 + (s.position.z - base.z) ** 2; if (dd < nd) { nd = dd; near = s; } }
-      if (near) arrow.userData.point(tmp.set(base.x, gy, base.z), near.position, t, 2.5, 0.35, 1.2); else arrow.visible = false;
+      // ---------- goal progress ----------
+      if (!started && fwd > 0) started = true;
+      if (started && !finished) clock += dt;
+      cool = Math.max(0, cool - dt);
+      const me = tmp.set(base.x, y + 0.9, base.z);
+      if (MODE === 'race' || MODE === 'rings') {
+        goals.forEach((g, i) => { const on = i === gi && !finished; const m = g.userData.ban || g; if (m.material) m.material.emissiveIntensity = on ? 1.2 + Math.sin(t * 6) * 0.4 : 0.15; g.visible = i >= gi || MODE === 'race'; });
+        const g = goals[gi]; if (g && !finished) { const gp = g.userData.pos; const ring = MODE === 'rings' && gi < goals.length - 1;
+          const hit = ring ? me.distanceTo(gp) < 2.0 : Math.hypot(gp.x - base.x, gp.z - base.z) < 3.2;
+          if (hit) { gi++; sfx.coin(); cb.onGoal && cb.onGoal(gi, total); if (gi >= total) { finished = true; sfx.fanfare(); cb.onFinish && cb.onFinish({ mode: MODE, time: clock }); } } }
+      } else {
+        for (let i = goals.length - 1; i >= 0; i--) { const g = goals[i]; if (g.userData.move) g.userData.move(t); else g.rotation.z += dt * 2;
+          if (MODE === 'collect' && me.distanceTo(g.position) < 1.8) { scene.remove(g); goals.splice(i, 1); got++; sfx.coin(); cb.onGoal && cb.onGoal(got, total); } }
+        for (let k = bolts.length - 1; k >= 0; k--) { const b = bolts[k]; b.m.position.addScaledVector(b.v, dt); b.life -= dt;
+          let hitI = -1; goals.forEach((g, i) => { if (hitI < 0 && Math.hypot(g.position.x - b.m.position.x, g.position.z - b.m.position.z) < 1.9 && Math.abs(g.position.y - b.m.position.y) < 2.4) hitI = i; });
+          if (hitI >= 0) { const g = goals[hitI]; scene.remove(g); goals.splice(hitI, 1); got++; sfx.coin(); cb.onGoal && cb.onGoal(got, total); b.life = 0; }
+          if (b.life <= 0) { scene.remove(b.m); bolts.splice(k, 1); } }
+        if (!goals.length && !finished) { finished = true; sfx.fanfare(); cb.onFinish && cb.onFinish({ mode: MODE, time: clock }); }
+      }
+      // point to the next goal (or the nearest one when the order doesn't matter)
+      let near = null; if (MODE === 'race' || MODE === 'rings') near = goals[gi]; else { let nd = 1e9; for (const g of goals) { const dd = (g.position.x - base.x) ** 2 + (g.position.z - base.z) ** 2; if (dd < nd) { nd = dd; near = g; } } }
+      if (near && !finished) arrow.userData.point(new THREE.Vector3(base.x, gy, base.z), near.userData.pos || near.position, t, 2.5, 0.35, 1.2); else arrow.visible = false;
       tmp.set(base.x, y, base.z).add(camOff); camera.position.lerp(tmp, Math.min(1, dt * 3)); camera.lookAt(base.x, y + 1, base.z - 2);
       ctl.air = air;
     },
     jump,
-    targets: () => stars.map(s => ({ x: s.position.x, z: s.position.z, y: s.position.y })),
+    targets: () => (MODE === 'race' || MODE === 'rings' ? goals.slice(gi, gi + 1) : goals).map(g => { const q = g.userData.pos || g.position; return { x: q.x, z: q.z, y: q.y }; }),
   };
   // make the avatar position readable by tests like the other scenes (base is the buggy's logical spot)
   av.userData.base = base;
   setScene(ctl); walkStick(ctl);
   actionButton(FLY ? '🚁 Lift' : '🦘 Jump', jump);
+  if (MODE === 'targets') {   // a second big button, above the first, for firing
+    const fb = document.createElement('button'); fb.className = 'actbtn firebtn'; fb.innerHTML = '🎯 FIRE'; fb.style.bottom = 'calc(160px + var(--safe-b))'; fb.style.background = '#ff5a36';
+    fb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); let fi = null;
+    fb.addEventListener('pointerdown', e => { e.preventDefault(); fire(); clearInterval(fi); fi = setInterval(fire, 230); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => fb.addEventListener(ev, () => clearInterval(fi)));
+    document.body.appendChild(fb); ctl.dispose = () => { clearInterval(fi); fb.remove(); };
+  }
   return ctl;
 }

@@ -11,11 +11,11 @@ import { trailScene } from './scenes/trail.js';
 import { freePlayScene, FREE } from './scenes/freeplay.js';
 import { ZONES, WORLD_ZONES } from './content/index.js';
 import { flightScene, routeKm } from './scenes/flight.js';
-import { dealZone, similar, renderQuestion, trainingBay, fieldGuide, openLesson, LESSONS } from './quiz.js';
+import { dealZone, dailyDeal, similar, renderQuestion, trainingBay, fieldGuide, openLesson, LESSONS } from './quiz.js';
 import { skySVG, moon as moonNow, moonPhase, planets, distanceKm } from './sky.js';
-import { PAINTS, TRAILS } from './models.js';
+import { PAINTS, TRAILS, RARE_PAINTS } from './models.js';
 
-const VERSION = 'Build 4 Mars (6 Dec)';
+const VERSION = 'Build 4.1 Free play goals, Daily, Album (6 Dec)';
 const fmt = n => n.toLocaleString('en-AU');
 const P = () => store.profile();
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -172,9 +172,14 @@ function hubScreen(first) {
     onResults: () => results(),
     onLaunch: () => launchPad(),
     onFree: () => freePlay(),
+    free: { name: FREE[world].name, emoji: FREE[world].emoji, locked: !freeUnlocked(p, world) },
   });
   hubStart = null; window.__hub = scene;
   topHud(); scene.wave();
+  const today = new Date().toDateString(), dailyDone = p.daily && p.daily.date === today;
+  $('#hud [data-h=guide]').insertAdjacentHTML('beforebegin', `<button class="iconbtn" data-h="daily"><span class="e">📅</span>Daily${dailyDone ? ' ✅' : ''}</button><button class="iconbtn" data-h="album"><span class="e">📒</span>Album</button>`);
+  $('#hud [data-h=daily]').onclick = () => dailyChallenge();
+  $('#hud [data-h=album]').onclick = () => album();
   if (first === 'mars') tip('Welcome to Mars! It is cold, dusty and red. Follow the yellow arrow to your first Mars beacon. You can fly back to the Moon or Earth from the launch pad any time.', 8000);
   else if (first === 'moon') tip('Welcome to Moon Base! Everything is a bit bouncy here. Follow the yellow arrow to your first Moon beacon. You can fly home to Earth from the launch pad any time.', 8000);
   else if (first) tip('Use the joystick to walk. Follow the yellow arrow to your next beacon, then tap the green button to go in. Light all 4 beacons to power up your rocket!', 8000);
@@ -252,7 +257,7 @@ function startZone(id) {
         <div class="box" style="text-align:left">${btnSprocket(48)}<b>Today you practised:</b> ${learned.slice(0, 4).map(esc).join(', ')}.</div>
         <p class="f" style="font-size:20px">${lit} of 4 ${WORLD_NAME[W]} beacons lit. ${lit >= 4 ? (W === 'mars' ? 'Mars Base is fully powered. The next world opens in a coming update!' : W === 'moon' ? 'Moon Base is fully powered. You can fly to Mars from the 🚀 launch pad!' : 'The ship is fully powered. Head to the 🚀 launch pad!') : firstClear ? 'Light all 4 to power up the ship.' : ''}</p>
         <div class="row" style="margin-top:10px"><button class="btn green" id="home">Back to ${BASE_NAME[W]} ▶</button></div></div>`);
-      $('#home').onclick = home;
+      $('#home').onclick = () => yearCheck(home);
     }, 1600);
   }
 }
@@ -274,18 +279,126 @@ function launchChecklist(done) {
   draw();
 }
 
+/* ================= Year levels ================= */
+// Finishing a year level = every beacon on every world lit for that year. Congratulate, then open the next year.
+function yearCheck(then) {
+  const p = P(), y = p.year; p.yearsDone = p.yearsDone || {};
+  if (p.yearsDone[y] || !Object.keys(WORLD_ZONES).every(w => worldLit(p, w) >= 4)) return then();
+  p.yearsDone[y] = true; p.rare = p.rare || {}; p.rare.gold = true; store.addCoins(200);
+  const next = y < 7 ? y + 1 : null; if (next) p.year = next; store.save(); sfx.fanfare();
+  modal(`<div class="panel center" style="max-width:620px;width:100%"><div style="font-size:70px">🎓</div><h2 style="font-size:34px">Year ${y} complete!</h2>
+    <p style="font-size:21px">Congratulations, ${esc(p.name)}! You relit every beacon on every world for Year ${y}.</p>
+    <p style="font-size:22px" class="f">+200 <span class="coin"></span> and the rare ✨ Gold ship skin</p>
+    <div class="box" style="text-align:left">${btnSprocket(48)} ${next ? `<b>Year ${next} is now open.</b> New, harder questions are waiting on every planet, and you can fly anywhere you have already been. Your free play games stay open.` : '<b>You have finished every year level in Orbit Academy!</b> Keep exploring: every zone still deals fresh questions, and your free play games are always open.'}</div>
+    <div class="row" style="margin-top:12px"><button class="btn green" id="yc">Let's go! ▶</button></div></div>`);
+  $('#yc').onclick = () => { modal(null); then(); };
+}
+
+/* ================= Daily challenge (5 mixed questions a day, with a streak) ================= */
+function dailyChallenge() {
+  const p = P(); const today = new Date().toDateString(); p.daily = p.daily || { streak: 0 };
+  if (p.daily.date === today) return tip(`✅ You've done today's challenge. Your streak is ${p.daily.streak} day${p.daily.streak === 1 ? '' : 's'}. Come back tomorrow!`, 5000);
+  const qs = dailyDeal(p); let i = 0, first = 0;
+  const next = () => {
+    if (i >= qs.length) return dailyDone(first, qs.length);
+    const host = document.createElement('div'); ui().appendChild(host);
+    renderQuestion(host, qs[i], { onCorrect: () => updateCoins(), onDone: ({ firstTry }) => { host.remove(); if (firstTry) first++; i++; next(); } });
+    const tag = host.querySelector('.qtag'); if (tag) tag.insertAdjacentHTML('afterbegin', `📅 Daily ${i + 1} of ${qs.length} · `);
+  };
+  next();
+}
+function dailyDone(first, n) {
+  const p = P(); const today = new Date(), y = new Date(today - 864e5).toDateString();
+  p.daily.streak = p.daily.date === y ? p.daily.streak + 1 : 1; p.daily.date = today.toDateString();
+  const bonus = 20 + 5 * Math.min(p.daily.streak - 1, 10); store.addCoins(bonus);
+  let extra = ''; if (p.daily.streak >= 7 && !(p.rare && p.rare.galaxy)) { p.rare = p.rare || {}; p.rare.galaxy = true; p.badges.streak7 = true; extra = '<p class="f" style="font-size:20px">✨ 7-day streak! Rare Galaxy ship skin unlocked.</p>'; }
+  store.save(); updateCoins(); sfx.fanfare();
+  modal(`<div class="panel center" style="max-width:560px;width:100%"><div style="font-size:60px">📅</div><h2>Daily challenge done!</h2>
+    <p style="font-size:20px">${first} of ${n} right on the first try.</p><p style="font-size:22px" class="f">🔥 Streak: ${p.daily.streak} day${p.daily.streak === 1 ? '' : 's'} · +${bonus} <span class="coin"></span></p>${extra}
+    <p class="muted">The streak bonus grows each day you come back in a row.</p><div class="row"><button class="btn green" id="dd">Back to exploring ▶</button></div></div>`);
+  $('#dd').onclick = () => { modal(null); hubScreen(); };
+}
+
+/* ================= Album: planet cards, badges and rare ship skins ================= */
+const RARE_NAMES = { gold: 'Gold', galaxy: 'Galaxy', redplanet: 'Red Planet', moonglow: 'Moonglow', ocean: 'Ocean' };
+const RARE_HOW = { gold: 'Finish a whole year level', galaxy: 'Do the daily challenge 7 days in a row', ocean: 'Finish the Beach Buggy Race on Earth', moonglow: 'Finish the Ring Jump on the Moon', redplanet: 'Finish Target Patrol on Mars' };
+const WORLD_CARDS = [
+  ['earth', '🌍', 'Earth', 'The third planet from the Sun, and the only place we know of with life. About 71% of its surface is water.'],
+  ['moon', '🌕', 'The Moon', 'Earth\'s only natural satellite, about 384,400 km away on average. Its gravity is about one sixth of Earth\'s.'],
+  ['mars', '🔴', 'Mars', 'The red planet has two small moons and Olympus Mons, the tallest volcano in the solar system.'],
+  ['mercury', '⚫', 'Mercury', 'The smallest planet and the closest to the Sun. A year there lasts only about 88 Earth days.'],
+  ['venus', '🟡', 'Venus', 'The hottest planet, wrapped in thick clouds. It spins the opposite way to most planets.'],
+  ['jupiter', '🟠', 'Jupiter', 'The biggest planet. Its Great Red Spot is a giant storm wider than Earth.'],
+  ['saturn', '🪐', 'Saturn', 'Famous for its huge, bright rings made of chunks of ice and rock.'],
+  ['uranus', '🔵', 'Uranus', 'An ice giant that spins on its side, like a ball rolling around the Sun.'],
+  ['neptune', '🔷', 'Neptune', 'The furthest planet from the Sun, with the fastest winds in the solar system.'],
+  ['pluto', '🤍', 'Pluto', 'A dwarf planet with a big heart-shaped plain of ice.'],
+];
+const BADGES = [['earthDome', '🔭', 'Earth Explorer', 'Visit the Discovery Dome on Earth'], ['moonVisit', '🌕', 'Moonwalker', 'Fly to the Moon'], ['moonDome', '🔭', 'Moon Explorer', 'Visit the Discovery Dome on the Moon'],
+  ['marsVisit', '🔴', 'Mars Pioneer', 'Fly to Mars'], ['marsDome', '🔭', 'Mars Explorer', 'Visit the Discovery Dome on Mars'], ['streak7', '🔥', 'On a Roll', 'Do the daily challenge 7 days in a row']];
+function album() {
+  const p = P(); p.rare = p.rare || {}; const done = p.yearsDone || {};
+  const cards = WORLD_CARDS.map(([w, e, n, fact]) => { const has = WORLD_ZONES[w] && freeUnlocked(p, w); const real = !!WORLD_ZONES[w];
+    return `<div class="box" style="text-align:center;${has ? '' : 'opacity:.55'}"><div style="font-size:46px">${has ? e : '❔'}</div><b>${has ? n : real ? n : '???'}</b><p style="font-size:15px;margin:6px 0 0">${has ? esc(fact) : real ? 'Light all 4 beacons here to win this card.' : 'Coming in a future update.'}</p></div>`; }).join('');
+  const badges = [...BADGES.map(([k, e, n, how]) => [!!p.badges[k], e, n, how]), ...[3, 4, 5, 6, 7].map(y => [!!done[y], '🎓', `Year ${y} graduate`, `Finish Year ${y}`])]
+    .map(([has, e, n, how]) => `<div class="li" style="${has ? '' : 'opacity:.5'}"><span style="font-size:30px">${has ? e : '🔒'}</span><div class="t"><b>${esc(n)}</b><span>${esc(how)}</span></div></div>`).join('');
+  const skins = Object.keys(RARE_PAINTS).map(k => { const has = p.rare[k], using = p.ship.paint === k;
+    return `<div class="li" style="${has ? '' : 'opacity:.55'}"><span class="sw" style="background:${RARE_PAINTS[k]};flex:none"></span><div class="t"><b>✨ ${RARE_NAMES[k]}</b><span>${esc(RARE_HOW[k])}</span></div>${has ? `<button class="btn small ${using ? 'green' : 'ghost'}" data-skin="${k}">${using ? 'In use' : 'Use'}</button>` : '<span class="pill">🔒</span>'}</div>`; }).join('');
+  modal(`<div class="big-panel"><div class="ph"><span style="font-size:32px">📒</span><h2>Album</h2><button class="btn small ghost" id="x">✕</button></div><div class="pb">
+    <h3 class="f" style="font-size:22px;margin-top:0">Planet cards</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px">${cards}</div>
+    <h3 class="f" style="font-size:22px">Rare ship skins</h3><div class="list">${skins}</div>
+    <h3 class="f" style="font-size:22px">Badges</h3><div class="list">${badges}</div></div></div>`);
+  $('#x').onclick = () => modal(null);
+  $('#modal').querySelectorAll('[data-skin]').forEach(b => b.onclick = () => { p.ship.paint = b.dataset.skin; store.save(); sfx.coin(); album(); });
+}
+
+/* ================= Play-time reminder: a gentle notice every hour of play ================= */
+let playMs = 0, playHours = 0;
+setInterval(() => {
+  if (document.visibilityState !== 'visible' || !P()) return;
+  playMs += 60000; const h = Math.floor(playMs / 36e5); if (h <= playHours) return; playHours = h;
+  const old = document.getElementById('playnote'); if (old) old.remove();
+  const el = document.createElement('div'); el.id = 'playnote';
+  el.style.cssText = 'position:fixed;left:50%;top:calc(80px + var(--safe-t));transform:translateX(-50%);z-index:60;background:#fff;border-radius:22px;padding:16px 20px;box-shadow:0 8px 30px #0005;font-family:Fredoka;font-size:20px;max-width:560px;text-align:center';
+  el.innerHTML = `⏰ You've been exploring for ${h} hour${h > 1 ? 's' : ''}. Time for a stretch, a drink of water and a rest for your eyes!<div style="margin-top:10px"><button class="btn green small">OK</button></div>`;
+  document.body.appendChild(el); el.querySelector('button').onclick = () => el.remove(); sfx.tap();
+}, 60000);
+
 /* ================= Free play (no questions, just fun) ================= */
+// A world's free play game unlocks once all 4 of its beacons are lit (in any year level), then stays open for good.
+function freeUnlocked(p, w) { return [3, 4, 5, 6, 7].some(y => WORLD_ZONES[w].every(z => p.beacons[`y${y}:${w}:${z}`])); }
+const mmss = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 function freePlay() {
-  const p = P(); modal(null); ui(''); const world = p.at || 'earth'; const F = FREE[world];
+  const p = P(); const world = p.at || 'earth'; const F = FREE[world];
+  if (!freeUnlocked(p, world)) { tip(`🔒 ${F.name} unlocks when all 4 ${WORLD_NAME[world]} beacons are lit. You have ${worldLit(p, world)} of 4 so far. Keep going!`, 6000); return; }
+  modal(null); ui('');
+  const unit = F.mode === 'targets' ? 'drones' : F.mode === 'collect' ? 'coins' : F.mode === 'rings' ? 'rings' : 'gates';
   const scene = freePlayScene(p, world, {
-    onStar: n => { store.addCoins(1); store.save(); updateCoins(); const c = $('#starct'); if (c) c.textContent = n; },
-    onAllStars: () => { store.addCoins(10); store.save(); updateCoins(); toast('🌟 You found every star! +10 bonus coins. New stars have appeared!'); },
+    onGoal: (n, tot) => { store.addCoins(1); store.save(); updateCoins(); const c = $('#starct'); if (c) c.textContent = `${n} / ${tot}`; },
+    onFinish: ({ time }) => {
+      p.freeBest = p.freeBest || {}; p.freeDone = p.freeDone || {};
+      const first = !p.freeDone[world], best = p.freeBest[world], newBest = best == null || time < best;
+      const coins = (first ? 30 : 10) + (newBest && best != null ? 10 : 0);
+      const skin = { earth: 'ocean', moon: 'moonglow', mars: 'redplanet' }[world]; p.rare = p.rare || {}; const newSkin = skin && !p.rare[skin]; if (skin) p.rare[skin] = true; if (newSkin) setTimeout(() => toast(`✨ Rare ship skin unlocked: ${RARE_NAMES[skin]}! See your Album.`), 2500);
+      p.freeDone[world] = true; if (newBest) p.freeBest[world] = time; store.addCoins(coins); store.save(); updateCoins();
+      setTimeout(() => {
+        modal(`<div class="panel center" style="max-width:560px;width:100%"><div style="font-size:60px">🏆</div><h2 style="font-size:32px">${esc(F.name)} complete!</h2>
+          <p style="font-size:22px" class="f">Your time: ${mmss(time)}${newBest && best != null ? ' · 🎉 New best!' : best != null ? ` · Best: ${mmss(best)}` : ''}</p>
+          <p style="font-size:22px" class="f">+${coins} <span class="coin"></span> Star Coins</p>
+          <p style="font-size:18px">Play again to beat your best time. Every new best earns 10 more coins.</p>
+          <div class="row"><button class="btn ghost" id="again">Play again</button><button class="btn green" id="home">Back to ${BASE_NAME[world]} ▶</button></div></div>`);
+        $('#again').onclick = () => freePlay();
+        $('#home').onclick = () => { modal(null); hubStart = [9.5, 0, 8.5]; hubScreen(); };
+      }, 900);
+    },
   });
   window.__free = scene;
-  topHud(`<div class="chip">⭐ <span id="starct">0</span></div>`);
+  topHud(`<div class="chip">${F.emoji} <span id="starct">0 / ${scene.total}</span> ${unit}</div><div class="chip">⏱️ <span id="fclock">0:00.0</span></div>`);
+  const ck = setInterval(() => { const c = $('#fclock'); if (!c || window.__free !== scene) return clearInterval(ck); c.textContent = mmss(scene.time); }, 200);
   $('#hud .hudbar').insertAdjacentHTML('afterbegin', '<button class="iconbtn" id="exit"><span class="e">◀</span>Leave</button>');
   $('#exit').onclick = () => { hubStart = [9.5, 0, 8.5]; hubScreen(); };
-  tip(world === 'mars' ? `${F.name}! Steer the little helicopter with the joystick and tap Lift to climb. Let go of Lift to float gently down. Collect the stars, even the ones on top of the rock towers!` : world === 'moon' ? `${F.name}! Drive with the joystick and tap Jump. Moon gravity is only one sixth of Earth's, so you float for ages. Collect the stars!` : `${F.name}! Drive with the joystick, launch off the dunes and tap Jump. Collect the stars!`, 6000);
+  const how = F.mode === 'targets' ? 'Steer with the joystick, tap Lift to climb, and tap FIRE to tag a drone. Fly level with a drone to hit it.' : F.mode === 'rings' ? 'Drive at a ring and tap Jump just before it to sail through. Low gravity means big, floaty jumps!' : F.mode === 'race' ? 'Drive with the joystick. Follow the yellow arrow through each gate. The clock starts when you move.' : 'Collect every coin. Follow the yellow arrow!';
+  tip(`${F.name}! ${F.goal} ${how}`, 7000);
 }
 
 /* ================= Launch pad, flight and the Moon ================= */
@@ -293,7 +406,7 @@ function launchPad() {
   const p = P();
   if (p.at === 'moon') return moonPad();
   if (p.at === 'mars') return marsPad();
-  const lit = earthLit(p), ready = lit >= 4;
+  const lit = earthLit(p), ready = lit >= 4 || freeUnlocked(p, 'earth');   // once a world is finished in any year, you can always fly on
   const m = moonNow(); const ph = moonPhase();
   modal(`<div class="big-panel"><div class="ph"><span style="font-size:32px">🚀</span><h2>Launch pad</h2><button class="btn small ghost" id="x">✕</button></div>
     <div class="pb"><div class="grid2"><div>${skySVG(new Date(), 460, 460)}</div><div>
@@ -312,7 +425,7 @@ function launchPad() {
 }
 // Moon Base launch pad: fly home any time; Mars opens once all 4 Moon beacons are lit.
 function moonPad() {
-  const p = P(); const lit = worldLit(p, 'moon'); const m = moonNow(); const ready = lit >= 4;
+  const p = P(); const lit = worldLit(p, 'moon'); const m = moonNow(); const ready = lit >= 4 || freeUnlocked(p, 'moon');
   modal(`<div class="big-panel"><div class="ph"><span style="font-size:32px">🚀</span><h2>Moon Base launch pad</h2><button class="btn small ghost" id="x">✕</button></div>
     <div class="pb"><div class="grid2"><div>${skySVG(new Date(), 460, 460)}</div><div>
       <h3 class="f" style="font-size:22px">Where to?</h3>
@@ -628,5 +741,5 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     b.onclick = () => { reloading = true; location.reload(); }; document.body.appendChild(b);
   });
 }
-window.__flight = null; window.__oa = { store, title, hubScreen, freePlay, arrive, arriveHome, arriveMars, moonDome, marsDome, moonPad, marsPad, startReef, reefScreen, zoneScreen, startZone, launchChecklist, dome, shop, settings, flight, results, launchPad, profilesScreen, creatorScreen };
+window.__flight = null; window.__oa = { album, dailyChallenge, yearCheck, store, title, hubScreen, freePlay, arrive, arriveHome, arriveMars, moonDome, marsDome, moonPad, marsPad, startReef, reefScreen, zoneScreen, startZone, launchChecklist, dome, shop, settings, flight, results, launchPad, profilesScreen, creatorScreen };
 document.fonts?.ready.then(boot, boot) ?? boot();

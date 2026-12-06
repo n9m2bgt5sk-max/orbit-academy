@@ -30,6 +30,10 @@ export function record(q, firstTry) {
   const p = profile(); if (!p) return;
   const s = p.stats[q.subj] || (p.stats[q.subj] = { seen: 0, first: 0 }); s.seen++; if (firstTry) s.first++;
   if (q.lesson) { const l = p.lessonStats[q.lesson] || (p.lessonStats[q.lesson] = { seen: 0, first: 0 }); l.seen++; if (firstTry) l.first++; }
+  // Spaced review: a question missed on the first try comes back in 3 days. Right next time: once more after 7 days, then it retires.
+  const R = p.review || (p.review = []); const key = q.id || q.q; const old = R.find(r => r.key === key); const DAY = 864e5;
+  if (!firstTry) { if (old) { old.due = Date.now() + 3 * DAY; old.box = 1; } else { const { subj, year, lesson, q: qq, o, hint, why, psg, noSpeak, lang, vis, id, gen } = q; R.push({ key, box: 1, due: Date.now() + 3 * DAY, q: { subj, year, lesson, q: qq, o, hint, why, psg, noSpeak, lang, vis, id, gen } }); if (R.length > 60) R.shift(); } }
+  else if (old && q.review) { if (old.box >= 2) R.splice(R.indexOf(old), 1); else { old.box = 2; old.due = Date.now() + 7 * DAY; } }
   save();
 }
 // Backup code: progress only. The nickname is left out on purpose; it is typed again on the new iPad.
