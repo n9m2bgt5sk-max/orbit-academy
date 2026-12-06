@@ -6,8 +6,12 @@ const canvas = document.getElementById('gl');
 export const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+// Art style. 'soft' = chunky flat-shaded shapes, matte pastel colours, soft sun shadows (a cosy hand-made toy look).
+export const STYLE = new URLSearchParams(location.search).get('style') || localStorage.getItem('oa-style') || 'classic';
+const SOFT = STYLE === 'soft';
+renderer.toneMapping = SOFT ? THREE.NeutralToneMapping : THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = SOFT ? 1.0 : 1.05;
+if (SOFT) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
 
 let cur = null;           // current scene controller
 let last = performance.now();
@@ -83,10 +87,19 @@ export function guideArrow() {
 }
 export function current() { return cur; }
 
+// Soft style: every solid mesh casts and receives shadows; the sun's shadow box follows what the camera is looking at.
+const _v = new THREE.Vector3();
+function softShadows(c) {
+  const sc = c.scene;
+  if (!sc.userData.shadowsSet || sc.children.length !== sc.userData.shadowsSet) { sc.traverse(o => { if (o.isMesh && !o.material.transparent && !o.isSprite) { o.castShadow = true; o.receiveShadow = true; } }); sc.userData.shadowsSet = sc.children.length; }
+  const k = sc.userData.sun; if (!k || !c.camera) return;
+  c.camera.getWorldDirection(_v); const t = c.camera.position.clone().addScaledVector(_v, 14); t.y = 0; k.target.position.copy(t); k.position.copy(t).add(_v.set(-9, 13, 4));
+}
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (cur) {
     if (cur.update) cur.update(dt, now / 1000);
+    if (SOFT && cur.scene) softShadows(cur);
     if (cur.scene && cur.camera) renderer.render(cur.scene, cur.camera);
     placeLabels();
   }
@@ -135,14 +148,24 @@ const matCache = new Map();
 export function M(color, opt = {}) {
   const key = color + JSON.stringify(opt);
   if (!opt.unique && matCache.has(key)) return matCache.get(key);
+  if (SOFT && !opt.op && !opt.e) { // matte, faceted and a touch softer in colour
+    const c = new THREE.Color(color); const hsl = {}; c.getHSL(hsl); c.setHSL(hsl.h, hsl.s * 0.82, Math.min(0.92, hsl.l * 0.94 + 0.06));
+    const m = new THREE.MeshLambertMaterial({ color: c, flatShading: true, side: opt.side ?? THREE.FrontSide });
+    if (!opt.unique) matCache.set(key, m); return m;
+  }
   const m = new THREE.MeshStandardMaterial({ color, roughness: opt.r ?? 0.6, metalness: opt.metal ?? 0, emissive: opt.e ?? 0x000000, emissiveIntensity: opt.ei ?? 1, transparent: !!opt.op, opacity: opt.op ?? 1, flatShading: !!opt.flat, side: opt.side ?? THREE.FrontSide });
   if (!opt.unique) matCache.set(key, m);
   return m;
 }
 export function mesh(geo, mat, x = 0, y = 0, z = 0) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); return m; }
 export function lights(scene, { sky = 0xbfd9ff, ground = 0x3a2f66, hemi = 0.9, key = 1.5, rim = 0.8, keyColor = 0xfff0d6, rimColor = 0x7fb2ff } = {}) {
+  if (SOFT) { hemi *= 0.55; key *= 1.35; rim *= 0.4; keyColor = 0xfff2dc; }
   scene.add(new THREE.HemisphereLight(sky, ground, hemi));
   const k = new THREE.DirectionalLight(keyColor, key); k.position.set(6, 9, 7); scene.add(k);
+  if (SOFT) { // soft sun shadows that follow the camera's view
+    k.castShadow = true; k.shadow.mapSize.set(1024, 1024); const sc = k.shadow.camera; sc.left = sc.bottom = -22; sc.right = sc.top = 22; sc.near = 1; sc.far = 80; k.shadow.bias = -0.0015; k.shadow.radius = 4;
+    scene.add(k.target); scene.userData.sun = k;
+  }
   const r = new THREE.DirectionalLight(rimColor, rim); r.position.set(-7, 4, -6); scene.add(r);
   return { k, r };
 }
