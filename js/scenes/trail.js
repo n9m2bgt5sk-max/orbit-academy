@@ -2,7 +2,7 @@
 //  outback    = Outback Ranger: ride a quad bike along a red-dirt track between ranger flags
 //  rainforest = Rainforest Zipline: zip between treetop platforms high above the forest floor
 //  mission    = Mission Control: walk between glowing consoles in the control room
-import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, pick, glowSprite, gradientSky, walkStick, guideArrow } from '../engine.js';
+import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, pick, glowSprite, gradientSky, walkStick, guideArrow, angDiff } from '../engine.js';
 import { buildAvatar, animate, wave } from '../avatar.js';
 import { buildSprocket, buildRocket, buildEarth, tree, rock } from '../models.js';
 import { sfx } from '../ui.js';
@@ -203,19 +203,28 @@ export function trailScene(p, theme, cb) {
   const bot = buildSprocket(); bot.position.copy(T.start).add(new THREE.Vector3(1.5, 2, 0)); scene.add(bot);
   const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 400);
   camera.position.copy(av.position).add(T.camOff);
-  let current = 0, locked = false, travel = null; const tmp = new THREE.Vector3();
+  let current = 0, locked = false, travel = null; const tmp = new THREE.Vector3(); const base = T.start.clone();
 
   const arrow = guideArrow(); scene.add(arrow);
   const ctl = {
     scene, camera,
     update(dt, t) {
       let state = theme === 'outback' ? 'ride' : 'idle';
+      if (vehicle) av.position.copy(base);   // work with the bike's real spot, not the seat offset
       const j = ctl.joy || { x: 0, y: 0 }, jl = Math.hypot(j.x, j.y);
       if (jl > 0.2 && !locked && !travel) {
         if (theme === 'rainforest') ctl.goTo(current);    // on the zipline any push sends you along the cable
         else {
-          tmp.set(j.x, 0, j.y).normalize(); av.position.addScaledVector(tmp, T.speed * 0.9 * dt * Math.min(1, jl));
-          const want = Math.atan2(j.x, j.y); av.rotation.y += ((want - av.rotation.y + Math.PI * 3) % (Math.PI * 2) - Math.PI) * Math.min(1, dt * 8);
+          const want = Math.atan2(j.x, j.y);
+          if (vehicle) {
+            // drive like a vehicle: turn towards the stick direction and always move the way the bike is facing (never sideways or backwards)
+            const d = angDiff(want, av.rotation.y); av.rotation.y += Math.sign(d) * Math.min(Math.abs(d), dt * 3.2);
+            const go = Math.max(0, Math.cos(d)) * Math.min(1, jl);
+            av.position.x += Math.sin(av.rotation.y) * T.speed * go * dt; av.position.z += Math.cos(av.rotation.y) * T.speed * go * dt;
+          } else {
+            tmp.set(j.x, 0, j.y).normalize(); av.position.addScaledVector(tmp, T.speed * 0.9 * dt * Math.min(1, jl));
+            av.rotation.y += angDiff(want, av.rotation.y) * Math.min(1, dt * 8);
+          }
           const B = T.bounds; av.position.x = THREE.MathUtils.clamp(av.position.x, B[0], B[1]); av.position.z = THREE.MathUtils.clamp(av.position.z, B[2], B[3]);
           if (theme === 'mission') state = 'walk';
           if (vehicle) vehicle.userData.wheels.forEach(w => { w.rotation.x += dt * 12; });
@@ -227,7 +236,7 @@ export function trailScene(p, theme, cb) {
         const e = travel.u < 0.5 ? 2 * travel.u * travel.u : 1 - Math.pow(-2 * travel.u + 2, 2) / 2;
         const pos = segPoint(travel.a, travel.b, e);
         const ahead = segPoint(travel.a, travel.b, Math.min(1, e + 0.02)).sub(pos); ahead.y = 0;
-        if (ahead.lengthSq() > 1e-6) { const want = Math.atan2(ahead.x, ahead.z); av.rotation.y += ((want - av.rotation.y + Math.PI * 3) % (Math.PI * 2) - Math.PI) * Math.min(1, dt * 8); }
+        if (ahead.lengthSq() > 1e-6) { const want = Math.atan2(ahead.x, ahead.z); av.rotation.y += angDiff(want, av.rotation.y) * Math.min(1, dt * 8); }
         av.position.copy(pos);
         if (theme === 'rainforest') { state = 'hang'; av.position.y -= 0.2 + Math.sin(Math.PI * e) * 0.15; }
         else if (theme === 'mission') state = 'walk';
@@ -235,7 +244,7 @@ export function trailScene(p, theme, cb) {
         if (travel.u >= 1) { av.position.copy(travel.b); const f = travel.done; travel = null; f && f(); }
       }
       animate(av, t, dt, locked && av.userData.cheer ? 'cheer' : state);
-      if (vehicle) { vehicle.position.set(av.position.x, Math.abs(Math.sin(t * 13)) * (travel ? 0.05 : 0), av.position.z); vehicle.rotation.y = av.rotation.y; av.position.y = vehicle.position.y + 0.55; tmp.set(0, 0, -0.25).applyAxisAngle(new THREE.Vector3(0, 1, 0), av.rotation.y); av.position.add(tmp); }
+      if (vehicle) { base.copy(av.position); base.y = 0; vehicle.position.set(base.x, Math.abs(Math.sin(t * 13)) * (travel ? 0.05 : 0), base.z); vehicle.rotation.y = av.rotation.y; tmp.set(0, 0, -0.25).applyAxisAngle(new THREE.Vector3(0, 1, 0), av.rotation.y); av.position.set(base.x + tmp.x, vehicle.position.y + 0.55, base.z + tmp.z); }
       trolley.visible = theme === 'rainforest' && !!travel; if (trolley.visible) { trolley.position.copy(av.position).add(tmp.set(0, 2.3, 0)); trolley.rotation.y = av.rotation.y + Math.PI / 2; }
       sh.position.set(av.position.x, 0.04, av.position.z);
       tmp.set(av.position.x - 1.6, av.position.y + 2.3 + Math.sin(t * 2.2) * 0.2, av.position.z + 0.5); bot.position.lerp(tmp, Math.min(1, dt * 2.5));
@@ -271,6 +280,6 @@ export function trailScene(p, theme, cb) {
   // aliases so the zone runner can treat every zone the same way
   ctl.openClam = ctl.openStop; ctl.clamDone = ctl.stopDone; ctl.addClam = ctl.addStop;
   setScene(ctl); walkStick(ctl);
-  wave(av);
+  if (vehicle) av.rotation.y = Math.PI; else wave(av);   // the quad bike starts facing down the track
   return ctl;
 }

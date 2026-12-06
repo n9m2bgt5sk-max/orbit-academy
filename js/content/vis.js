@@ -83,3 +83,44 @@ export function clock(h, m) {
 export function groups(n, size, e = '🐸') {
   return `<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">${Array.from({ length: n }, () => `<div style="background:#fff;border-radius:16px;padding:6px 8px;font-size:30px;box-shadow:0 3px 0 #0001">${e.repeat(size)}</div>`).join('')}</div>`;
 }
+// An angle: one arm along the bottom, the other turned anticlockwise by deg. Optional label inside the arc.
+export function angleVis(deg, { label = '', arms = '#161a33' } = {}) {
+  const cx = 170, cy = 190, L = 140, r = deg > 180 ? 34 : 46, a = deg * Math.PI / 180;
+  const x2 = cx + Math.cos(a) * L, y2 = cy - Math.sin(a) * L;
+  const ax = cx + Math.cos(a) * r, ay = cy - Math.sin(a) * r, big = deg > 180 ? 1 : 0;
+  let s = `<svg viewBox="0 0 340 ${deg > 180 ? 360 : 230}">`;
+  if (deg === 90) s += `<rect x="${cx}" y="${cy - 26}" width="26" height="26" fill="#ffc22e66" stroke="#ff5a36" stroke-width="3"/>`;
+  else s += `<path d="M ${cx + r} ${cy} A ${r} ${r} 0 ${big} 0 ${ax} ${ay}" fill="none" stroke="#ff5a36" stroke-width="4"/>`;
+  s += `<line x1="${cx}" y1="${cy}" x2="${cx + L}" y2="${cy}" stroke="${arms}" stroke-width="6" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="${arms}" stroke-width="6" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="${arms}"/>`;
+  if (label) { const m = a / 2, lr = r + 30; s += `<text x="${cx + Math.cos(m) * lr}" y="${cy - Math.sin(m) * lr + 8}" text-anchor="middle" font-size="24" ${F} fill="#ff5a36">${label}</text>`; }
+  return s + '</svg>';
+}
+// Angles on a straight line (parts sum to 180) or around a point (sum to 360). parts: [{deg, label}]
+export function anglesAt(parts, { around = false } = {}) {
+  const cx = 200, cy = around ? 180 : 170, L = 140; let s = `<svg viewBox="0 0 400 ${around ? 360 : 210}">`;
+  if (!around) s += `<line x1="${cx - L - 20}" y1="${cy}" x2="${cx + L + 20}" y2="${cy}" stroke="#161a33" stroke-width="6" stroke-linecap="round"/>`;
+  let start = 0; const cols = ['#ff5a36', '#2b5cff', '#18a35d', '#8a4dff'];
+  parts.forEach((p, i) => {
+    const a0 = start * Math.PI / 180, a1 = (start + p.deg) * Math.PI / 180, r = 40 + i * 6;
+    s += `<path d="M ${cx + Math.cos(a0) * r} ${cy - Math.sin(a0) * r} A ${r} ${r} 0 ${p.deg > 180 ? 1 : 0} 0 ${cx + Math.cos(a1) * r} ${cy - Math.sin(a1) * r}" fill="none" stroke="${cols[i % 4]}" stroke-width="4"/>`;
+    const m = (a0 + a1) / 2, lr = r + 34; s += `<text x="${cx + Math.cos(m) * lr}" y="${cy - Math.sin(m) * lr + 8}" text-anchor="middle" font-size="22" ${F} fill="${cols[i % 4]}">${p.label}</text>`;
+    start += p.deg;
+    if (around || start < 180) s += `<line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(a1) * L}" y2="${cy - Math.sin(a1) * L}" stroke="#161a33" stroke-width="6" stroke-linecap="round"/>`;
+  });
+  if (around) s += `<line x1="${cx}" y1="${cy}" x2="${cx + L}" y2="${cy}" stroke="#161a33" stroke-width="6" stroke-linecap="round"/>`;
+  return s + `<circle cx="${cx}" cy="${cy}" r="6" fill="#161a33"/></svg>`;
+}
+// Triangle with angles A (bottom left) and B (bottom right) and labels for each corner.
+export function triVis(A, B, labels = ['', '', '']) {
+  const a = A * Math.PI / 180, b = B * Math.PI / 180, base = 1, h = base * Math.sin(a) * Math.sin(b) / Math.sin(a + b), px = h / Math.tan(a);
+  const sc = Math.min(300 / base, 170 / h), ox = 50, oy = 220, P = [[ox, oy], [ox + base * sc, oy], [ox + px * sc, oy - h * sc]];
+  let s = `<svg viewBox="0 0 400 250"><polygon points="${P.map(p => p.join(',')).join(' ')}" fill="#e8ecff" stroke="#161a33" stroke-width="5" stroke-linejoin="round"/>`;
+  const C = [(P[0][0] + P[1][0] + P[2][0]) / 3, (P[0][1] + P[1][1] + P[2][1]) / 3];
+  P.forEach((p, i) => { if (!labels[i]) return; const x = p[0] + (C[0] - p[0]) * 0.32, y = p[1] + (C[1] - p[1]) * 0.32 + 8; s += `<text x="${x}" y="${y}" text-anchor="middle" font-size="22" ${F} fill="#ff5a36">${labels[i]}</text>`; });
+  return s + '</svg>';
+}
+// Rectangle with side labels (top and right).
+export function rectVis(w, h, top, side, { fill = '#e8ecff' } = {}) {
+  const sc = Math.min(260 / w, 150 / h), W = w * sc, H = h * sc, x = (360 - W) / 2, y = 30;
+  return `<svg viewBox="0 0 400 ${H + 70}"><rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${fill}" stroke="#161a33" stroke-width="5" rx="4"/><text x="${x + W / 2}" y="${y - 8}" text-anchor="middle" font-size="22" ${F}>${top}</text><text x="${x + W + 10}" y="${y + H / 2 + 8}" font-size="22" ${F}>${side}</text></svg>`;
+}

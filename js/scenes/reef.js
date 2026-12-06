@@ -1,5 +1,5 @@
 // Reef Dive mini-game: swim (tap where to go) between giant clams on a coral reef. Each clam holds a question.
-import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, pick, glowSprite, walkStick, guideArrow } from '../engine.js';
+import { THREE, setScene, lights, mesh, M, blobShadow, addLabel, pick, glowSprite, walkStick, guideArrow, angDiff } from '../engine.js';
 import { buildAvatar, animate, wave } from '../avatar.js';
 import { buildSprocket } from '../models.js';
 import { sfx } from '../ui.js';
@@ -86,11 +86,11 @@ export function reefScene(p, cb) {
     update(dt, t) {
       let moving = false;
       const j = ctl.joy || { x: 0, y: 0 }, jl = Math.hypot(j.x, j.y);
-      if (jl > 0.15 && !locked) { target = null; pending = null; marker.visible = false; tmp.set(j.x, 0, j.y).normalize(); av.position.addScaledVector(tmp, 5.5 * dt * Math.min(1, jl)); const want = Math.atan2(j.x, j.y); av.rotation.y += ((want - av.rotation.y + Math.PI * 3) % (Math.PI * 2) - Math.PI) * Math.min(1, dt * 8); }
+      if (jl > 0.15 && !locked) { target = null; pending = null; marker.visible = false; tmp.set(j.x, 0, j.y).normalize(); av.position.addScaledVector(tmp, 5.5 * dt * Math.min(1, jl)); const want = Math.atan2(j.x, j.y); av.rotation.y += angDiff(want, av.rotation.y) * Math.min(1, dt * 8); }
       else if (target && !locked) {
         tmp.copy(target).sub(av.position); tmp.y = 0; const d = tmp.length();
         if (d < 0.2) { target = null; marker.visible = false; if (pending) { const f = pending; pending = null; f(); } }
-        else { moving = true; tmp.normalize(); av.position.addScaledVector(tmp, Math.min(d, 5 * dt)); const want = Math.atan2(tmp.x, tmp.z); av.rotation.y += ((want - av.rotation.y + Math.PI * 3) % (Math.PI * 2) - Math.PI) * Math.min(1, dt * 8); if (Math.random() < dt * 4) sfx.bubble && Math.random() < 0.2 && sfx.bubble(); }
+        else { moving = true; tmp.normalize(); av.position.addScaledVector(tmp, Math.min(d, 5 * dt)); const want = Math.atan2(tmp.x, tmp.z); av.rotation.y += angDiff(want, av.rotation.y) * Math.min(1, dt * 8); if (Math.random() < dt * 4) sfx.bubble && Math.random() < 0.2 && sfx.bubble(); }
       }
       const r = Math.hypot(av.position.x, av.position.z); if (r > 28) av.position.multiplyScalar(28 / r);
       animate(av, t, dt, 'swim'); av.position.y = 0.4 + Math.sin(t * 1.6) * 0.12;

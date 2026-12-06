@@ -34,6 +34,8 @@ export function setScene(ctl) {
   resize();
 }
 /** On-screen joystick for walking (bottom left). Sets ctl.joy = {x, y}, each -1..1 (y is down the screen). Arrow keys work too. */
+/** Shortest signed difference between two angles, in radians (-π..π). */
+export const angDiff = (want, now) => { let d = (want - now) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
 export function walkStick(ctl) {
   const st = document.createElement('div'); st.className = 'stick walkstick'; st.innerHTML = '<i></i>'; document.body.appendChild(st); document.body.classList.add('has-stick');
   const knob = st.firstChild; let sid = null; ctl.joy = { x: 0, y: 0 };
@@ -42,7 +44,10 @@ export function walkStick(ctl) {
   st.addEventListener('pointerdown', e => { sid = e.pointerId; st.setPointerCapture(sid); move(e); });
   st.addEventListener('pointermove', e => { if (e.pointerId === sid) move(e); });
   const end = () => { sid = null; knob.style.transform = ''; ctl.joy.x = 0; ctl.joy.y = 0; };
-  st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+  st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end); st.addEventListener('lostpointercapture', end);
+  // belt and braces for iPad: if the finger lifts anywhere, the stick lets go
+  const tEnd = e => { if (!st.isConnected) { removeEventListener('touchend', tEnd); removeEventListener('touchcancel', tEnd); return; } if (sid !== null && ![...e.touches].some(t => st.contains(t.target))) end(); };
+  addEventListener('touchend', tEnd); addEventListener('touchcancel', tEnd);
   const keys = {}; const kd = e => { if (!st.isConnected) { removeEventListener('keydown', kd); removeEventListener('keyup', kd); return; } if (!e.key.startsWith('Arrow')) return; keys[e.key] = e.type === 'keydown';
     ctl.joy.x = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0); ctl.joy.y = (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0); };
   addEventListener('keydown', kd); addEventListener('keyup', kd);
