@@ -15,7 +15,7 @@ import { dealZone, similar, renderQuestion, trainingBay, fieldGuide, openLesson,
 import { skySVG, moon as moonNow, moonPhase, planets, distanceKm } from './sky.js';
 import { PAINTS, TRAILS } from './models.js';
 
-const VERSION = 'Build 3.2 Free play (6 Dec)';
+const VERSION = 'Build 3.3 More questions (6 Dec)';
 const fmt = n => n.toLocaleString('en-AU');
 const P = () => store.profile();
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);

@@ -20,11 +20,23 @@ Golden rule: anything the author is not 100% sure of is listed here. Maths quest
 - Question (language, all years): "How do you say "three" in Japanese?" Answer: **さん (san)**
 - …and 17 more language items with the same note (see QUESTIONS.md).
 
-## 4. Most Australian schools teach 7 continents and 5 oceans, but some models count differently (for example, 6 continents, or "Oceania" instead of "Australia").
+## 4. "many heads" meaning and ~25 km distance are commonly given; please confirm.
+
+- Question (hass, Year 4): "Which famous rock formation is near Uluru?" Answer: **Kata Tjuta**
+
+## 5. Passage claim: "more than half of the world's kinds of plants and animals" live in rainforests (commonly quoted estimate). Please confirm wording.
+
+- Question (english, Year 4): "What is the main idea of this text?" Answer: **Rainforests are important to the whole planet.**
+
+## 6. Many eucalypt adult leaves hang vertically; generally accepted water-saving adaptation. Please confirm wording.
+
+- Question (science, Year 5): "A gum tree's leaves often hang down edge-on to the Sun. How does this help?" Answer: **Less leaf faces the hot sun, so it loses less water.**
+
+## 7. Most Australian schools teach 7 continents and 5 oceans, but some models count differently (for example, 6 continents, or "Oceania" instead of "Australia").
 
 - Practice question in lesson "Continents and oceans": "How many continents are there?" Answer: **7**
 
-## 5. Curriculum year placement
+## 8. Curriculum year placement
 
 Each lesson names the Australian Curriculum v9 strand it teaches, but the exact year placement of each topic was written from the author's knowledge, not checked line by line against the official v9 content descriptions. Please glance down the table below and flag any topic that looks like it belongs in a different year.
 

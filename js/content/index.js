@@ -6,6 +6,10 @@ import './earth2.js';
 import './maths3.js';
 import './moon.js';
 import './grow3.js';
+import './grow4.js';
+import './grow5.js';
+import './grow6.js';
+import './grow7.js';
 for (const [id, L] of Object.entries(MATHS_LESSONS)) if (!LESSONS[id]) LESSONS[id] = L;
 
 // Earth's four zones. Each zone deals 10: 3 Maths, 2 English, 2 Science, 1 HASS, 1 Digital Tech, 1 language.
