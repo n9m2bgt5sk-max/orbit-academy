@@ -34,12 +34,13 @@ export function hubScene(p, cb) {
     earth = buildEarth(9); earth.position.set(-45, 42, -110); scene.add(earth);
   }
   const anim = [];
+  const FP = [11.5, 11]; const clearOfFree = ([x, z]) => Math.hypot(x - FP[0], z - FP[1]) > 4.5;   // keep the free play pad clear
   if (COSY && !moon) {
     // cosy island: a sandy clearing in the middle, grass blades, palms and coastal bushes, and a beach with driftwood, shells, rock pools and crabs
     const clear = dirtPatch(10.5, '#e6c98f', '#d4b47a'); clear.position.set(0, 0.135, -1.5); scene.add(clear);
     scene.add(grassBlades(2600, 21, (x, z) => Math.hypot(x, z + 1.5) > 11.2 && Math.hypot(x, z) < 21));
-    [[-13, 9, 1.1], [12, 12, 0.9], [-16, -6, 1.2], [15, -6, 0.9], [-6, 17, 1.0], [18, 4, 0.9]].forEach(([x, z, r]) => { const b = spikyBush(r, false); b.position.set(x, 0.1, z); scene.add(b); });
-    [[-11, -13], [-17, 7.5], [6, 17.5], [17, -9], [-3, -18.5], [13, 15], [-19.5, -2], [19.5, 7]].forEach(([x, z], i) => { const t = cosyPalm(3.6 + (i % 3) * 0.6); t.position.set(x, 0.1, z); t.rotation.y = Math.atan2(x, z) + Math.PI / 2; scene.add(t); });
+    [[-13, 9, 1.1], [12, 12, 0.9], [-16, -6, 1.2], [15, -6, 0.9], [-6, 17, 1.0], [18, 4, 0.9]].filter(clearOfFree).forEach(([x, z, r]) => { const b = spikyBush(r, false); b.position.set(x, 0.1, z); scene.add(b); });
+    [[-11, -13], [-17, 7.5], [6, 17.5], [17, -9], [-3, -18.5], [13, 15], [-19.5, -2], [19.5, 7]].filter(clearOfFree).forEach(([x, z], i) => { const t = cosyPalm(3.6 + (i % 3) * 0.6); t.position.set(x, 0.1, z); t.rotation.y = Math.atan2(x, z) + Math.PI / 2; scene.add(t); });
     const beach = (a, r = 25.5) => [Math.cos(a) * r, Math.sin(a) * r];
     [0.4, 1.9, 2.8, 4.1, 5.3].forEach((a, i) => { const d = driftwood(1.6 + (i % 3) * 0.5); d.scale.setScalar(1.5); const [x, z] = beach(a, 26.5); d.position.set(x, 0.0, z); d.rotation.y = a + 1.2; scene.add(d); });
     [1.2, 3.5, 5.9].forEach((a, i) => { const pl = rockPool(1.5 + (i % 2) * 0.4); const [x, z] = beach(a, 26.6); pl.position.set(x, 0.0, z); scene.add(pl); });
@@ -90,6 +91,19 @@ export function hubScene(p, cb) {
   dome.add(mesh(new THREE.SphereGeometry(2.8, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), M('#bfe6ff', { op: 0.55, r: 0.1, unique: true }), 0, 0.4, 0));
   const globe = mesh(new THREE.SphereGeometry(0.9, 24, 16), M('#2f8cff'), 0, 1.5, 0); dome.add(globe);
   addI(dome, [8, 0, 3.6], () => cb.onDome(), 'Discovery Dome', '🔭'); addLabel(dome, '🔭 Discovery Dome', 3.8);
+
+  // Free play pad: no questions, just a fun buggy park
+  const fp = new THREE.Group(); fp.position.set(FP[0], 0, FP[1]); scene.add(fp);
+  fp.add(mesh(new THREE.CylinderGeometry(2.4, 2.6, 0.25, 32), M(moon ? '#d4d7e2' : '#e7dcc4'), 0, 0.12, 0));
+  for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; fp.add(mesh(new THREE.BoxGeometry(0.5, 0.06, 0.5), M(k % 2 ? '#20243a' : '#ffffff'), Math.cos(a) * 1.9, 0.27, Math.sin(a) * 1.9)); }
+  const fpPole = mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.6, 8), M('#4f5677'), -1.6, 1.4, -1.2); fp.add(fpPole);
+  const flagC = new THREE.Group(); flagC.position.set(-1.6, 2.4, -1.2); fp.add(flagC);
+  for (let a = 0; a < 3; a++) for (let b = 0; b < 2; b++) flagC.add(mesh(new THREE.BoxGeometry(0.3, 0.3, 0.03), M((a + b) % 2 ? '#20243a' : '#ffffff'), 0.15 + a * 0.3, b * 0.3, 0));
+  const mini = new THREE.Group(); fp.add(mini); mini.position.set(0.3, 0.25, 0.3);
+  mini.add(mesh(new THREE.BoxGeometry(1.1, 0.3, 1.7), M(moon ? '#c9cfe8' : '#ff5a36'), 0, 0.45, 0));
+  [[-0.6, 0.55], [0.6, 0.55], [-0.6, -0.55], [0.6, -0.55]].forEach(([x, z]) => { const w = mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.25, 14), M('#262a3d'), x, 0.3, z); w.rotation.z = Math.PI / 2; mini.add(w); });
+  anim.push(t => { mini.rotation.y = t * 0.6; });
+  addI(fp, [FP[0] - 2.8, 0, FP[1] - 1.5], () => cb.onFree && cb.onFree(), moon ? 'Free Play: Buggy Park' : 'Free Play: Dune Buggies', moon ? '🌙' : '🏖️'); addLabel(fp, moon ? '🌙 Free Play: Buggy Park' : '🏖️ Free Play: Dune Buggies', 3.4);
 
   // Zone portals
   const zones = moon ? [

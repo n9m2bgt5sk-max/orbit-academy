@@ -10,7 +10,7 @@ import { sfx } from '../ui.js';
 const R = (a, b) => a + Math.random() * (b - a);
 
 /* ---------- props ---------- */
-function quadBike() {
+export function quadBike() {
   const g = new THREE.Group();
   g.add(mesh(new THREE.BoxGeometry(0.9, 0.35, 1.7), M('#ff5a36'), 0, 0.55, 0));
   g.add(mesh(new THREE.BoxGeometry(0.7, 0.16, 0.8), M('#20243a'), 0, 0.8, -0.2));                // seat
@@ -91,7 +91,7 @@ function consoleDesk(col) {
   g.userData.screen = glow; return g;
 }
 
-function moonBuggy() {
+export function moonBuggy() {
   const g = new THREE.Group();
   g.add(mesh(new THREE.BoxGeometry(1.4, 0.18, 2.3), M('#c9cfe8'), 0, 0.62, 0));
   g.add(mesh(new THREE.BoxGeometry(0.75, 0.16, 0.7), M('#2b5cff'), 0, 0.82, -0.25));             // seat

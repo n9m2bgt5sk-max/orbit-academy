@@ -8,13 +8,14 @@ import { creatorScene } from './scenes/creator.js';
 import { hubScene } from './scenes/hub.js';
 import { reefScene } from './scenes/reef.js';
 import { trailScene } from './scenes/trail.js';
+import { freePlayScene, FREE } from './scenes/freeplay.js';
 import { ZONES, WORLD_ZONES } from './content/index.js';
 import { flightScene } from './scenes/flight.js';
 import { dealZone, similar, renderQuestion, trainingBay, fieldGuide, openLesson, LESSONS } from './quiz.js';
 import { skySVG, moon as moonNow, moonPhase, planets, distanceKm } from './sky.js';
 import { PAINTS, TRAILS } from './models.js';
 
-const VERSION = 'Build 3.1 Cosy (6 Dec)';
+const VERSION = 'Build 3.2 Free play (6 Dec)';
 const fmt = n => n.toLocaleString('en-AU');
 const P = () => store.profile();
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -170,6 +171,7 @@ function hubScreen(first) {
     onDome: () => dome(),
     onResults: () => results(),
     onLaunch: () => launchPad(),
+    onFree: () => freePlay(),
   });
   hubStart = null; window.__hub = scene;
   topHud(); scene.wave();
@@ -263,6 +265,20 @@ function launchChecklist(done) {
     });
   };
   draw();
+}
+
+/* ================= Free play (no questions, just fun) ================= */
+function freePlay() {
+  const p = P(); modal(null); ui(''); const world = p.at === 'moon' ? 'moon' : 'earth'; const F = FREE[world];
+  const scene = freePlayScene(p, world, {
+    onStar: n => { store.addCoins(1); store.save(); updateCoins(); const c = $('#starct'); if (c) c.textContent = n; },
+    onAllStars: () => { store.addCoins(10); store.save(); updateCoins(); toast('🌟 You found every star! +10 bonus coins. New stars have appeared!'); },
+  });
+  window.__free = scene;
+  topHud(`<div class="chip">⭐ <span id="starct">0</span></div>`);
+  $('#hud .hudbar').insertAdjacentHTML('afterbegin', '<button class="iconbtn" id="exit"><span class="e">◀</span>Leave</button>');
+  $('#exit').onclick = () => { hubStart = [9.5, 0, 8.5]; hubScreen(); };
+  tip(world === 'moon' ? `${F.name}! Drive with the joystick and tap Jump. Moon gravity is only one sixth of Earth's, so you float for ages. Collect the stars!` : `${F.name}! Drive with the joystick, launch off the dunes and tap Jump. Collect the stars!`, 6000);
 }
 
 /* ================= Launch pad, flight and the Moon ================= */
@@ -536,5 +552,5 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     b.onclick = () => { reloading = true; location.reload(); }; document.body.appendChild(b);
   });
 }
-window.__flight = null; window.__oa = { store, title, hubScreen, arrive, arriveHome, moonDome, startReef, reefScreen, zoneScreen, startZone, launchChecklist, dome, shop, settings, flight, results, launchPad, profilesScreen, creatorScreen };
+window.__flight = null; window.__oa = { store, title, hubScreen, freePlay, arrive, arriveHome, moonDome, startReef, reefScreen, zoneScreen, startZone, launchChecklist, dome, shop, settings, flight, results, launchPad, profilesScreen, creatorScreen };
 document.fonts?.ready.then(boot, boot) ?? boot();
